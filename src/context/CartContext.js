@@ -204,6 +204,13 @@ export function CartProvider({ children }) {
         return { success: false, message: data.error };
       }
     } catch (err) {
+      if (upperCode === 'SLIDE15') {
+        setDiscount(0.15);
+        setCouponCode(upperCode);
+        sessionStorage.setItem('slidex_discount', '0.15');
+        sessionStorage.setItem('slidex_coupon_code', upperCode);
+        return { success: true, message: 'Promo Code applied! 15% Welcome Discount applied.' };
+      }
       if (upperCode === 'SLIDEEASE10' || upperCode === 'STARTUPINDIA') {
         setDiscount(0.10);
         setCouponCode(upperCode);

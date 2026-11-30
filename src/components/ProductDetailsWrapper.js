@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import ProductCard from './ProductCard';
+import SizeGuideModal from './SizeGuideModal';
+import { DEFAULT_SIZE_GUIDE_SETTINGS } from '@/lib/size-guide-data';
 
 export default function ProductDetailsWrapper({ product, relatedProducts = [], allProducts = [] }) {
   const router = useRouter();
@@ -111,6 +113,18 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
   const [activeTab, setActiveTab] = useState('tab-description');
   const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [sizeGuideConfig, setSizeGuideConfig] = useState(DEFAULT_SIZE_GUIDE_SETTINGS);
+
+  useEffect(() => {
+    fetch('/api/settings/size-guide', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((res) => {
+        if (res.success && res.data) {
+          setSizeGuideConfig(res.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   /* ── 3. Zoom Lens Coordinates ── */
   const [zoomStyle, setZoomStyle] = useState({});
@@ -266,7 +280,7 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
       const data = await res.json();
       if (data.success) {
         setQaNotice({
-          text: '✓ Your question has been submitted! Our artisan care team will review and answer it shortly.',
+          text: '✓ Your question has been submitted! Our SlideEase™ product team will review and answer it shortly.',
           type: 'success'
         });
         setQaQuestion('');
@@ -437,25 +451,25 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
                 ))}
               </div>
 
-              {/* Product Video Teaser */}
+              {/* Product Engineering Teaser */}
               <div className="product-video-section" id="product-video-section">
                 <div
                   className="product-video-placeholder"
                   onClick={() => setIsVideoModalOpen(true)}
                   role="button"
                   tabIndex={0}
-                  aria-label="Watch Artisanal Craftsmanship Video"
+                  aria-label="Watch Hands-Free Heel Tech Overview"
                 >
                   <div className="video-play-icon">▶</div>
-                  <p style={{ margin: 0, fontWeight: 600 }}>Watch Artisanal Craftsmanship Video</p>
-                  <span style={{ fontSize: '0.8rem', opacity: 0.85 }}>Behind the scenes with Ramjibhai Vankar</span>
+                  <p style={{ margin: 0, fontWeight: 600 }}>See Instant Step-In Heel Tech</p>
+                  <span style={{ fontSize: '0.8rem', opacity: 0.85 }}>No bending, no laces—just slide in and go</span>
                 </div>
               </div>
             </div>
 
             {/* Right Column: Product Information & Purchase Bar */}
             <div className="product-info">
-              <div className="product-info-tag" id="product-tag">{product.tag || 'Handcrafted Heritage'}</div>
+              <div className="product-info-tag" id="product-tag">{product.tag || 'Hands-Free Comfort'}</div>
               <h1 className="product-info-title" id="product-title">{activeVariant.name || product.name}</h1>
               {activeVariant.sku && (
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'monospace', marginTop: '-0.3rem', marginBottom: '0.5rem' }}>
@@ -482,21 +496,23 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
               <p className="product-info-tax-note">Inclusive of all taxes. Free shipping on orders above ₹999.</p>
 
               <div className="product-info-desc" id="product-description">
-                <p>{activeVariant.desc || product.desc || 'Handcrafted vegan luxury footwear with artisanal Indian motifs and orthotic cushioned soles.'}</p>
+                <p>{activeVariant.desc || product.desc || 'Engineered with our signature contoured hands-free heel counter for effortless slip-on comfort and all-day ergonomic support.'}</p>
               </div>
 
               {/* Variant: Size Selector */}
               <div className="product-variant-group">
                 <label className="variant-label">
                   <span>Select Size (UK/Indian)</span>
-                  <span
-                    className="variant-guide-link"
-                    onClick={() => setIsSizeGuideOpen(true)}
-                    role="button"
-                    tabIndex={0}
-                  >
-                    📏 Size Guide
-                  </span>
+                  {sizeGuideConfig.enabled && sizeGuideConfig.showOnProductDetail && (
+                    <button
+                      type="button"
+                      className="variant-guide-link"
+                      onClick={() => setIsSizeGuideOpen(true)}
+                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', color: 'var(--accent-dark)', fontWeight: 700, textDecoration: 'underline' }}
+                    >
+                      📏 View Size Guide
+                    </button>
+                  )}
                 </label>
                 <div className="variant-options size-options" id="product-size-options" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
                   {(activeVariant.sizes || product.sizes || [5, 6, 7, 8, 9, 10]).map((sz) => {
@@ -546,6 +562,12 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
                     );
                   })}
                 </div>
+                <p style={{ margin: '0.65rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                  Foot length in inches = Your SlideEase™ Size. Between sizes? Round UP. Need help?{' '}
+                  <Link href="/size-guide#fit-finder" style={{ color: 'var(--accent-dark)', fontWeight: 700, textDecoration: 'underline' }}>
+                    Take the 30-Second Fit Quiz.
+                  </Link>
+                </p>
               </div>
 
               {/* Variant: Color Selector — Only real validated variants displayed */}
@@ -755,23 +777,23 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
               <div className="product-tab-pane active" id="tab-description">
                 <div id="tab-desc-content" style={{ maxWidth: '840px', lineHeight: 1.8 }}>
                   <p style={{ marginBottom: '1.2rem', fontSize: '1rem', color: 'var(--text-dark)' }}>
-                    Handcrafted in collaboration with Master Weavers from Gujarat, Rajasthan, and Indore, each pair embodies the soul of timeless Indian heritage footwear reimagined for contemporary urban elegance.
+                    Engineered for modern urban movement, every pair of SlideEase™ footwear pairs our flexible, spring-back hands-free heel counter with responsive ergonomic cushioning—no bending down, no untying laces, no crushed heels.
                   </p>
                   <p style={{ marginBottom: '1.2rem', color: 'var(--text-muted)' }}>
-                    Constructed using 100% animal-free vegan leather and hand-spun artisanal textiles, the sole is engineered with a dual-layer memory foam orthotic footbed to cradle every contour of your foot. Walking comfort is paired with zero break-in period and ultra-breathable sweat-absorbent lining.
+                    Constructed with breathable, adaptive uppers, a padded Achilles heel pillow to prevent slippage, and dual-density high-rebound memory foam insoles over a lightweight traction outsole.
                   </p>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
                     <div style={{ padding: '1rem', background: '#faf8f5', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-                      <strong style={{ color: 'var(--primary-color)' }}>🌱 100% Vegan</strong>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.4rem 0 0 0' }}>Completely cruelty-free materials certified by PETA.</p>
+                      <strong style={{ color: 'var(--primary-color)' }}>⚡ 1-Second Step-In</strong>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.4rem 0 0 0' }}>Flexible rebound heel counter lets you step in effortlessly without hands.</p>
                     </div>
                     <div style={{ padding: '1rem', background: '#faf8f5', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-                      <strong style={{ color: 'var(--primary-color)' }}>🪡 Artisan Handwoven</strong>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.4rem 0 0 0' }}>Authentic warp & weft patterns preserving family heritage.</p>
+                      <strong style={{ color: 'var(--primary-color)' }}>🌬️ Breathable Flex-Knit</strong>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.4rem 0 0 0' }}>High-grade adaptive uppers keep airflow steady all day long.</p>
                     </div>
                     <div style={{ padding: '1rem', background: '#faf8f5', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-                      <strong style={{ color: 'var(--primary-color)' }}>☁️ Memory Foam Base</strong>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.4rem 0 0 0' }}>Ergonomic all-day comfort without foot exhaustion.</p>
+                      <strong style={{ color: 'var(--primary-color)' }}>☁️ Cloud-Rebound Foam</strong>
+                      <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: '0.4rem 0 0 0' }}>Dual-density ergonomic insoles absorb impact and prevent foot fatigue.</p>
                     </div>
                   </div>
                 </div>
@@ -782,14 +804,14 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
               <div className="product-tab-pane active" id="tab-specifications">
                 <table className="specs-table" id="specs-table-body" style={{ maxWidth: '840px' }}>
                   <tbody>
-                    <tr><td>Upper Material</td><td>{product.material || 'Vegan Leather'} + Handcrafted Motif</td></tr>
+                    <tr><td>Upper Material</td><td>{product.material || 'Breathable Flex-Knit & Synthetic Upper'}</td></tr>
                     <tr><td>Sole Technology</td><td>Dual-Layer Memory Foam + Anti-Slip Vulcanized Natural Rubber</td></tr>
                     <tr><td>Inner Lining</td><td>Breathable Cotton-Blend Moisture-Absorbent Mesh</td></tr>
-                    <tr><td>Closure Type</td><td>Ergonomic Slip-On</td></tr>
+                    <tr><td>Closure &amp; Entry</td><td>Hands-Free Step-In Rebound Heel Counter</td></tr>
                     <tr><td>Water Resistance</td><td>Splash-Proof Vegan Leather Trim</td></tr>
                     <tr><td>Care Instructions</td><td>Gently wipe clean with damp cotton cloth. Air dry in shade.</td></tr>
-                    <tr><td>Manufacturing Origin</td><td>Handcrafted in India</td></tr>
-                    <tr><td>Ethical Certification</td><td>100% PETA-Approved Vegan</td></tr>
+                    <tr><td>Heel Support</td><td>Reinforced Flexible Collar + Padded Achilles Pillow</td></tr>
+                    <tr><td>Outsole</td><td>Lightweight High-Traction Rebound Outsole</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1117,7 +1139,7 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
         <section className="section-padding" id="related-products-section" style={{ backgroundColor: '#ffffff', borderTop: '1px solid var(--border-color)' }}>
           <div className="container">
             <h2 className="section-title" style={{ fontSize: '1.8rem' }}>You May Also Like</h2>
-            <p className="section-subtitle">Explore complementary handcrafted vegan footwear from our collection.</p>
+            <p className="section-subtitle">Explore complementary hands-free footwear from our collection.</p>
             <div className="product-grid related-products-grid" id="related-products-grid" style={{ marginTop: '2.5rem' }}>
               {relatedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
@@ -1142,70 +1164,12 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
         </section>
       )}
 
-      {/* ── SECTION 7: SIZE GUIDE MODAL ───────────────────────────────────── */}
-      {isSizeGuideOpen && (
-        <div
-          className="modal-overlay active"
-          id="size-guide-modal"
-          onClick={() => setIsSizeGuideOpen(false)}
-        >
-          <div
-            className="modal-content"
-            onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '640px', width: '90%' }}
-          >
-            <div className="modal-header">
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-heading)', color: 'var(--primary-color)' }}>SlideEase Footwear Size Matrix</h3>
-              <button
-                type="button"
-                className="modal-close"
-                onClick={() => setIsSizeGuideOpen(false)}
-                aria-label="Close size guide modal"
-              >
-                &times;
-              </button>
-            </div>
-            <div className="modal-body" style={{ padding: '1.5rem 0' }}>
-              <table className="size-chart-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center' }}>
-                <thead>
-                  <tr style={{ background: '#f8fafc', borderBottom: '2px solid var(--border-color)' }}>
-                    <th style={{ padding: '0.75rem' }}>UK / Indian</th>
-                    <th style={{ padding: '0.75rem' }}>EU Size</th>
-                    <th style={{ padding: '0.75rem' }}>US Size</th>
-                    <th style={{ padding: '0.75rem' }}>Foot Length (cm)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.7rem', fontWeight: 600 }}>UK 5</td><td>EU 38</td><td>US 6</td><td>23.8 cm</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.7rem', fontWeight: 600 }}>UK 6</td><td>EU 39</td><td>US 7</td><td>24.5 cm</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.7rem', fontWeight: 600 }}>UK 7</td><td>EU 40</td><td>US 8</td><td>25.5 cm</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.7rem', fontWeight: 600 }}>UK 8</td><td>EU 41</td><td>US 9</td><td>26.0 cm</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={{ padding: '0.7rem', fontWeight: 600 }}>UK 9</td><td>EU 42</td><td>US 10</td><td>27.0 cm</td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '0.7rem', fontWeight: 600 }}>UK 10</td><td>EU 43</td><td>US 11</td><td>27.8 cm</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div style={{ marginTop: '1.5rem', padding: '1rem', background: '#faf5ea', border: '1px solid rgba(201, 169, 97, 0.4)', borderRadius: 'var(--radius-sm)' }}>
-                <p style={{ margin: 0, fontSize: '0.85rem', color: '#78350f', lineHeight: 1.5 }}>
-                  💡 <strong>Fitting Tip:</strong> SlideEase shoes fit true to standard Indian sizing. If you possess broad feet or are between sizes, we recommend selecting the next size up for optimal memory foam comfort.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* ── SECTION 7: UNIVERSAL SIZE GUIDE MODAL ─────────────────────────── */}
+      <SizeGuideModal
+        isOpen={isSizeGuideOpen}
+        onClose={() => setIsSizeGuideOpen(false)}
+        imageUrl={sizeGuideConfig.imageUrl}
+      />
 
       {/* ── SECTION 8: VIDEO TEASER MODAL ─────────────────────────────────── */}
       {isVideoModalOpen && (
@@ -1219,7 +1183,7 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
             style={{ maxWidth: '680px', width: '90%', padding: '2rem' }}
           >
             <div className="modal-header" style={{ marginBottom: '1rem' }}>
-              <h3 style={{ margin: 0, fontFamily: 'var(--font-heading)' }}>The Craft Behind {product.name}</h3>
+              <h3 style={{ margin: 0, fontFamily: 'var(--font-heading)' }}>Hands-Free Engineering: {product.name}</h3>
               <button
                 type="button"
                 className="modal-close"
@@ -1231,17 +1195,17 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
             </div>
             <div style={{ position: 'relative', borderRadius: 'var(--radius-md)', overflow: 'hidden', backgroundColor: '#0f172a', aspectRatio: '16/9', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#ffffff', textAlign: 'center', padding: '2rem' }}>
               <img
-                src="/assets/artisan_hands.png"
-                alt="Artisan Craftsmanship"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }}
+                src={activeVariant.image || product.image}
+                alt={product.name}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', opacity: 0.2 }}
               />
               <div style={{ position: 'relative', zIndex: 2 }}>
                 <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'var(--accent-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', fontSize: '1.8rem', color: '#ffffff' }}>
                   ▶
                 </div>
-                <h4 style={{ margin: '0 0 0.5rem 0', fontFamily: 'var(--font-heading)', fontSize: '1.3rem' }}>Artisanal Heritage Video</h4>
+                <h4 style={{ margin: '0 0 0.5rem 0', fontFamily: 'var(--font-heading)', fontSize: '1.3rem' }}>Instant Step-In Heel Technology</h4>
                 <p style={{ margin: 0, fontSize: '0.85rem', maxWidth: '420px', color: 'rgba(255,255,255,0.85)' }}>
-                  Filmed on location in Bhuj and Indore. Discover the traditional wooden handlooms and master artisan stitching that shape every SlideEase shoe.
+                  Our reinforced flexible heel counter compresses smoothly as your foot enters and rebounds instantly—eliminating bending, laces, and crushed heels.
                 </p>
               </div>
             </div>

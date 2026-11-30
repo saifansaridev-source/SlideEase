@@ -127,9 +127,9 @@ export default function Turntable360({
       <div className="container">
         <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 40px auto' }}>
           <span className="craft-eyebrow">✦ 360° Studio Inspection</span>
-          <h2 className="section-title">Experience Every Angle of Handcraft</h2>
+          <h2 className="section-title">Experience Every Angle of Motion</h2>
           <p className="section-subtitle">
-            Interact with our studio inspection turntable. Inspect the sculpted sole contours, reinforced welt, and breathable cruelty-free upper.
+            Interact with our studio inspection turntable. Inspect the flexible rebound heel counter, contoured arch cushioning, and breathable upper.
           </p>
         </div>
 
@@ -241,22 +241,22 @@ export default function Turntable360({
               <div className="hotspot-item">
                 <div className="hotspot-icon">01</div>
                 <div>
-                  <h5>Bungee Speed-Toggle Lacing</h5>
-                  <p>Innovative cinch toggle mechanism providing instant slip-in fit with zero lace tying required.</p>
+                  <h5>Hands-Free Rebound Heel Counter</h5>
+                  <p>Compresses smoothly as your foot enters and snaps back into place—zero bending or laces.</p>
                 </div>
               </div>
               <div className="hotspot-item">
                 <div className="hotspot-icon">02</div>
                 <div>
                   <h5>Dual-Density Cushioning Pods</h5>
-                  <p>Sculpted hollow wave pods engineered to reduce foot fatigue and absorb step impact.</p>
+                  <p>High-rebound memory foam insoles and sculpted wave pods absorb impact on city streets.</p>
                 </div>
               </div>
               <div className="hotspot-item">
                 <div className="hotspot-icon">03</div>
                 <div>
-                  <h5>Breathable Vegan Overlays</h5>
-                  <p>Microfiber mesh with durable, water-resistant cruelty-free overlays for lasting comfort.</p>
+                  <h5>Breathable Flex-Knit Upper</h5>
+                  <p>Adaptive uppers with padded Achilles heel pillow prevent slippage and keep airflow steady.</p>
                 </div>
               </div>
             </div>

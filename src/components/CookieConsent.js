@@ -57,7 +57,7 @@ export default function CookieConsent() {
         >
           <div className="cookie-consent-inner" style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: '280px', fontSize: '0.85rem', color: '#e2e8f0', lineHeight: 1.5 }}>
-              🍪 We use cookies to enhance your browsing experience, deliver tailored artisanal recommendations, and analyze site traffic. Read our <Link href="/cookie" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>Cookie Policy</Link>.
+              🍪 We use cookies to enhance your browsing experience, deliver tailored footwear recommendations, and analyze site traffic. Read our <Link href="/cookie" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>Cookie Policy</Link>.
             </div>
             <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
               <button 

@@ -56,7 +56,7 @@ export default function Footer() {
               <img src="/assets/logo.png" alt="SlideEase Logo" className="logo-img footer-logo-img" />
             </Link>
             <p className="footer-desc">
-              India's premium handcrafted vegan footwear brand. 100% PETA-approved, cruelty-free materials adorned with traditional Indian artisan weaves.
+              SlideEase™ — India&apos;s premier hands-free footwear brand. Engineered with instant step-in heel technology, superior cushioning, and sleek modern design.
             </p>
             <div className="footer-social-links" style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem' }}>
               {/* Instagram */}
@@ -122,7 +122,8 @@ export default function Footer() {
               <li className="footer-link-item"><Link href="/shop">Browse Catalog</Link></li>
               <li className="footer-link-item"><Link href="/shop?category=mens">Men's Footwear</Link></li>
               <li className="footer-link-item"><Link href="/shop?category=womens">Women's Footwear</Link></li>
-              <li className="footer-link-item"><Link href="/shop?type=loafers">Artisan Loafers</Link></li>
+              <li className="footer-link-item"><Link href="/shop?category=mens&subcategory=mens-slip-on">Hands-Free Loafers</Link></li>
+              <li className="footer-link-item"><Link href="/shop?category=mens&subcategory=mens-sneakers">Step-In Sneakers</Link></li>
               <li className="footer-link-item"><Link href="/shop?sale=true" style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Seasonal Offers</Link></li>
             </ul>
           </div>

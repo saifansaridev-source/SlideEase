@@ -164,6 +164,11 @@ export default function AdminSidebarClient({ children }) {
             <span>Promotional Popups</span>
           </Link>
 
+          <Link href="/admin/size-guide" onClick={closeSidebar} className={`admin-nav-item ${isActive('/admin/size-guide') ? 'active' : ''}`}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"></path><path d="m14.5 12.5 2-2"></path><path d="m11.5 9.5 2-2"></path><path d="m8.5 6.5 2-2"></path><path d="m17.5 15.5 2-2"></path></svg>
+            <span>Size Guide Management</span>
+          </Link>
+
           {/* CONFIG GROUP */}
           <div className="admin-nav-group-label" style={{ padding: '0.85rem 1.5rem 0.35rem', fontSize: '0.65rem', fontWeight: 700, color: 'rgba(148,163,184,0.6)', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Configuration</div>
           

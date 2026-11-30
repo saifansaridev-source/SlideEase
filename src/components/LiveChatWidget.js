@@ -19,7 +19,7 @@ const FAQ_KNOWLEDGE_BASE = [
       /how long.*last|durable/i,
       /cork footbed/i
     ],
-    answer: "🌿 **100% Cruelty-Free & Sustainable Materials**\n• **Uppers:** High-grade microfiber vegan leather and hand-loomed Indian heritage jacquards.\n• **Footbeds:** Anatomically contoured natural cork with double-density latex cushioning.\n• **Soles:** Non-slip, abrasion-resistant recycled rubber TPR.\n• **Care:** Wipe clean with a damp cotton cloth and mild soapy water. Do not submerge in water or machine wash."
+    answer: "👟 **Hands-Free Engineering & Materials**\n• **Entry:** Flexible rebound heel counter lets you step in without bending or touching.\n• **Uppers:** Breathable flex-knit and smooth synthetic uppers.\n• **Footbeds:** High-rebound dual-density memory foam insoles with padded Achilles support.\n• **Care:** Wipe clean with a damp microfiber cloth and mild soap. Air dry away from direct heat."
   },
   // ── Category B: Sizing & Fit
   {
@@ -34,7 +34,7 @@ const FAQ_KNOWLEDGE_BASE = [
       /what size.*should i (buy|order|get)/i,
       /size.*comparison|nike.*size/i
     ],
-    answer: "📏 **SlideEase Sizing & Fit Guide**\n• All footwear follows standard **Indian / UK sizing**.\n• Fits true-to-size for regular feet.\n• **Broad Feet or In-Between Sizes:** We recommend choosing **one size up** (e.g. if you are UK 7.5, order UK 8).\n• **How to measure:** Place your foot flat on paper, mark your heel and longest toe, and measure the distance in centimeters against our size chart."
+    answer: "📏 **SlideEase™ Universal Sizing & Fit Guide**\n• **1-to-1 Inch Rule:** Your foot length in inches equals your SlideEase™ Size (e.g., 10.0\" = Size 10).\n• **Between Sizes?** Round UP to the next half size.\n• **Men's:** Sizes 9–12 | **Women's:** Sizes 8–11.\n• Tap **Size Guide** on any product page or visit `/size-guide` for our 30-second Fit Finder!"
   },
   // ── Category C: Orders & Tracking
   {
@@ -75,7 +75,7 @@ const FAQ_KNOWLEDGE_BASE = [
       /reward.*points/i,
       /payment.*(failed|declined|debited)/i
     ],
-    answer: "💳 **Payments & Offers**\n• We accept UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Net Banking, and Cash on Delivery (COD).\n• **Welcome Offer:** Apply coupon **SLIDEEASE10** at checkout for a flat 10% discount on artisan footwear.\n• **Artisan Circle Points:** Earn 1 point per ₹20 spent (1 point = ₹1 checkout credit).\n• All transactions are secured with 256-bit bank-grade encryption via Cashfree & Razorpay."
+    answer: "💳 **Payments & Offers**\n• We accept UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Net Banking, and Cash on Delivery (COD).\n• **Welcome Offer:** Apply coupon **SLIDE15** at checkout for **15% OFF** your first order!\n• All transactions are secured with 256-bit bank-grade encryption via Cashfree & Razorpay."
   },
   // ── Category F: Returns & Exchanges
   {
@@ -114,7 +114,7 @@ const FAQ_KNOWLEDGE_BASE = [
       /email.*support/i,
       /physical.*store|where are you located/i
     ],
-    answer: "💬 **SlideEase Artisan Concierge**\n• **WhatsApp Support:** Instant human assistance Mon–Sat, 10 AM – 7 PM IST.\n• **Email:** support@slideease.com (Replies within 4 working hours).\n• **Headquarters:** Mumbai & New Delhi, India.\n• Tap the green WhatsApp button below for one-click chat with our footwear concierge!"
+    answer: "💬 **SlideEase™ Support Concierge**\n• **WhatsApp Support:** Instant human assistance Mon–Sat, 10 AM – 7 PM IST.\n• **Email:** support@slideease.in (Replies within 4 working hours).\n• **Headquarters:** Mumbai & New Delhi, India.\n• Tap the WhatsApp button below for quick chat with our footwear team!"
   }
 ];
 
@@ -125,7 +125,7 @@ export default function LiveChatWidget() {
   const [messages, setMessages] = useState([
     { 
       sender: 'bot', 
-      text: 'Namaste! Welcome to SlideEase Artisan Concierge. I can assist you with sizing, materials, doorstep exchanges, order tracking, and offers. Tap a topic below or type your question.' 
+      text: 'Hi there! Welcome to SlideEase™ Concierge. I can assist you with hands-free heel tech, sizing, doorstep exchanges, order tracking, and offers. Tap a topic below or type your question.' 
     }
   ]);
   const [input, setInput] = useState('');
@@ -150,6 +150,16 @@ export default function LiveChatWidget() {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, isTyping, isOpen]);
+
+  // Lock background scroll on mobile when chat window is open
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isOpen && window.innerWidth <= 768) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => { document.body.style.overflow = prev; };
+    }
+  }, [isOpen]);
 
   // Do not render on admin dashboard
   if (pathname?.startsWith('/admin')) {
@@ -297,8 +307,8 @@ export default function LiveChatWidget() {
           flexDirection: 'column',
           gap: '0.85rem',
           overflowY: 'auto',
-          maxHeight: '380px',
-          minHeight: '260px'
+          flex: 1,
+          minHeight: 0,
         }}>
           {messages.map((m, idx) => (
             <div 

@@ -97,7 +97,7 @@ export default function CartDrawer() {
             <div style={{ fontSize: '2.5rem', marginBottom: '1rem', opacity: 0.7 }}>🛍️</div>
             <p style={{ fontWeight: 600, fontSize: '1.05rem', color: 'var(--primary-color)' }}>Your bag is currently empty</p>
             <p style={{ fontSize: '0.85rem', marginTop: '0.4rem', marginBottom: '1.5rem' }}>
-              Explore our handcrafted vegan collections crafted with traditional Indian heritage weaves.
+              Explore our hands-free step-in sneakers and slip-ons engineered for effortless everyday comfort.
             </p>
             <Link 
               href="/shop" 

@@ -11,7 +11,6 @@ import { PRODUCTS } from '@/data/products';
 import { DEFAULT_SECTION_IMAGES } from '@/lib/cms-defaults';
 
 export default function Home() {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [catalogProducts, setCatalogProducts] = useState(PRODUCTS);
   const [cmsImages, setCmsImages] = useState(DEFAULT_SECTION_IMAGES);
 
@@ -45,10 +44,10 @@ export default function Home() {
     .slice(0, 4);
 
   // Dynamic resolution for Shop By Style circular showcase (using actual catalog products)
-  const styleProd1 = catalogProducts.find((p) => p.id === 'prod-09') || catalogProducts[8] || PRODUCTS[8]; // Men's Khaki Tan Slip-On
-  const styleProd2 = catalogProducts.find((p) => p.id === 'prod-07') || catalogProducts[6] || PRODUCTS[6]; // Women's Blush Pink & Cream Slip-On
-  const styleProd3 = catalogProducts.find((p) => p.id === 'prod-06') || catalogProducts[5] || PRODUCTS[5]; // Men's Stealth Black Slip-On / Loafer
-  const styleProd4 = catalogProducts.find((p) => p.id === 'prod-02') || catalogProducts[1] || PRODUCTS[1]; // Women's Pastel Multi Artisan
+  const styleProd1 = catalogProducts.find((p) => p.id === 'prod-09') || catalogProducts[8] || PRODUCTS[8];
+  const styleProd2 = catalogProducts.find((p) => p.id === 'prod-07') || catalogProducts[6] || PRODUCTS[6];
+  const styleProd3 = catalogProducts.find((p) => p.id === 'prod-06') || catalogProducts[5] || PRODUCTS[5];
+  const styleProd4 = catalogProducts.find((p) => p.id === 'prod-02') || catalogProducts[1] || PRODUCTS[1];
 
   const styleImg1 = (cmsImages.styleImage1 && !cmsImages.styleImage1.includes('/assets/'))
     ? cmsImages.styleImage1
@@ -63,34 +62,12 @@ export default function Home() {
     ? cmsImages.styleImage4
     : (styleProd4?.image || '/products/shoes/shoe_02.png');
 
-  const testimonials = [
-    {
-      stars: '★ ★ ★ ★ ★',
-      text: '"I bought the GlideWave Olive Toggle-Lace Sneakers, and they have become my absolute favorite daily wear! The hollow cushioning pods are so comfortable, and I get compliments at my office every day. Plus, knowing it is cruelty-free makes it even better!"',
-      author: 'Prerna Sharma',
-      role: 'Verified Buyer, Mumbai'
-    },
-    {
-      stars: '★ ★ ★ ★ ★',
-      text: '"The Royal Mandala Slides for men are incredibly sturdy and elegant. They pair perfectly with both my kurtas and linen trousers. Ordering was simple, and the checkout was very quick. Exceptional craftsmanship!"',
-      author: 'Rohan Mehta',
-      role: 'Verified Buyer, Bangalore'
-    },
-    {
-      stars: '★ ★ ★ ★ ★',
-      text: '"Absolutely love the brand philosophy! Combining Indian craftsmanship with modern soles is genius. The Indore Paisley sandals are super soft, no shoe bites at all. Strongly recommend SlideEase!"',
-      author: 'Anjali Nair',
-      role: 'Verified Buyer, Kochi'
-    }
-  ];
-
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [testimonials.length]);
+  const featuredTestimonial = {
+    stars: '★ ★ ★ ★ ★',
+    text: '"Game-changer for my daily commute! Being able to just step straight into my shoes without bending down or adjusting laces saves so much time. The CloudStride Slip-Ons look super sharp and feel ridiculously comfortable all day—zero heel rub or shoe bites. Strongly recommend SlideEase™!"',
+    author: 'ANJALI NAIR',
+    role: 'Verified Buyer, Kochi'
+  };
 
   return (
     <>
@@ -102,131 +79,128 @@ export default function Home() {
         <div className="container">
           <AnimateIn variant="fade-up">
             <h2 className="section-title">Shop By Style</h2>
-            <p className="section-subtitle">Find your perfect pair from our curated catalog categories</p>
+            <p className="section-subtitle">Find your perfect hands-free pair from our contemporary footwear collection</p>
           </AnimateIn>
 
           <div className="category-quick-grid">
-            {/* Card 1: Men's Slides */}
+            {/* Card 1: Men's Slip-Ons */}
             <AnimateIn variant="fade-up" delay={80}>
               <Link href="/shop?category=mens&subcategory=mens-slip-on" className="category-quick-card" id="category-mens">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg1}
-                    alt="Men's Slides & Slip-Ons"
+                    alt="Men's Slip-Ons"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Men's Slides</span>
-                <span className="category-count-text">13 Handcrafted Styles</span>
+                <span className="category-title-text">Men&apos;s Slip-Ons</span>
+                <span className="category-count-text">Instant Step-In</span>
               </Link>
             </AnimateIn>
 
-            {/* Card 2: Women's Sandals */}
+            {/* Card 2: Women's Slip-Ons */}
             <AnimateIn variant="fade-up" delay={160}>
               <Link href="/shop?category=womens&subcategory=womens-slip-on" className="category-quick-card" id="category-womens">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg2}
-                    alt="Women's Sandals & Slip-Ons"
+                    alt="Women's Slip-Ons"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Women's Sandals</span>
-                <span className="category-count-text">4 Handcrafted Styles</span>
+                <span className="category-title-text">Women&apos;s Slip-Ons</span>
+                <span className="category-count-text">Cloud Comfort</span>
               </Link>
             </AnimateIn>
 
-            {/* Card 3: Premium Loafers */}
+            {/* Card 3: Hands-Free Loafers */}
             <AnimateIn variant="fade-up" delay={240}>
-              <Link href="/shop?category=mens&subcategory=mens-slip-on" className="category-quick-card" id="category-loafers">
+              <Link href="/shop?category=mens&subcategory=mens-velcro" className="category-quick-card" id="category-loafers">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg3}
-                    alt="Premium Loafers"
+                    alt="Hands-Free Loafers"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Premium Loafers</span>
-                <span className="category-count-text">Wave Cushion Sole</span>
+                <span className="category-title-text">Hands-Free Loafers</span>
+                <span className="category-count-text">Smart-Casual</span>
               </Link>
             </AnimateIn>
 
-            {/* Card 4: Artisan Mojris */}
+            {/* Card 4: Step-In Sneakers */}
             <AnimateIn variant="fade-up" delay={320}>
-              <Link href="/shop?category=womens" className="category-quick-card" id="category-mojris">
+              <Link href="/shop?category=womens&subcategory=womens-sneakers" className="category-quick-card" id="category-sneakers">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg4}
-                    alt="Artisan Mojris & Juttis"
+                    alt="Step-In Sneakers"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Artisan Mojris</span>
-                <span className="category-count-text">Handcrafted Heritage</span>
+                <span className="category-title-text">Step-In Sneakers</span>
+                <span className="category-count-text">All-Day Motion</span>
               </Link>
             </AnimateIn>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: CRAFT JOURNEY (STORYTELLING) */}
+      {/* SECTION 3: CORE TECHNOLOGY */}
       <section className="craft-journey-section" id="craft-journey">
         <div className="container">
           <AnimateIn variant="fade-up">
             <div className="craft-journey-header">
-              <span className="craft-eyebrow">✦ The Arc of Living Craft</span>
-              <h2 className="section-title">From Natural Earth to Modern Movement</h2>
-              <p className="section-subtitle">We bridge ancestral Indian artisan heritage with contemporary ergonomic footwear design. No mass factories, zero animal harm.</p>
+              <span className="craft-eyebrow">ENGINEERED FOR EFFORTLESS MOTION</span>
+              <h2 className="section-title">From Zero-Hands Entry to All-Day Momentum</h2>
+              <p className="section-subtitle">We combine patent-engineered heel tech with lightweight ergonomic cushioning—built for commuters, travelers, and busy lifestyles.</p>
             </div>
           </AnimateIn>
 
           <div className="craft-journey-grid">
-            {/* Step 1 */}
+            {/* Card 01 */}
             <AnimateIn variant="fade-up" delay={100} style={{ height: '100%' }}>
               <div className="craft-step-card" style={{ height: '100%' }}>
                 <span className="craft-step-num">01</span>
                 <div className="craft-step-icon-wrap" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(201, 169, 97, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
                   </svg>
                 </div>
-                <h3 className="craft-step-title">Earth & Material</h3>
-                <p className="craft-step-text">Plant-based cork leather harvested ethically without felling oak trees, hand-spun organic cotton canvas, and natural vegetable dyes that mature gracefully over time.</p>
+                <h3 className="craft-step-title">Instant Slide-In Heel</h3>
+                <p className="craft-step-text">Our patent-engineered heel counter compresses smoothly as your foot enters and snaps back into place—no hands, no shoehorns, no crushed backs.</p>
                 <div className="craft-material-tags">
-                  <span className="craft-tag">Harvested Cork</span>
-                  <span className="craft-tag">100% PETA Vegan</span>
-                  <span className="craft-tag">Natural Dyes</span>
+                  <span className="craft-tag">1-Second Entry</span>
+                  <span className="craft-tag">Zero Bending</span>
+                  <span className="craft-tag">Spring-Back Cage</span>
                 </div>
               </div>
             </AnimateIn>
 
-            {/* Step 2 */}
+            {/* Card 02 */}
             <AnimateIn variant="fade-up" delay={200} style={{ height: '100%' }}>
               <div className="craft-step-card" style={{ height: '100%' }}>
                 <span className="craft-step-num">02</span>
                 <div className="craft-step-icon-wrap" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(201, 169, 97, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9"/>
-                    <path d="M18 15v4a2 2 0 0 1-2 2H6"/>
-                    <circle cx="18" cy="6" r="3"/>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   </svg>
                 </div>
-                <h3 className="craft-step-title">Artisan Hands</h3>
-                <p className="craft-step-text">Master craftspeople in Gujarat, Rajasthan, and Madhya Pradesh stitch each upper by hand. From intricate Kutch mirror embroidery to ancestral Ikat warp weaving, every pair carries living culture.</p>
+                <h3 className="craft-step-title">Locked-In Fit</h3>
+                <p className="craft-step-text">Adaptive stretch-knit uppers and dynamic collar tension hug your foot securely once inside, preventing heel slip whether you&apos;re walking or rushing.</p>
                 <div className="craft-material-tags">
-                  <span className="craft-tag">Kutch Mirrorwork</span>
-                  <span className="craft-tag">Ikat Weaving</span>
-                  <span className="craft-tag">Fair-Trade Guild</span>
+                  <span className="craft-tag">Achilles Pillow</span>
+                  <span className="craft-tag">Adaptive Upper</span>
+                  <span className="craft-tag">Zero Heel Slip</span>
                 </div>
               </div>
             </AnimateIn>
 
-            {/* Step 3 */}
+            {/* Card 03 */}
             <AnimateIn variant="fade-up" delay={300} style={{ height: '100%' }}>
               <div className="craft-step-card" style={{ height: '100%' }}>
                 <span className="craft-step-num">03</span>
@@ -237,12 +211,12 @@ export default function Home() {
                     <path d="m8 17 4 4 4-4"/>
                   </svg>
                 </div>
-                <h3 className="craft-step-title">Modern Ergonomics</h3>
-                <p className="craft-step-text">Re-engineered for all-day urban steps. Dual-density memory foam footbeds contour to your unique arch, backed by shock-dampening textured rubber outsoles.</p>
+                <h3 className="craft-step-title">All-Day Propulsion</h3>
+                <p className="craft-step-text">Dual-density rebound midsoles absorb impact and return energy with every stride, backed by high-traction outsoles for wet and dry city streets.</p>
                 <div className="craft-material-tags">
-                  <span className="craft-tag">Dual Memory Foam</span>
+                  <span className="craft-tag">Rebound Foam</span>
                   <span className="craft-tag">Arch Support</span>
-                  <span className="craft-tag">Zero Shoe-Bites</span>
+                  <span className="craft-tag">High-Traction Grip</span>
                 </div>
               </div>
             </AnimateIn>
@@ -255,7 +229,7 @@ export default function Home() {
         <div className="container">
           <AnimateIn variant="fade-up">
             <h2 className="section-title">New Arrivals</h2>
-            <p className="section-subtitle">Discover the latest additions to our premium handcrafted luxury collection.</p>
+            <p className="section-subtitle">Discover the latest additions to our hands-free step-in footwear collection.</p>
           </AnimateIn>
 
           <AnimateIn variant="fade-up" delay={150}>
@@ -268,8 +242,8 @@ export default function Home() {
       <section className="section-padding" id="bestsellers-products-section">
         <div className="container">
           <AnimateIn variant="fade-up">
-            <h2 className="section-title">Most Loved Footwear</h2>
-            <p className="section-subtitle">Highly rated vegan footwear adored by our clients across the nation.</p>
+            <h2 className="section-title">Most Loved Hands-Free Footwear</h2>
+            <p className="section-subtitle">Everyday slip-on sneakers engineered for speed, comfort, and zero-effort wear.</p>
           </AnimateIn>
 
           <div className="product-grid best-sellers-grid">
@@ -288,19 +262,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 6: ARTISAN QUOTE BEAT (RAMJIBHAI VANKAR) */}
+      {/* SECTION 6: INNOVATION & ENGINEERING STORY */}
       <section className="artisan-quote-beat" id="artisan-beat-section">
         <div className="container">
           <div className="artisan-beat-grid">
             <AnimateIn variant="fade-right" style={{ width: '100%', height: '100%' }}>
-              <div className="artisan-portrait-wrapper" style={{ height: '100%' }}>
+              <div className="artisan-portrait-wrapper" style={{ height: '100%', backgroundColor: '#111827' }}>
                 <img
-                  src={cmsImages.ramjiLeftImage || "https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=800&auto=format&fit=crop&q=80"}
-                  alt="Master Artisan Ramjibhai at work"
+                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=80"
+                  alt="SlideEase Flexible Rebound Heel Technology"
+                  style={{ objectFit: 'cover' }}
                 />
                 <div className="artisan-portrait-badge">
-                  <div className="artisan-name">Ramjibhai Vankar</div>
-                  <div className="artisan-craft">Master Weaver & Shoemaker • Bhujodi, Kutch</div>
+                  <div className="artisan-name">Patent-Engineered Heel Tech</div>
+                  <div className="artisan-craft">Tested for Thousands of Hands-Free Entries</div>
                 </div>
               </div>
             </AnimateIn>
@@ -309,14 +284,14 @@ export default function Home() {
               <div className="artisan-quote-content">
                 <div className="artisan-quote-mark">“</div>
                 <blockquote className="artisan-quote-text">
-                  When you stitch heritage motifs into footwear, you aren't just joining two pieces of fabric. You are keeping three generations of our village's songs and rhythm awake under your feet.
+                  Footwear shouldn&apos;t slow you down at the door. With our patent-engineered heel tech, stepping into your shoes becomes as effortless as taking your first stride.
                 </blockquote>
                 <p className="artisan-quote-footnote">
-                  Every SlideEase pair directly supports generational artisan families with fair living wages, safe workshop environments, and deep pride in keeping India's craft legacy moving forward into the modern world.
+                  Every pair of SlideEase™ shoes undergoes rigorous flex-testing to ensure thousands of smooth, hands-free entries without losing structural support or sleek styling.
                 </p>
                 <div style={{ marginTop: '24px' }}>
-                  <Link href="/about" className="btn-hairline-gold">
-                    Discover Our Artisan Collective →
+                  <Link href="/features" className="btn-hairline-gold">
+                    Explore Our Technology →
                   </Link>
                 </div>
               </div>
@@ -328,44 +303,42 @@ export default function Home() {
       {/* SECTION 7: INTERACTIVE 360° PRODUCT STUDIO */}
       <Turntable360 product={catalogProducts[0] || PRODUCTS[0]} />
 
-      {/* SECTION 8: BRAND STORY (MODERN INDIAN CLASSIC) */}
+      {/* SECTION 8: BRAND STORY */}
       <section className="brand-story-section section-padding" id="brand-heritage-section">
         <div className="container">
           <div className="brand-story-grid">
             <AnimateIn variant="fade-right">
               <div className="brand-story-text">
-                <span className="brand-story-sub">Modern Indian Classic</span>
-                <h2 className="brand-story-h2">Shoes that Walk with Culture</h2>
+                <span className="brand-story-sub">MODERN FOOTWEAR INNOVATION</span>
+                <h2 className="brand-story-h2">Shoes Built for Life on the Go</h2>
                 <p className="brand-story-p">
-                  SlideEase was born out of a desire to create comfortable, everyday footwear that honors traditional Indian crafts without compromising on modern functionality or animal ethics. Our shoes are handcrafted proudly by local Indian artisans, bringing you the richness of Ikat, Velvet, and Paisley weaves combined with 100% PETA-approved cruelty-free vegan leather.
+                  SlideEase™ was created to eliminate the daily hassle of laces, bending over, and squished shoe heels. By pairing breathable, flexible uppers with our patent-engineered heel system, we deliver sneakers that look sharp and slip on in under a second.
                 </p>
                 <p className="brand-story-p">
-                  Every pair goes through stringent quality checks, utilizing double-padded memory foam in the base, guaranteeing you look sleek and walk light, all day long.
+                  Every pair goes through strict durability testing, featuring cloud-soft memory foam insoles so you can stay on your feet comfortably from morning errands to late-night travel.
                 </p>
 
                 <div className="brand-story-features">
                   <div className="story-feature-item">
                     <div className="story-feature-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
                       </svg>
                     </div>
                     <div>
-                      <h4 className="story-feature-title">100% PETA Vegan</h4>
-                      <p className="story-feature-desc">Zero animal products. Sleek cruelty-free materials.</p>
+                      <h4 className="story-feature-title">1-Second Entry</h4>
+                      <p className="story-feature-desc">Zero bending, zero laces, zero crushed heels.</p>
                     </div>
                   </div>
                   <div className="story-feature-item">
                     <div className="story-feature-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                       </svg>
                     </div>
                     <div>
-                      <h4 className="story-feature-title">Artisan Made</h4>
-                      <p className="story-feature-desc">Handcrafted locally, celebrating Indian weave heritage.</p>
+                      <h4 className="story-feature-title">Patent-Engineered Heel Tech</h4>
+                      <p className="story-feature-desc">Precision-built heel spring engineered to last.</p>
                     </div>
                   </div>
                 </div>
@@ -375,8 +348,8 @@ export default function Home() {
             <AnimateIn variant="fade-left" delay={150}>
               <div className="brand-story-image">
                 <img
-                  src={cmsImages.modernClassicImage || "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600&auto=format&fit=crop&q=80"}
-                  alt="Artisanal shoemaking process"
+                  src={cmsImages.modernClassicImage || "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&auto=format&fit=crop&q=80"}
+                  alt="Modern hands-free everyday footwear lifestyle"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', aspectRatio: 1.25, borderRadius: 'var(--radius-md)' }}
                 />
               </div>
@@ -385,77 +358,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 9: HOW TO STYLE SLIDEEASE (PREMIUM FASHION LOOKBOOK) */}
+      {/* SECTION 9: STYLING & USE-CASE SECTION */}
       <section className="materials-section section-padding" id="how-to-style-section" style={{ backgroundColor: 'var(--bg-white)', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
         <div className="container">
           <AnimateIn variant="fade-up">
             <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
-              <span className="craft-eyebrow">✦ Sartorial Synergy</span>
-              <h2 className="section-title">How To Style SlideEase</h2>
-              <p className="section-subtitle">Curated styling inspiration bridging ethnic grandeur with modern metropolitan tailoring.</p>
+              <span className="craft-eyebrow">BUILT FOR EVERY ROUTINE</span>
+              <h2 className="section-title">Where SlideEase™ Takes You</h2>
+              <p className="section-subtitle">Versatile, sleek silhouettes designed to keep up with every part of your day.</p>
             </div>
           </AnimateIn>
 
           <div className="materials-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-
-            {/* Card 1: Ethno-Formal Look */}
+            {/* Card 1: Airport & Travel Ready */}
             <AnimateIn variant="fade-up" delay={80}>
-              <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem', height: '100%' }}>
-                <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 2 8 8h8l-4-6Z"/>
-                    <path d="M8 8v14h8V8"/>
-                    <path d="M4 10h16"/>
-                  </svg>
+              <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '100%', padding: 0, textAlign: 'left' }}>
+                <img
+                  src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&auto=format&fit=crop&q=80"
+                  alt="Airport and travel ready footwear"
+                  style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{ padding: '1.5rem' }}>
+                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Airport &amp; Travel Ready</h3>
+                  <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem', margin: 0 }}>
+                    Breeze through security checkpoints and long terminal walks without ever untying a lace or slowing down.
+                  </p>
                 </div>
-                <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Ethno-Formal Elegance</h3>
-                <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
-                  Pair our Maharaja Velvet Loafers or Royal Mandala slides with raw silk Nehru jackets, crisp bandhgalas, or handloom kurtas for celebrations and black-tie evenings.
-                </p>
               </div>
             </AnimateIn>
 
-            {/* Card 2: Smart-Casual Appeal */}
+            {/* Card 2: Smart-Casual Commutes */}
             <AnimateIn variant="fade-up" delay={160}>
-              <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem', height: '100%' }}>
-                <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
-                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
-                  </svg>
+              <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '100%', padding: 0, textAlign: 'left' }}>
+                <img
+                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80"
+                  alt="Smart-casual office commutes"
+                  style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{ padding: '1.5rem' }}>
+                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Smart-Casual Commutes</h3>
+                  <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem', margin: 0 }}>
+                    Pair our clean, minimalist sneakers with chinos, denim, or tailored trousers for effortless office-to-evening comfort.
+                  </p>
                 </div>
-                <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Smart-Casual Appeal</h3>
-                <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
-                  Slip on the GlideWave Olive Sneakers or CloudStride Tan Vegan shoes with tapered linen chinos, polo shirts, or selvedge denim for relaxed boardrooms and weekend retreats.
-                </p>
               </div>
             </AnimateIn>
 
-            {/* Card 3: Bohemian Daywear */}
+            {/* Card 3: Everyday Errands & Walks */}
             <AnimateIn variant="fade-up" delay={240}>
-              <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem', height: '100%' }}>
-                <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
+              <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '100%', padding: 0, textAlign: 'left' }}>
+                <img
+                  src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&auto=format&fit=crop&q=80"
+                  alt="Everyday urban walks and errands"
+                  style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{ padding: '1.5rem' }}>
+                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Everyday Errands &amp; Walks</h3>
+                  <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem', margin: 0 }}>
+                    Keep a pair by the front door for dog walks, school drop-offs, coffee runs, and spontaneous plans.
+                  </p>
                 </div>
-                <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Contemporary Bohemian</h3>
-                <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
-                  Match Jaipur Floral Mojris or Kashmiri Aari Slides with breathable maxi dresses, organic cotton kaftans, or indigo-dyed kurtis for an effortless artistic silhouette.
-                </p>
               </div>
             </AnimateIn>
-
           </div>
         </div>
       </section>
 
-      {/* SECTION 10: MATERIALS SPOTLIGHT */}
+      {/* SECTION 10: MATERIALS & ERGONOMICS SPOTLIGHT */}
       <section className="materials-section section-padding" id="materials-spotlight-section">
         <div className="container">
           <AnimateIn variant="fade-up">
-            <h2 className="section-title">Designed with Ethics & Ergonomics</h2>
-            <p className="section-subtitle">Take a closer look at the advanced materials engineered into every pair of SlideEase footwear.</p>
+            <h2 className="section-title">Designed with Innovation &amp; Ergonomics</h2>
+            <p className="section-subtitle">Take a closer look at the performance materials engineered into every pair of SlideEase™ footwear.</p>
           </AnimateIn>
 
           <div className="materials-grid">
@@ -463,12 +437,11 @@ export default function Home() {
               <div className="material-card" style={{ height: '100%' }}>
                 <div className="material-icon-wrapper" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(201, 169, 97, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
                   </svg>
                 </div>
-                <h3 className="material-h3">Vegan Leather</h3>
-                <p className="material-desc">100% animal-free synthetic leather that mimics the durability and suppleness of real leather, while staying water-resistant and breathable.</p>
+                <h3 className="material-h3">Breathable Flex-Knit Upper</h3>
+                <p className="material-desc">Lightweight, four-way stretch mesh adapts to your foot shape while keeping airflow constant all day long.</p>
               </div>
             </AnimateIn>
 
@@ -479,8 +452,8 @@ export default function Home() {
                     <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
                   </svg>
                 </div>
-                <h3 className="material-h3">Cushioned Memory Foam</h3>
-                <p className="material-desc">Our footbeds feature double-layered memory foam insoles that contour to your feet to reduce arch pressure and absorb walking shock.</p>
+                <h3 className="material-h3">Cloud-Rebound Memory Foam</h3>
+                <p className="material-desc">Double-layered ergonomic footbeds contour to your arch to relieve pressure and absorb walking shock.</p>
               </div>
             </AnimateIn>
 
@@ -488,56 +461,38 @@ export default function Home() {
               <div className="material-card" style={{ height: '100%' }}>
                 <div className="material-icon-wrapper" style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(201, 169, 97, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem auto' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
-                    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
-                    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
-                    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
-                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   </svg>
                 </div>
-                <h3 className="material-h3">Artisanal Woven Canvas</h3>
-                <p className="material-desc">Handcrafted canvas accents colored with natural vegetable dyes, celebrating patterns like Ikat, Mandala block prints, and embroidery.</p>
+                <h3 className="material-h3">Patent-Engineered Heel Cage</h3>
+                <p className="material-desc">Reinforced internal rebound structure guides your foot smoothly inside and locks your heel securely in place.</p>
               </div>
             </AnimateIn>
           </div>
         </div>
       </section>
 
-      {/* SECTION 13: CUSTOMER TESTIMONIALS */}
+      {/* SECTION 13: CUSTOMER TESTIMONIAL */}
       <section className="testimonials-section section-padding" id="customer-reviews-section">
         <div className="container">
           <AnimateIn variant="fade-up">
             <h2 className="section-title">Loved by Thousands</h2>
-            <p className="section-subtitle">Here is what our happy customers say about their walking comfort in SlideEase.</p>
+            <p className="section-subtitle">See why busy professionals, travelers, and everyday walkers are switching to SlideEase™.</p>
           </AnimateIn>
 
           <AnimateIn variant="fade-up" delay={150}>
             <div className="testimonial-slider">
-              {testimonials.map((t, idx) => (
-                <div key={idx} className={`testimonial-card ${activeTestimonial === idx ? 'active' : ''}`} style={{ display: activeTestimonial === idx ? 'block' : 'none' }}>
-                  <div className="testimonial-stars" style={{ color: 'var(--accent-color)', fontSize: '1.2rem', marginBottom: '12px' }}>{t.stars}</div>
-                  <p className="testimonial-text">{t.text}</p>
-                  <div className="testimonial-author" style={{ fontWeight: 700, marginTop: '14px', color: 'var(--primary-color)' }}>{t.author}</div>
-                  <div className="testimonial-author-role" style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>{t.role}</div>
+              <div className="testimonial-card active" style={{ display: 'block' }}>
+                <div className="testimonial-stars" style={{ color: 'var(--accent-color)', fontSize: '1.2rem', marginBottom: '12px' }}>
+                  {featuredTestimonial.stars}
                 </div>
-              ))}
-
-              <div className="testimonial-nav-dots" style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '24px' }}>
-                {testimonials.map((_, idx) => (
-                  <span
-                    key={idx}
-                    className={`testimonial-dot ${activeTestimonial === idx ? 'active' : ''}`}
-                    onClick={() => setActiveTestimonial(idx)}
-                    style={{
-                      width: activeTestimonial === idx ? '24px' : '8px',
-                      height: '8px',
-                      borderRadius: '4px',
-                      background: activeTestimonial === idx ? 'var(--accent-color)' : '#cbd5e1',
-                      cursor: 'pointer',
-                      transition: 'all 0.3s ease'
-                    }}
-                  ></span>
-                ))}
+                <p className="testimonial-text">{featuredTestimonial.text}</p>
+                <div className="testimonial-author" style={{ fontWeight: 700, marginTop: '14px', color: 'var(--primary-color)' }}>
+                  {featuredTestimonial.author}
+                </div>
+                <div className="testimonial-author-role" style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                  {featuredTestimonial.role}
+                </div>
               </div>
             </div>
           </AnimateIn>
@@ -552,12 +507,11 @@ export default function Home() {
               <div className="trust-badge-item">
                 <div className="trust-badge-icon" style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.6rem' }}>
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
                   </svg>
                 </div>
-                <h4 className="trust-badge-title">PETA Approved</h4>
-                <p className="trust-badge-desc">100% Vegan Materials Only</p>
+                <h4 className="trust-badge-title">100% Hands-Free</h4>
+                <p className="trust-badge-desc">Instant step-in heel technology.</p>
               </div>
             </AnimateIn>
 
@@ -565,15 +519,11 @@ export default function Home() {
               <div className="trust-badge-item">
                 <div className="trust-badge-icon" style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.6rem' }}>
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <path d="M3 9h18"/>
-                    <path d="M3 15h18"/>
-                    <path d="M9 3v18"/>
-                    <path d="M15 3v18"/>
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
                   </svg>
                 </div>
-                <h4 className="trust-badge-title">Indian Heritage</h4>
-                <p className="trust-badge-desc">Handcrafted by Local Artisans</p>
+                <h4 className="trust-badge-title">Superior Comfort</h4>
+                <p className="trust-badge-desc">All-day cushioned ergonomic support.</p>
               </div>
             </AnimateIn>
 
@@ -588,7 +538,7 @@ export default function Home() {
                   </svg>
                 </div>
                 <h4 className="trust-badge-title">Free Shipping</h4>
-                <p className="trust-badge-desc">On all orders above ₹999</p>
+                <p className="trust-badge-desc">On all orders above ₹999.</p>
               </div>
             </AnimateIn>
 
@@ -603,7 +553,7 @@ export default function Home() {
                   </svg>
                 </div>
                 <h4 className="trust-badge-title">Easy Exchange</h4>
-                <p className="trust-badge-desc">7-day hassle-free exchanges</p>
+                <p className="trust-badge-desc">7-day hassle-free doorstep exchange.</p>
               </div>
             </AnimateIn>
           </div>
@@ -616,51 +566,50 @@ export default function Home() {
           <AnimateIn variant="fade-up">
             <h2 className="section-title">Follow Us on Instagram</h2>
             <p className="section-subtitle">
-              See how our fashion community styles their SlideEase Footwear. Follow <a href="https://instagram.com/slideease" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-dark)', fontWeight: 600 }}>@SlideEase</a>
+              See how our community steps into effortless style with SlideEase™ Footwear. Follow <a href="https://instagram.com/slideease" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-dark)', fontWeight: 600 }}>@SlideEase</a>
             </p>
           </AnimateIn>
 
           <div className="instagram-grid">
             <AnimateIn variant="fade-up" delay={60}>
               <div className="instagram-item">
-                <img src={cmsImages.instagramImage1 || "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"} alt="Instagram Post 1" />
+                <img src={cmsImages.instagramImage1 || "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80"} alt="SlideEase hands-free sneakers lifestyle" />
                 <div className="instagram-overlay"><span className="instagram-likes">❤️ 1.2k</span></div>
               </div>
             </AnimateIn>
             <AnimateIn variant="fade-up" delay={120}>
               <div className="instagram-item">
-                <img src={cmsImages.instagramImage2 || "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=80"} alt="Instagram Post 2" />
+                <img src={cmsImages.instagramImage2 || "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=80"} alt="SlideEase everyday commute shoes" />
                 <div className="instagram-overlay"><span className="instagram-likes">❤️ 980</span></div>
               </div>
             </AnimateIn>
             <AnimateIn variant="fade-up" delay={180}>
               <div className="instagram-item">
-                <img src={cmsImages.instagramImage3 || "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&auto=format&fit=crop&q=80"} alt="Instagram Post 3" />
+                <img src={cmsImages.instagramImage3 || "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&auto=format&fit=crop&q=80"} alt="SlideEase travel ready sneakers" />
                 <div className="instagram-overlay"><span className="instagram-likes">❤️ 1.5k</span></div>
               </div>
             </AnimateIn>
             <AnimateIn variant="fade-up" delay={240}>
               <div className="instagram-item">
-                <img src={cmsImages.instagramImage4 || "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&auto=format&fit=crop&q=80"} alt="Instagram Post 4" />
+                <img src={cmsImages.instagramImage4 || "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&auto=format&fit=crop&q=80"} alt="SlideEase cushioned outsole detail" />
                 <div className="instagram-overlay"><span className="instagram-likes">❤️ 870</span></div>
               </div>
             </AnimateIn>
             <AnimateIn variant="fade-up" delay={300}>
               <div className="instagram-item">
-                <img src={cmsImages.instagramImage5 || "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=80"} alt="Instagram Post 5" />
+                <img src={cmsImages.instagramImage5 || "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&auto=format&fit=crop&q=80"} alt="SlideEase urban street style" />
                 <div className="instagram-overlay"><span className="instagram-likes">❤️ 2.1k</span></div>
               </div>
             </AnimateIn>
             <AnimateIn variant="fade-up" delay={360}>
               <div className="instagram-item">
-                <img src={cmsImages.instagramImage6 || "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&auto=format&fit=crop&q=80"} alt="Instagram Post 6" />
+                <img src={cmsImages.instagramImage6 || "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=400&auto=format&fit=crop&q=80"} alt="SlideEase minimal slip-on styling" />
                 <div className="instagram-overlay"><span className="instagram-likes">❤️ 1.1k</span></div>
               </div>
             </AnimateIn>
           </div>
         </div>
       </section>
-
     </>
   );
 }

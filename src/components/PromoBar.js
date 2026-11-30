@@ -48,18 +48,18 @@ export default function PromoBar() {
   if (pathname?.startsWith('/admin') || dismissed) return null;
 
   const messages = [
-    <><strong>🚀 Grand Launch Sale!</strong> Use code <strong>SLIDEEASE10</strong> for 10% off your first pair + Free Shipping across India on orders above ₹999!</>,
-    <>Hands-Free Step-In Technology &bull; Zero Bending Required &bull; Wide-Toe Anatomical Comfort</>,
-    <>7-Day Hassle-Free Size Exchanges &bull; Pan-India Express Delivery</>,
+    <><strong>🚀 Welcome to SlideEase™!</strong> Use code <strong>SLIDE15</strong> for 15% off your first order + Free Shipping above ₹999!</>,
+    <>Step In. Walk Out. Zero Hands Required &bull; Patent-Engineered Heel Tech</>,
+    <>7-Day Hassle-Free Doorstep Exchanges &bull; Pan-India Express Delivery</>,
   ];
 
   const points = userState?.points || 0;
-  const tierName = points >= 1500 ? 'Master Guild VIP' : points >= 500 ? 'Connoisseur' : 'Apprentice';
+  const tierName = points >= 1500 ? 'VIP Member' : points >= 500 ? 'Gold Member' : 'Member';
 
   return (
     <div className="promo-bar" id="promo-bar-section">
       <div className="promo-bar-container">
-        <span className="promo-heritage-tag">&#x2736; Grand Launch</span>
+        <span className="promo-heritage-tag">&#x2736; Hands-Free</span>
         <Link 
           href="/shop" 
           id="promo-text" 

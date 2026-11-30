@@ -188,8 +188,9 @@ export default function PromoPopup() {
           transition: 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease',
           zIndex: 10001,
           width: '92%', maxWidth: '500px',
+          maxHeight: '90dvh',
+          overflowY: 'auto',
           borderRadius: '16px',
-          overflow: 'hidden',
           boxShadow: '0 24px 80px rgba(0,0,0,0.5)',
           background: bg,
           color: textColor,
@@ -205,7 +206,7 @@ export default function PromoPopup() {
             width: '100%',
             overflow: 'hidden',
             position: 'relative',
-            maxHeight: '240px',
+            maxHeight: '220px',
             backgroundColor: 'rgba(0,0,0,0.15)',
             display: 'flex',
             alignItems: 'center',
@@ -213,12 +214,12 @@ export default function PromoPopup() {
           }}>
             <img
               src={popup.image}
-              alt=""
+              alt="SlideEase hands-free footwear"
               style={{
                 width: '100%',
                 height: 'auto',
-                maxHeight: '240px',
-                objectFit: 'contain',
+                maxHeight: '220px',
+                objectFit: 'cover',
                 display: 'block',
               }}
             />
@@ -231,7 +232,10 @@ export default function PromoPopup() {
         )}
 
         {/* Content */}
-        <div style={{ padding: '1.8rem 2rem 2rem' }}>
+        <div style={{ padding: 'clamp(1.25rem, 3vw, 1.8rem) clamp(1.25rem, 4vw, 2rem) 1.75rem' }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: accent, marginBottom: '0.4rem' }}>
+            {popup.promoLabel || 'WELCOME TO SLIDEEASE'}
+          </div>
           {popup.heading && (
             <h2 id="promo-popup-heading" style={{ margin: '0 0 0.3rem', fontSize: '1.4rem', fontWeight: 700, fontFamily: 'var(--font-heading, inherit)', color: textColor, lineHeight: 1.3 }}>
               {popup.heading}

@@ -19,27 +19,27 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').trim() || 'https://slid
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'SlideEase | Ascend with Heritage — Handcrafted Indian Vegan Luxury',
-    template: '%s | SlideEase'
+    default: 'SlideEase™ | Hands-Free Step-In Footwear',
+    template: '%s | SlideEase™'
   },
-  description: 'Ascend with Heritage with SlideEase: Handcrafted Indian vegan leather sandals, slides, and loafers. Generations of craft, plant-based cork, and modern ergonomic comfort.',
-  keywords: ['ascend with heritage', 'slideease', 'vegan footwear', 'handcrafted indian shoes', 'cork slides', 'artisanal loafers', 'cruelty free luxury'],
-  authors: [{ name: 'SlideEase' }],
-  creator: 'SlideEase',
-  publisher: 'SlideEase',
+  description: 'Step into effortless comfort with SlideEase™ hands-free footwear. Discover innovative step-in heel technology, lightweight cushioning, and modern everyday style.',
+  keywords: ['slideease', 'hands-free footwear', 'step-in sneakers', 'slip-on shoes', 'rebound heel counter', 'zero-lace sneakers', 'comfort footwear india'],
+  authors: [{ name: 'SlideEase™' }],
+  creator: 'SlideEase™',
+  publisher: 'SlideEase™',
   robots: 'index, follow',
   openGraph: {
-    title: 'SlideEase | Ascend with Heritage — Handcrafted Indian Vegan Luxury',
-    description: 'Every stitch carries a hand. Every step carries a story. Handcrafted cruelty-free footwear bridging centuries of Indian craftsmanship with modern ergonomic soles.',
-    images: [{ url: '/og_image.png', width: 1200, height: 630, alt: 'SlideEase Footwear' }],
+    title: 'SlideEase™ | Hands-Free Step-In Footwear',
+    description: 'Step In. Walk Out. Zero Hands Required. Engineered with our signature contoured hands-free heel counter for effortless slip-on comfort.',
+    images: [{ url: '/og_image.png', width: 1200, height: 630, alt: 'SlideEase™ Hands-Free Footwear' }],
     type: 'website',
     url: siteUrl,
-    siteName: 'SlideEase'
+    siteName: 'SlideEase™'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SlideEase | Ascend with Heritage',
-    description: 'Handcrafted Indian vegan footwear combining heritage motifs with modern sole comfort. Free shipping nationwide.',
+    title: 'SlideEase™ | Hands-Free Step-In Footwear',
+    description: 'Step into effortless comfort with SlideEase™ hands-free footwear. Innovative step-in heel technology and all-day ergonomic cushioning.',
     images: ['/og_image.png']
   },
   icons: {

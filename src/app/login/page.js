@@ -261,7 +261,7 @@ function LoginContent() {
       const res = await fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: regName, email: regEmail, password: regPassword }) });
       const data = await res.json();
       if (data.success) {
-        setRegSuccess('Account created! Preparing your artisan suite...');
+        setRegSuccess('Account created! Preparing your member suite...');
         const loginRes = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: regEmail, password: regPassword }) });
         const loginData = await loginRes.json();
         if (loginData.success) {
@@ -307,7 +307,7 @@ function LoginContent() {
           <Link href="/" style={{ display: 'inline-block', marginBottom: '0.75rem' }}>
             <img src="/assets/logo.png" alt="SlideEase" style={{ height: '46px', width: 'auto', margin: '0 auto', display: 'block' }} />
           </Link>
-          <p style={{ fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--accent-color)', fontWeight: 700, margin: 0 }}>Artisan Footwear Member Suite</p>
+          <p style={{ fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--accent-color)', fontWeight: 700, margin: 0 }}>HANDS-FREE FOOTWEAR MEMBER SUITE</p>
         </div>
 
         <div style={{ display: 'flex', background: '#f8fafc', padding: '4px', borderRadius: '10px', border: '1px solid #e2e8f0', marginBottom: '2rem' }}>
@@ -324,7 +324,7 @@ function LoginContent() {
           <div className="auth-form-wrapper" id="form-login">
             <div style={{ marginBottom: '1.5rem' }}>
               <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.35rem', fontWeight: 700, color: 'var(--primary-color)', margin: '0 0 0.35rem 0' }}>Welcome Back</h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: 0 }}>Access your orders, saved addresses, and concierge support.</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', margin: 0 }}>Track your orders, manage saved addresses, and access priority warranty support.</p>
             </div>
             {loginError && <div style={{ padding: '0.85rem 1rem', backgroundColor: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', color: '#991b1b', fontSize: '0.82rem', fontWeight: 600, display: 'flex', alignItems: 'flex-start', gap: '0.6rem', marginBottom: '1.25rem' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" style={{ flexShrink: 0, marginTop: '1px' }}><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span>{loginError}</span></div>}
             {loginSuccess && <div style={{ padding: '0.85rem 1rem', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', borderRadius: '8px', fontSize: '0.82rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>{loginSuccess}</span></div>}
@@ -405,8 +405,8 @@ function LoginContent() {
           </div>
         )}
 
-        <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-around', alignItems: 'center', fontSize: '0.72rem', color: '#64748b' }}>
-          {['100% PETA Vegan', '7-Day Returns', 'Secure Checkout'].map((badge) => (
+        <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-around', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.72rem', color: '#64748b' }}>
+          {['Patent-Engineered Heel Tech', '7-Day Easy Returns', 'Secure Checkout'].map((badge) => (
             <span key={badge} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               {badge}

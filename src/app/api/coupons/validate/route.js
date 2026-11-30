@@ -12,7 +12,11 @@ export async function GET(request) {
     }
     
     const db = await getDb();
-    const coupon = await db.collection('coupons').findOne({ code: code.toUpperCase() });
+    let coupon = await db.collection('coupons').findOne({ code: code.toUpperCase() });
+
+    if (!coupon && code.toUpperCase() === 'SLIDE15') {
+      coupon = { code: 'SLIDE15', discount: 15, type: 'percentage', minOrder: 0, active: true };
+    }
     
     if (!coupon) {
       return NextResponse.json({ success: false, error: 'Invalid coupon code' }, { status: 404 });
@@ -81,7 +85,11 @@ export async function POST(request) {
     }
 
     const db = await getDb();
-    const coupon = await db.collection('coupons').findOne({ code: code.trim().toUpperCase() });
+    let coupon = await db.collection('coupons').findOne({ code: code.trim().toUpperCase() });
+
+    if (!coupon && code.trim().toUpperCase() === 'SLIDE15') {
+      coupon = { code: 'SLIDE15', discount: 15, type: 'percentage', minOrder: 0, active: true };
+    }
 
     if (!coupon) {
       return NextResponse.json({ success: false, error: 'Invalid coupon code' }, { status: 404 });

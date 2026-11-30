@@ -4,6 +4,8 @@ import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useCompare } from '@/context/CompareContext';
+import SizeGuideModal from './SizeGuideModal';
+import { DEFAULT_SIZE_GUIDE_SETTINGS } from '@/lib/size-guide-data';
 
 export default function ProductCard({ product }) {
   const { addToCart, toggleWishlist, wishlist } = useCart();
@@ -152,6 +154,17 @@ function QuickBuyModal({ product, onClose, addToCart }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [error, setError] = useState('');
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
+  const [sizeGuideConfig, setSizeGuideConfig] = useState(DEFAULT_SIZE_GUIDE_SETTINGS);
+
+  React.useEffect(() => {
+    fetch('/api/settings/size-guide', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((res) => {
+        if (res.success && res.data) setSizeGuideConfig(res.data);
+      })
+      .catch(() => {});
+  }, []);
 
   const getStock = (sz) => {
     if (product.sizeStock && sz !== null) return product.sizeStock[String(sz)] ?? 10;
@@ -208,7 +221,18 @@ function QuickBuyModal({ product, onClose, addToCart }) {
         <div style={{ padding: '1.25rem' }}>
           {hasSizes && (
             <div style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-color)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Select Size (UK)</div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Select Size (UK)</span>
+                {sizeGuideConfig.enabled && sizeGuideConfig.showOnQuickView && (
+                  <button
+                    type="button"
+                    onClick={() => setShowSizeGuide(true)}
+                    style={{ background: 'none', border: 'none', padding: 0, fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-dark)', textDecoration: 'underline', cursor: 'pointer' }}
+                  >
+                    📏 View Size Guide
+                  </button>
+                )}
+              </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                 {sizes.map((sz) => {
                   const szStock = getStock(sz);
@@ -246,6 +270,12 @@ function QuickBuyModal({ product, onClose, addToCart }) {
           </Link>
         </div>
       </div>
+
+      <SizeGuideModal
+        isOpen={showSizeGuide}
+        onClose={() => setShowSizeGuide(false)}
+        imageUrl={sizeGuideConfig.imageUrl}
+      />
     </>
   );
 }

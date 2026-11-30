@@ -70,36 +70,41 @@ export default function FaqPage() {
       q: 'What if I receive a damaged or wrong product?',
       a: 'Contact us within 48 hours of delivery with photos of the damage. We\'ll arrange an immediate free replacement or full refund. In most cases, you don\'t need to return the damaged product.',
     },
-    // PRODUCTS
+    // PRODUCTS & SIZING
     {
       category: 'products',
-      q: 'How does the hands-free technology actually work?',
-      a: 'SlideEase shoes are built with an engineered, flexible heel counter and leading-edge internal architecture. When you step down, the heel compresses to let your foot glide in smoothly, then immediately snaps back into place to lock your foot securely. You get the stability of a performance shoe with the ease of a slide.',
+      q: 'How does SlideEase™ hands-free technology work compared to regular shoes?',
+      a: 'Unlike traditional shoes that crush at the back or require laces and shoehorns, SlideEase™ features a flexible, structural rebound heel counter. It compresses smoothly as your foot slides in and springs back to hug your heel securely.',
     },
     {
       category: 'products',
-      q: 'Who are SlideEase shoes designed for?',
-      a: 'Everyone! They are built for busy professionals and achievers who frequently need to remove their shoes throughout the day (at temples, offices, or homes). They are also deeply beneficial for elders, pregnant women, or anyone suffering from back pain, flexibility issues, or arthritis, as they completely eliminate the need to bend down.',
-    },
-    {
-      category: 'products',
-      q: 'What is the benefit of the Wide-Toe Design?',
-      a: 'Traditional shoes pinch your toes together, which can cause pain and imbalance over time. Our wide-toe design mimics the natural shape of your foot. This allows your toes to splay naturally, giving you significantly better real-world stability, pressure distribution, and peak comfort during long hours of standing or walking.',
+      q: 'Who are SlideEase™ shoes designed for?',
+      a: 'SlideEase™ is built for anyone who values effortless convenience, superior comfort, and modern style—including busy professionals, frequent travelers, parents on the go, and anyone looking to eliminate bending or tying laces.',
     },
     {
       category: 'products',
       q: 'How do I choose the correct shoe size?',
-      a: 'We follow standard UK/Indian footwear sizes. Select the size you normally wear in formal shoes. If you are in between sizes (e.g., UK 7.5), we recommend ordering one size up (UK 8) for maximum comfort in slides and slip-ons. Check the Size Guide on each product page for detailed measurements.',
+      a: 'SlideEase™ shoes fit true to standard sizing with a snug, adaptive heel lock. If you are between sizes or prefer extra room for thicker socks, we recommend sizing up by half a size. Check our Size Guide for exact foot-length measurements.',
     },
     {
       category: 'products',
-      q: 'Are your shoes really 100% vegan?',
-      a: 'Yes! Every SlideEase product is certified PETA-Approved Vegan. We use zero animal products — our "leather" is premium synthetic vegan leather, and our canvas is handwoven from cotton and jute fibers. Even our adhesives are plant-based.',
+      q: 'How does SlideEase™ sizing work?',
+      a: 'SlideEase™ uses a direct 1-to-1 inch system: measure your foot from heel to longest toe in inches, and that number is your SlideEase™ Size (for example, 9.5 inches = Size 9.5). You can also select using your familiar UK, US, or EU size.',
     },
     {
       category: 'products',
-      q: 'Are they machine washable?',
-      a: 'Due to the leading-edge tech and double-layer water-resistant materials in select models, we recommend wiping them down with a damp cloth and mild soap. Avoid machine washing or submerging them completely to preserve the water-resistant layers.',
+      q: 'What if my measurement falls between two sizes?',
+      a: 'We recommend rounding UP to the next half size (for example, if your foot measures 9.75 inches, choose Size 10) for optimal step-in ease and toe room.',
+    },
+    {
+      category: 'products',
+      q: 'What is covered under the 100% Perfect Fit Guarantee?',
+      a: 'If you follow our 5-step measuring guide and your pair doesn’t fit as expected, we offer a free 7-day doorstep size exchange in accordance with our online exchange policy.',
+    },
+    {
+      category: 'products',
+      q: 'How do I clean and care for my SlideEase™ shoes?',
+      a: 'Wipe the sleek outer upper with a damp microfiber cloth and mild soap. Air-dry away from direct heat. Avoid machine washing to preserve the structural integrity of the rebound heel counter.',
     },
     // ACCOUNT
     {

@@ -338,7 +338,7 @@ export default function SplitScreenIntro() {
             whiteSpace: 'nowrap',
           }}
         >
-          Ascend with Heritage
+          STEP IN. MOVE FAST.
         </p>
       </div>
     </div>
