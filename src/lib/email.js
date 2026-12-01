@@ -100,7 +100,7 @@ function baseEmailTemplate({ title, heading, bodyContent, footerNote }) {
         <!-- Header -->
         <div style="background-color: #1a2421; padding: 32px 24px; text-align: center;">
           <h1 style="color: #ffffff; font-size: 26px; font-weight: 700; margin: 0; letter-spacing: 2px;">SLIDEEASE</h1>
-          <p style="color: #d1d5db; font-size: 13px; margin: 6px 0 0 0; text-transform: uppercase; letter-spacing: 1.5px;">Artisanal Handcrafted Footwear</p>
+          <p style="color: #d1d5db; font-size: 13px; margin: 6px 0 0 0; text-transform: uppercase; letter-spacing: 1.5px;">Effortless Hands-Free Footwear</p>
         </div>
         
         <!-- Main Content -->
@@ -111,7 +111,7 @@ function baseEmailTemplate({ title, heading, bodyContent, footerNote }) {
 
         <!-- Footer -->
         <div style="background-color: #f1f5f9; padding: 24px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0;">
-          <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">SlideEase Footwear &bull; Cruelty-Free Artisanal Craftsmanship</p>
+          <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">SlideEase™ Footwear &bull; Hands-Free Step-In Technology</p>
           <p style="margin: 0 0 8px 0;">Need assistance? Reach our concierge at <a href="mailto:${BUSINESS_EMAILS.SUPPORT}" style="color: #b45309; text-decoration: none;">${BUSINESS_EMAILS.SUPPORT}</a></p>
           ${footerNote ? `<p style="margin: 8px 0 0 0; font-size: 11px; color: #94a3b8;">${footerNote}</p>` : ''}
         </div>
@@ -142,7 +142,7 @@ export async function sendOrderConfirmationEmail(order) {
 
   const bodyContent = `
     <p style="color: #334155; font-size: 15px; line-height: 1.6;">Dear ${customerName},</p>
-    <p style="color: #334155; font-size: 15px; line-height: 1.6;">Thank you for choosing SlideEase. Our master footwear artisans are now handcrafting and preparing your order for dispatch.</p>
+    <p style="color: #334155; font-size: 15px; line-height: 1.6;">Thank you for choosing SlideEase™. Our fulfillment team is now preparing and inspecting your hands-free footwear order for dispatch.</p>
     
     <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin: 24px 0;">
       <div style="font-size: 12px; color: #64748b; text-transform: uppercase; font-weight: 700;">Order Reference</div>
@@ -432,7 +432,7 @@ export async function sendReturnInspectionEmail(returnDoc, inspectionResult = {}
   const bodyContent = `
     <p style="color: #334155; font-size: 15px; line-height: 1.6;">Dear ${customerName},</p>
     <p style="color: #334155; font-size: 15px; line-height: 1.6;">
-      Your returned footwear has arrived at our Powai workshop and undergone artisanal quality inspection.
+      Your returned footwear has arrived at our Powai fulfillment center and undergone quality inspection.
     </p>
 
     <div style="background-color: ${passed ? '#f0fdf4' : '#fef2f2'}; border: 1px solid ${passed ? '#bbf7d0' : '#fecaca'}; border-radius: 8px; padding: 18px; margin: 24px 0;">

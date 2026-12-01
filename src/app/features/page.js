@@ -41,7 +41,7 @@ export default async function FeaturesPage() {
           ) : (
             <div>
               <h2>Engineered for Effortless Movement</h2>
-              <p>SlideEase combines generational handloom artistry with modern ergonomic footwear engineering.</p>
+              <p>SlideEase combines flexible rebound heel-counter technology with modern ergonomic footwear engineering.</p>
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', margin: '2rem 0' }}>
                 <div style={{ background: 'var(--bg-light)', padding: '1.5rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
@@ -58,7 +58,7 @@ export default async function FeaturesPage() {
                 </div>
                 <div style={{ background: 'var(--bg-light)', padding: '1.5rem', borderRadius: '10px', border: '1px solid var(--border-color)' }}>
                   <h3>✦ Arch-Support Contoured Footbed</h3>
-                  <p>Orthopedic-grade arch contouring that maintains balanced body posture throughout long festive and workday wear.</p>
+                  <p>Orthopedic-grade arch contouring that maintains balanced body posture throughout long commute and workday wear.</p>
                 </div>
               </div>
             </div>

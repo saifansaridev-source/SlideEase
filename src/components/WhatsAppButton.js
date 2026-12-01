@@ -24,7 +24,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href={`https://wa.me/${waNumber}?text=Hi%20SlideEase!%20I%20have%20an%20inquiry%20regarding%20artisan%20footwear.`}
+      href={`https://wa.me/${waNumber}?text=Hi%20SlideEase!%20I%20have%20an%20inquiry%20regarding%20hands-free%20footwear.`}
       className="whatsapp-float-btn"
       id="whatsapp-float-btn"
       target="_blank"

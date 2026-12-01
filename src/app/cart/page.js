@@ -414,9 +414,9 @@ export default function CartPage() {
                       onChange={handleGiftWrapChange}
                     />
                     <div>
-                      <span>Add Premium Artisan Gift Wrap (₹49)</span>
+                      <span>Add Premium Gift Wrap (₹49)</span>
                       <p className="gift-desc">
-                        Send this as an exquisite present! We wrap your order in reusable artisan handmade box paper, satin ribbon, and include a personalized handwritten message card.
+                        Send this as an exquisite present! We wrap your order in reusable premium gift box paper, satin ribbon, and include a personalized message card.
                       </p>
                     </div>
                   </label>
@@ -507,7 +507,7 @@ export default function CartPage() {
 
                   {giftWrap && (
                     <div className="summary-row">
-                      <span>Artisan Gift Wrap</span>
+                      <span>Premium Gift Wrap</span>
                       <span style={{ fontWeight: 600 }}>+₹49</span>
                     </div>
                   )}
@@ -562,7 +562,7 @@ export default function CartPage() {
             Complete Your Look
           </h2>
           <p className="section-subtitle" style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '2.5rem' }}>
-            Add these artisan accessories and footwear care essentials to extend the life of your vegan shoes.
+            Add these footwear care essentials and accessories to extend the life of your SlideEase™ shoes.
           </p>
           
           <div className="materials-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>

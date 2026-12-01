@@ -6,7 +6,7 @@ export async function generateMetadata() {
   const cmsPage = await getCmsPage('shipping-returns');
   return {
     title: cmsPage?.metaTitle || 'Shipping & Returns Policy | SlideEase Footwear',
-    description: cmsPage?.metaDesc || 'Review our India-wide delivery timelines, express shipping, and 30-day hassle-free returns and exchange policy at SlideEase Footwear.',
+    description: cmsPage?.metaDesc || 'Review our India-wide delivery timelines, express shipping, and 7-day hassle-free returns and exchange policy at SlideEase Footwear.',
   };
 }
 
@@ -51,7 +51,7 @@ export default async function ShippingReturnsPage() {
                 <li><a href="#delivery-timelines">2. Delivery Zones & Estimated Timelines</a></li>
                 <li><a href="#shipping-charges">3. Shipping Rates & COD Policy</a></li>
                 <li><a href="#tracking">4. Tracking Your Order</a></li>
-                <li><a href="#returns-policy">5. 30-Day Return & Exchange Policy</a></li>
+                <li><a href="#returns-policy">5. 7-Day Return &amp; Exchange Policy</a></li>
                 <li><a href="#return-steps">6. How to Initiate a Return or Exchange</a></li>
                 <li><a href="#refund-process">7. Refund Timelines & Payment Modes</a></li>
                 <li><a href="#contact-support">8. Customer Assistance</a></li>
@@ -139,10 +139,10 @@ export default async function ShippingReturnsPage() {
 
             {/* SECTION 5: Returns & Exchange */}
             <div className="legal-section" id="returns-policy">
-              <h2>5. 30-Day Hassle-Free Returns & Exchange</h2>
+              <h2>5. 7-Day Hassle-Free Returns &amp; Exchange</h2>
               <p>
-                We want you to feel confident and comfortable in every step. If the size isn't right, or the design 
-                doesn't meet your expectations, we offer a straightforward <strong>30-day return or exchange window</strong> from the date of delivery.
+                We want you to feel confident and comfortable in every step. If the size isn&apos;t right, or the design 
+                doesn&apos;t meet your expectations, we offer a straightforward <strong>7-day doorstep return or exchange window</strong> from the date of delivery.
               </p>
 
               <div style={{ backgroundColor: 'var(--bg-light)', padding: '1.5rem', borderRadius: '8px', margin: '1.5rem 0', borderLeft: '4px solid var(--accent-color)' }}>

@@ -23,7 +23,7 @@ export const MOCK_ORDERS = [
     orderId: 'ORD-7294',
     customer: { firstname: 'Aditya', lastname: 'Verma', email: 'aditya@example.com', phone: '+91 98765 43210' },
     items: [
-      { id: 'prod-01', name: 'Peacock Ikat Loafers', price: 1499, qty: 1, size: '8' }
+      { id: 'prod-01', name: "Men's GlideWave Olive Toggle-Lace Sneakers", price: 2999, qty: 1, size: '8' }
     ],
     total: 1349,
     status: 'pending',
@@ -33,7 +33,7 @@ export const MOCK_ORDERS = [
     orderId: 'ORD-6129',
     customer: { firstname: 'Neha', lastname: 'Mehta', email: 'neha@example.com', phone: '+91 91234 56789' },
     items: [
-      { id: 'prod-02', name: 'Kutch Embroidered Juttis', price: 1299, qty: 1, size: '7' }
+      { id: 'prod-02', name: "Women's GlideWave Pastel Multi Toggle-Lace Sneakers", price: 2999, qty: 1, size: '7' }
     ],
     total: 1169,
     status: 'delivered',

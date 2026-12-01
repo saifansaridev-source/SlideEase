@@ -115,7 +115,7 @@ function ShopContent() {
   };
 
   const heroTitles = {
-    all:    'Artisanal Footwear Catalog',
+    all:    'Hands-Free Footwear Catalog',
     mens:   "Men's Footwear Collection",
     womens: "Women's Footwear Collection",
   };
@@ -134,11 +134,11 @@ function ShopContent() {
       <section className="page-hero" id="shop-hero-section" style={{ backgroundImage: "url('/og_image.png')" }}>
         <div className="page-hero-overlay" />
         <div className="page-hero-content">
-          <span className="page-hero-tagline">Limited Weaves</span>
+          <span className="page-hero-tagline">Step In. Stand Out.</span>
           <h1 className="page-hero-title">{heroTitles[category] || heroTitles.all}</h1>
           <p className="page-hero-desc">
-            Browse our premium catalog of men&apos;s and women&apos;s slides, sandals, and loafers
-            handcrafted using animal-free vegan leather and woven heritage weaves.
+            Browse our premium catalog of men&apos;s and women&apos;s slip-on sneakers, sports runners, and everyday walking shoes —
+            engineered with instant step-in heel technology and superior all-day comfort.
           </p>
         </div>
       </section>
@@ -229,8 +229,8 @@ function ShopContent() {
           id="shop-pagination-section"
         >
           <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '2rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            <p>Showing {products.length} handcrafted footwear design{products.length !== 1 ? 's' : ''}.</p>
-            <p style={{ fontSize: '0.8rem', marginTop: '0.3rem' }}>Every pair is custom-crafted in limited quantities by our local weavers.</p>
+            <p>Showing {products.length} hands-free footwear style{products.length !== 1 ? 's' : ''}.</p>
+            <p style={{ fontSize: '0.8rem', marginTop: '0.3rem' }}>Every pair is engineered with our flexible rebound heel counter for effortless entry.</p>
           </div>
         </section>
       )}
@@ -239,28 +239,13 @@ function ShopContent() {
       <section className="materials-section section-padding" id="shop-style-guide-section" style={{ backgroundColor: '#faf8f5', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
         <div className="container">
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
-            <span className="craft-eyebrow">✦ Sartorial Synergy</span>
-            <h2 className="section-title">How To Style SlideEase</h2>
-            <p className="section-subtitle">Our handcrafted footwear is versatile, effortlessly accentuating ethnic, formal, and smart-casual silhouettes alike.</p>
+            <span className="craft-eyebrow">✦ Versatile by Design</span>
+            <h2 className="section-title">How To Style SlideEase™</h2>
+            <p className="section-subtitle">Sleek silhouettes engineered for effortless wear — seamlessly elevating office attire, travel outfits, and off-duty looks.</p>
           </div>
           
           <div className="materials-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {/* Card 1: Ethno-Formal */}
-            <div className="material-card" style={{ background: '#ffffff', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem' }}>
-              <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2 8 8h8l-4-6Z"/>
-                  <path d="M8 8v14h8V8"/>
-                  <path d="M4 10h16"/>
-                </svg>
-              </div>
-              <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Ethno-Formal Elegance</h3>
-              <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
-                Pair our Maharaja Velvet Loafers or Royal Mandala slides with Nehru jackets, raw silk bandhgalas, or handloom cotton kurtas for celebrations and black-tie evenings.
-              </p>
-            </div>
-
-            {/* Card 2: Smart-Casual */}
+            {/* Card 1: Elevated Executive */}
             <div className="material-card" style={{ background: '#ffffff', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem' }}>
               <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -268,51 +253,60 @@ function ShopContent() {
                   <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
                 </svg>
               </div>
-              <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Smart-Casual Appeal</h3>
+              <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Elevated Executive</h3>
               <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
-                Slip on the Peacock Ikat Loafers or Classic Tan Vegan slides with tapered chinos, polo shirts, or selvedge denim for relaxed boardrooms and weekend retreats.
+                Pair our Executive Step-In Loafers with tailored trousers, blazers, or crisp button-downs for sharp boardroom polish without sacrificing comfort.
               </p>
             </div>
 
-            {/* Card 3: Bohemian */}
+            {/* Card 2: Smart-Casual Daily */}
+            <div className="material-card" style={{ background: '#ffffff', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem' }}>
+              <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+              </div>
+              <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Smart-Casual Daily</h3>
+              <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
+                Slip into the AeroKnit Slip-On Sneakers with tapered chinos, polo shirts, or dark denim for an understated, contemporary look.
+              </p>
+            </div>
+
+            {/* Card 3: Effortless Travel & Active */}
             <div className="material-card" style={{ background: '#ffffff', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', padding: '2rem' }}>
               <div className="material-icon-wrapper" style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'rgba(26, 35, 50, 0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.2rem auto' }}>
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                 </svg>
               </div>
-              <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Contemporary Bohemian</h3>
+              <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.2rem' }}>Effortless Travel &amp; Active</h3>
               <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem' }}>
-                Match Jaipur Floral Mojris or Kashmiri Aari Slides with breathable maxi dresses, organic linen skirts, or indigo-dyed kurtis for an effortless artistic silhouette.
+                Match the CloudStride Comfort Slip-Ons with joggers, athleisure, or weekend wear — built for fast airport security and all-day walking.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── ARTISANAL HERITAGE ──────────────────────────────────────────── */}
-      <section className="brand-story-section section-padding" id="shop-heritage-section">
+      {/* ── EFFORTLESS INNOVATION ────────────────────────────────────────── */}
+      <section className="brand-story-section section-padding" id="shop-innovation-section">
         <div className="container">
           <div className="brand-story-grid">
             <div className="brand-story-image">
               <img
                 src={weavingGuildsImage}
-                alt="Weaving and leather crafting details"
+                alt="SlideEase hands-free heel counter and cushioned sole"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', aspectRatio: '1.25' }}
               />
             </div>
             <div className="brand-story-text">
-              <span className="brand-story-sub">Sustainable Sourcing</span>
-              <h2 className="brand-story-h2">Empowering Local Weaving Guilds</h2>
+              <span className="brand-story-sub">Effortless Innovation</span>
+              <h2 className="brand-story-h2">Engineered for Instant, Hands-Free Entry</h2>
               <p className="brand-story-p">
-                By purchasing a pair of SlideEase shoes, you become a patron of local Indian weavers.
-                We partner directly with artisan clusters in Gujarat, Rajasthan, and Madhya Pradesh,
-                paying fair wages and providing continuous employment. This allows us to source genuine
-                handloom fabrics while helping sustain traditional weaving techniques passed down through generations.
+                Every pair of SlideEase™ shoes features our signature spring-back heel counter — precision-engineered to flex smoothly under your foot and snap securely back into place the moment you step in.
               </p>
               <p className="brand-story-p">
-                Every fabric piece has minor, unique weave textures, making your pair truly one-of-a-kind.
-                Thank you for walking hand-in-hand with Startup India Business and local Indian artisans.
+                Crafted with breathable engineered uppers and cloud-like ergonomic soles, SlideEase™ delivers a locked-in fit for commuters, professionals, and travellers.
               </p>
             </div>
           </div>

@@ -19,7 +19,7 @@ export default function AdminProducts() {
   // Form states
   const [name, setName] = useState('');
   const [category, setCategory] = useState('womens');
-  const [type, setType] = useState('slides');
+  const [type, setType] = useState('sneakers');
   const [price, setPrice] = useState('');
   const [originalPrice, setOriginalPrice] = useState('');
   const [desc, setDesc] = useState('');
@@ -52,13 +52,13 @@ export default function AdminProducts() {
   const [newVarPrice, setNewVarPrice] = useState('');
   const [newVarOriginalPrice, setNewVarOriginalPrice] = useState('');
   const [newVarSku, setNewVarSku] = useState('');
-  const [newVarImage, setNewVarImage] = useState('/assets/sandals.png');
+  const [newVarImage, setNewVarImage] = useState('https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg');
   const [newVarStock, setNewVarStock] = useState('in-stock');
   const [newVarSizes, setNewVarSizes] = useState('5, 6, 7, 8, 9, 10');
   const [newVarDesc, setNewVarDesc] = useState('');
 
   // Media fields
-  const [image, setImage] = useState('/assets/slides.png');
+  const [image, setImage] = useState('https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg');
   const [gallery, setGallery] = useState('');
   const [isUploading, setIsUploading] = useState(false);
 
@@ -111,7 +111,7 @@ export default function AdminProducts() {
   const resetForm = () => {
     setName('');
     setCategory(categories[0]?.slug || 'womens');
-    setType('slides');
+    setType('sneakers');
     setPrice('');
     setOriginalPrice('');
     setDesc('');
@@ -130,7 +130,7 @@ export default function AdminProducts() {
     setMaterial('Vegan Leather');
     setColor('tan');
     setSizes('6, 7, 8, 9, 10');
-    setImage('/assets/slides.png');
+    setImage('https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg');
     setGallery('');
     setVariantsList([]);
     setNewVarName('');
@@ -139,7 +139,7 @@ export default function AdminProducts() {
     setNewVarPrice('');
     setNewVarOriginalPrice('');
     setNewVarSku('');
-    setNewVarImage('/assets/sandals.png');
+    setNewVarImage('https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg');
     setNewVarStock('in-stock');
     setNewVarSizes('5, 6, 7, 8, 9, 10');
     setNewVarDesc('');
@@ -155,7 +155,7 @@ export default function AdminProducts() {
     setEditingProduct(product);
     setName(product.name || '');
     setCategory(product.category || 'womens');
-    setType(product.type || 'slides');
+    setType(product.type || 'sneakers');
     setPrice(product.price ? String(product.price) : '');
     setOriginalPrice(product.originalPrice ? String(product.originalPrice) : '');
     setDesc(product.desc || '');
@@ -178,7 +178,7 @@ export default function AdminProducts() {
     setSizes(Array.isArray(product.sizes) ? product.sizes.join(', ') : '6, 7, 8, 9, 10');
     setSizeStock(product.sizeStock || { '5': 10, '6': 10, '7': 10, '8': 10, '9': 10, '10': 10 });
     
-    setImage(product.image || '/assets/slides.png');
+    setImage(product.image || 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg');
     setGallery(Array.isArray(product.gallery) ? product.gallery.join(', ') : '');
     setVariantsList(Array.isArray(product.variants) ? product.variants : []);
     
@@ -709,9 +709,10 @@ export default function AdminProducts() {
                       <div className="form-group">
                         <label className="form-label">Style / Fit Type</label>
                         <select className="filter-select" value={type} onChange={(e) => setType(e.target.value)}>
-                          <option value="slides">Slides & Slippers</option>
-                          <option value="sandals">Sandals</option>
-                          <option value="loafers">Loafers</option>
+                          <option value="sneakers">Everyday Sneakers</option>
+                          <option value="sports">Sports &amp; Running Shoes</option>
+                          <option value="casual">Slip-On &amp; Walking Shoes</option>
+                          <option value="loafers">Executive Step-In Loafers</option>
                         </select>
                       </div>
                     </div>
@@ -1072,21 +1073,21 @@ export default function AdminProducts() {
                       </div>
 
                       <div className="form-group">
-                        <label className="form-label">Upper Fabric / Material</label>
+                        <label className="form-label">Upper Material</label>
                         <input 
                           type="text" 
                           className="form-input" 
                           list="material-preset-list"
-                          placeholder="e.g. Vegan Leather, Velvet, Jute, Khadi Cotton, Ikat Canvas"
+                          placeholder="e.g. Breathable Engineered Mesh, Microfiber & Vegan Leather, Stretch Knit"
                           value={material} 
                           onChange={(e) => setMaterial(e.target.value)} 
                         />
                         <datalist id="material-preset-list">
-                          <option value="Vegan Leather">Vegan Leather</option>
-                          <option value="Ikat Canvas">Ikat Canvas</option>
-                          <option value="Velvet">Velvet</option>
-                          <option value="Jute">Jute</option>
-                          <option value="Khadi Cotton">Khadi Cotton</option>
+                          <option value="Breathable Engineered Mesh">Breathable Engineered Mesh</option>
+                          <option value="Microfiber Mesh & Vegan Leather">Microfiber Mesh &amp; Vegan Leather</option>
+                          <option value="Premium Vegan Leather">Premium Vegan Leather</option>
+                          <option value="Faux Suede & Vegan Leather">Faux Suede &amp; Vegan Leather</option>
+                          <option value="Stretch Knit">Stretch Knit</option>
                         </datalist>
                         <small style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
                           Maps to the Shop catalog Material filter.
@@ -1106,11 +1107,11 @@ export default function AdminProducts() {
                         />
                       </div>
                       <div className="form-group">
-                        <label className="form-label">Upper Embroidery Pattern Type</label>
+                        <label className="form-label">Upper Design / Pattern Type</label>
                         <input 
                           type="text" 
                           className="form-input" 
-                          placeholder="e.g. kutch, ikat, mandala, classic"
+                          placeholder="e.g. breathable-mesh, slip-on, toggle-lace, classic"
                           value={pattern} 
                           onChange={(e) => setPattern(e.target.value)} 
                         />
@@ -1239,7 +1240,7 @@ export default function AdminProducts() {
                           <input 
                             type="text" 
                             className="form-input" 
-                            placeholder="e.g. Golden Mandala Heels - Warm Tan"
+                            placeholder="e.g. AeroTrail Runner - Navy Blue & Neon Lime"
                             value={newVarName}
                             onChange={(e) => setNewVarName(e.target.value)}
                           />
@@ -1391,8 +1392,8 @@ export default function AdminProducts() {
                               price: vPrice,
                               originalPrice: vOrig,
                               sku: vSku,
-                              image: newVarImage.trim() || image || '/assets/sandals.png',
-                              gallery: [newVarImage.trim() || image || '/assets/sandals.png'],
+                              image: newVarImage.trim() || image || 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg',
+                              gallery: [newVarImage.trim() || image || 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg'],
                               sizes: varSizesArr,
                               sizeStock: varSizesArr.reduce((acc, sz) => ({ ...acc, [sz]: 10 }), {}),
                               stock: newVarStock,

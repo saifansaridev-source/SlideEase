@@ -1013,7 +1013,7 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
               <span className="craft-eyebrow" style={{ display: 'block', marginBottom: '0.4rem' }}>✦ Customer Inquiries</span>
               <h2 className="section-title" style={{ fontSize: '1.8rem', textAlign: 'left', margin: 0 }}>Questions &amp; Answers</h2>
               <p className="section-subtitle" style={{ textAlign: 'left', margin: '0.4rem 0 0' }}>
-                Have questions regarding sizing, fit, or the artisanal craft? Ask our master shoemakers.
+                Have questions regarding sizing, fit, or our hands-free heel technology? Ask our footwear specialists.
               </p>
             </div>
             <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--accent-dark)', background: '#faf5ea', padding: '0.4rem 0.85rem', borderRadius: '20px', border: '1px solid rgba(201,169,97,0.3)' }}>

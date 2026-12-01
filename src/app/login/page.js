@@ -406,7 +406,7 @@ function LoginContent() {
         )}
 
         <div style={{ marginTop: '2rem', paddingTop: '1.25rem', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-around', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.72rem', color: '#64748b' }}>
-          {['Patent-Engineered Heel Tech', '7-Day Easy Returns', 'Secure Checkout'].map((badge) => (
+          {['Flexible Rebound Heel Tech', '7-Day Easy Returns', 'Secure Checkout'].map((badge) => (
             <span key={badge} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
               {badge}

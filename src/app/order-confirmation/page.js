@@ -186,7 +186,7 @@ function OrderConfirmationContent() {
                 )}
                 {order.pricing?.giftWrap > 0 && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span>Artisan Gift Wrapping</span>
+                    <span>Premium Gift Wrapping</span>
                     <span>₹{order.pricing.giftWrap}</span>
                   </div>
                 )}

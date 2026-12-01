@@ -781,7 +781,7 @@ export default function AdminOrders() {
             {/* 3. INTERNAL STAFF NOTES */}
             <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', padding: '1.25rem', background: '#ffffff' }}>
               <h4 style={{ margin: '0 0 0.6rem', fontSize: '0.92rem', color: '#0f172a' }}>
-                Internal Artisan &amp; Staff Notes
+                Internal Staff &amp; Fulfillment Notes
               </h4>
               <textarea 
                 rows="2"

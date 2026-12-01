@@ -92,24 +92,24 @@ export default function ContactFormClient() {
 
   const faqItems = [
     {
-      q: "How does SlideEase cruelty-free footwear compare to traditional leather?",
-      a: "SlideEase footwear is 100% PETA-approved vegan. We use premium plant-based cork footbeds, breathable organic cotton canvas, and durable microfiber vegan leather that offers the identical luxurious feel and patina of traditional leather without harming a single animal."
+      q: "How does SlideEase™ hands-free technology work compared to regular shoes?",
+      a: "Unlike traditional shoes that crush at the back or require laces and shoehorns, SlideEase™ features a flexible, structural rebound heel counter. It compresses smoothly as your foot slides in and springs back to hug your heel securely."
     },
     {
-      q: "Who are SlideEase shoes designed for?",
-      a: "Everyone! They are built for busy professionals and achievers who value elegance, ergonomic arch support, and timeless Indian artisan weaves like Pochampally Ikat and Kutch embroidery."
+      q: "Who are SlideEase™ shoes designed for?",
+      a: "SlideEase™ is built for anyone who values effortless convenience, superior comfort, and modern style — including busy professionals, frequent travelers, parents on the go, and anyone looking to eliminate bending or tying laces."
     },
     {
       q: "How do I choose the correct shoe size?",
-      a: "We follow standard Indian/UK footwear sizes. Select the size you normally wear. If you are in between sizes (e.g. UK 7.5), we recommend ordering one size up (UK 8) for maximum comfort."
+      a: "SlideEase™ shoes fit true to standard sizing with a snug, adaptive heel lock. If you are between sizes or prefer extra room for thicker socks, we recommend sizing up by half a size. Check our Size Guide for exact foot-length measurements."
     },
     {
       q: "What is your exchange and return policy?",
-      a: "We offer a 7-day hassle-free exchange and return policy. If the footwear size doesn't fit or you receive a defective piece, raise a request on this Contact page or message our WhatsApp concierge, and our team will arrange a reverse pickup from your address at zero cost."
+      a: "We offer a hassle-free 7-day doorstep exchange and return policy on all unworn items in their original packaging."
     },
     {
-      q: "How do I clean and care for my SlideEase shoes?",
-      a: "Wipe them gently with a damp soft cloth and mild soap. Allow them to air dry naturally away from direct scorching heat. You can also use our Vegan Shoe Protector Spray to shield fabric motifs."
+      q: "How do I clean and care for my SlideEase™ shoes?",
+      a: "Wipe the sleek outer upper with a damp microfiber cloth and mild soap. Air-dry away from direct heat. Avoid machine washing to preserve the structural integrity of the rebound heel counter."
     }
   ];
 

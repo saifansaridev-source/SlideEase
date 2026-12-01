@@ -55,7 +55,7 @@ export default function Header() {
       { name: "Men's Sneakers", slug: 'mens-sneakers', typeMapping: 'sneakers' },
       { name: "Men's Sports Shoes", slug: 'mens-sports', typeMapping: 'sports' },
       { name: "Men's Slip-On Shoes", slug: 'mens-slip-on', typeMapping: 'casual' },
-      { name: "Men's Velcro Shoes", slug: 'mens-velcro', typeMapping: 'casual' },
+      { name: "Men's Walking Shoes", slug: 'mens-velcro', typeMapping: 'casual' },
     ];
   }, [categories]);
 
@@ -65,7 +65,7 @@ export default function Header() {
     return [
       { name: "Women's Sneakers", slug: 'womens-sneakers', typeMapping: 'sneakers' },
       { name: "Women's Slip-On Shoes", slug: 'womens-slip-on', typeMapping: 'casual' },
-      { name: "Women's Velcro Shoes", slug: 'womens-velcro', typeMapping: 'casual' },
+      { name: "Women's Walking Shoes", slug: 'womens-velcro', typeMapping: 'casual' },
     ];
   }, [categories]);
 
@@ -168,7 +168,7 @@ export default function Header() {
                     </div>
                     <div className="mega-menu-featured">
                       <Link href="/shop?category=mens" className="mega-menu-featured-link">
-                        <img src="/assets/slides.png" alt="Men's Collection" style={{ objectFit: 'contain' }} />
+                        <img src="https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg" alt="Men's Hands-Free Collection" style={{ objectFit: 'contain' }} />
                         <span>New Men&apos;s Arrivals</span>
                       </Link>
                     </div>
@@ -195,8 +195,8 @@ export default function Header() {
                     </div>
                     <div className="mega-menu-featured">
                       <Link href="/shop?category=womens" className="mega-menu-featured-link">
-                        <img src="/assets/mojris.png" alt="Women's Collection" style={{ objectFit: 'contain' }} />
-                        <span>Artisan Juttis Collection</span>
+                        <img src="https://res.cloudinary.com/yttzcohv/image/upload/v1795377673/slideease/products/catalog-shoe_02-1795377673408.jpg" alt="Women's Hands-Free Collection" style={{ objectFit: 'contain' }} />
+                        <span>New Women&apos;s Arrivals</span>
                       </Link>
                     </div>
                   </div>

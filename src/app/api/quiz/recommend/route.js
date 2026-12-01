@@ -21,10 +21,12 @@ export async function POST(request) {
       const catLower = (p.category || '').toLowerCase();
       const materialLower = (p.material || '').toLowerCase();
 
+      const subLower = (p.subcategory || '').toLowerCase();
+
       // Silhouette match (strongest weighting)
       if (silhouette) {
         const silLower = silhouette.toLowerCase();
-        if (typeLower.includes(silLower) || catLower.includes(silLower) || nameLower.includes(silLower)) {
+        if (typeLower.includes(silLower) || subLower.includes(silLower) || catLower.includes(silLower) || nameLower.includes(silLower)) {
           score += 50;
         }
       }
@@ -32,16 +34,16 @@ export async function POST(request) {
       // Occasion match
       if (occasion) {
         const occLower = occasion.toLowerCase();
-        if (occLower === 'festive' || occLower === 'wedding') {
-          if (catLower.includes('jutti') || catLower.includes('mojri') || catLower.includes('loafer') || descLower.includes('festive') || descLower.includes('artisan')) {
+        if (occLower === 'active' || occLower === 'sports') {
+          if (typeLower.includes('sports') || subLower.includes('sports') || nameLower.includes('runner') || descLower.includes('running')) {
             score += 35;
           }
-        } else if (occLower === 'daily' || occLower === 'casual') {
-          if (catLower.includes('slide') || catLower.includes('sandal') || descLower.includes('daily') || descLower.includes('casual')) {
+        } else if (occLower === 'commute' || occLower === 'daily' || occLower === 'travel') {
+          if (subLower.includes('slip-on') || nameLower.includes('slip-on') || nameLower.includes('glidewave') || descLower.includes('all-day')) {
             score += 35;
           }
         } else if (occLower === 'work' || occLower === 'office') {
-          if (catLower.includes('loafer') || typeLower.includes('flat') || descLower.includes('formal') || descLower.includes('classic')) {
+          if (typeLower.includes('sneakers') || subLower.includes('slip-on') || descLower.includes('classic') || descLower.includes('clean')) {
             score += 35;
           }
         }
@@ -50,13 +52,18 @@ export async function POST(request) {
       // Comfort priority match
       if (comfort) {
         const comfLower = comfort.toLowerCase();
-        if (comfLower.includes('cork') || comfLower.includes('cushion')) {
-          if (descLower.includes('cork') || descLower.includes('cushion') || materialLower.includes('cork')) {
+        if (comfLower.includes('cushion')) {
+          if (descLower.includes('cushion') || descLower.includes('memory') || descLower.includes('pod')) {
             score += 25;
           }
         }
         if (comfLower.includes('lightweight')) {
-          if (descLower.includes('lightweight') || descLower.includes('feather') || descLower.includes('eva')) {
+          if (descLower.includes('lightweight') || descLower.includes('feather') || descLower.includes('flexible')) {
+            score += 25;
+          }
+        }
+        if (comfLower.includes('breathable')) {
+          if (descLower.includes('breathable') || materialLower.includes('mesh')) {
             score += 25;
           }
         }
@@ -82,7 +89,7 @@ export async function POST(request) {
       color: product.color,
       rating: product.rating,
       score,
-      badge: 'Artisan Match',
+      badge: 'SlideEase™ Match',
     }));
 
     return NextResponse.json({

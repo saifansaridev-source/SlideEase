@@ -231,7 +231,7 @@ export default function CheckoutPage() {
         amount: razorpayOrder.order.amount,
         currency: razorpayOrder.order.currency,
         name: 'SlideEase Footwear',
-        description: 'Cruelty-Free Artisan Footwear Order',
+        description: 'SlideEase™ Hands-Free Footwear Order',
         image: '/og_image.png',
         order_id: razorpayOrder.order.id,
         prefill: {
@@ -625,7 +625,7 @@ export default function CheckoutPage() {
                       onChange={() => setShippingMethod('standard')}
                     />
                     <div>
-                      <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>Standard Artisan Shipping</div>
+                      <div style={{ fontWeight: 600, fontSize: '0.95rem' }}>Standard Express Shipping</div>
                       <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Estimated Delivery: 4–6 Business Days</div>
                     </div>
                   </div>
@@ -808,7 +808,7 @@ export default function CheckoutPage() {
 
               {giftWrap && (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span>Artisan Gift Wrap</span>
+                  <span>Premium Gift Wrap</span>
                   <span>₹49</span>
                 </div>
               )}

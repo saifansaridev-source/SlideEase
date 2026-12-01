@@ -7,12 +7,12 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: 'slide-1',
     image: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791835951/slideease/products/1791835950187-yooooooooooooo.jpg',
-    tagline: '✦ STEP IN. STAND OUT.',
-    heading: 'Step In. Walk Out.\nZero Hands Required.',
-    description: 'Engineered with our signature contoured hands-free heel counter for effortless slip-on comfort, refined everyday style, and all-day support.',
+    tagline: '✦ SLIDEEASE™',
+    heading: 'Step In. Stand Out.\nEffortless Hands-Free Footwear.',
+    description: 'Engineered with an innovative hands-free heel counter that lets you slip in effortlessly — no bending, no laces, no hands required — paired with superior cushioning and elevated everyday style.',
     ctaText: 'Shop Hands-Free Collection',
     ctaLink: '/shop',
-    secondaryCtaText: 'Find Your SlideEase™ Size',
+    secondaryCtaText: 'Find Your Size',
     secondaryCtaLink: '/size-guide',
     showTagline: true,
     showHeading: true,
@@ -29,10 +29,10 @@ export const DEFAULT_HERO_SLIDES = [
     image: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791907205/slideease/products/1791907203066-hero2.jpg',
     tagline: '✦ EFFORTLESS MOTION • WOMEN’S EDIT',
     heading: "The Women's Collection:\nInstant Step-In Comfort",
-    description: 'Breathable flex-knit uppers and responsive memory foam footbeds built for commuters, travelers, and everyday movement.',
-    ctaText: "Explore Women's",
+    description: 'Breathable engineered uppers and responsive memory foam footbeds built for commuters, travellers and everyday movement.',
+    ctaText: "Explore Women's Collection",
     ctaLink: '/shop?category=womens',
-    secondaryCtaText: 'Find Your SlideEase™ Size',
+    secondaryCtaText: 'Find Your Size',
     secondaryCtaLink: '/size-guide',
     showTagline: true,
     showHeading: true,
@@ -50,7 +50,7 @@ export const DEFAULT_HERO_SLIDES = [
     tagline: '✦ MODERN PERFORMANCE',
     heading: "The Men's Edit:\nStep-In Sneakers & Slip-Ons",
     description: 'Zero bending, zero laces, zero crushed heels. Precision-built heel rebound mechanics paired with all-day ergonomic cushioning.',
-    ctaText: "Explore Men's",
+    ctaText: "Explore Men's Collection",
     ctaLink: '/shop?category=mens',
     secondaryCtaText: '360° Studio',
     secondaryCtaLink: '/#showcase-360',
@@ -77,19 +77,19 @@ export const DEFAULT_SECTION_IMAGES = {
   contactHeroImage: '/og_image.png',
 
   // Shop by Style (4 images from new footwear catalog)
-  styleImage1: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377680/slideease/products/catalog-shoe_09-1795377680163.jpg', // Men's Slides / Slip-On (prod-09: Khaki Tan Slip-On)
-  styleImage2: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377678/slideease/products/catalog-shoe_07-1795377678097.jpg', // Women's Sandals / Slip-On (prod-07: Blush Pink & Cream Slip-On)
-  styleImage3: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377677/slideease/products/catalog-shoe_06-1795377677197.jpg', // Premium Loafers (prod-06: Stealth Black Slip-On)
-  styleImage4: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377673/slideease/products/catalog-shoe_02-1795377673408.jpg', // Artisan Mojris (prod-02: Pastel Multi Artisan Toggle-Lace)
+  styleImage1: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377680/slideease/products/catalog-shoe_09-1795377680163.jpg', // Men's Slip-On Sneakers (prod-09)
+  styleImage2: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377678/slideease/products/catalog-shoe_07-1795377678097.jpg', // Women's Slip-On Sneakers (prod-07)
+  styleImage3: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg', // Hands-Free Everyday Sneakers (prod-01)
+  styleImage4: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377681/slideease/products/catalog-shoe_10-1795377681234.jpg', // Sports & Walking Shoes (prod-10)
 
-  // Ramjibhai Vankar Story
-  ramjiLeftImage: 'https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=800&auto=format&fit=crop&q=80',
+  // Innovation Story
+  ramjiLeftImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80',
   ramjiRightImage: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
 
-  // Modern Indian Classic Story
+  // Modern Performance Story
   modernClassicImage: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600&auto=format&fit=crop&q=80',
 
-  // Sales Page — Empowering Local Weaving Guilds
+  // Sales Page — Effortless Performance Banner
   weavingGuildsImage: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80',
 
   // About Page — Walk Light, Walk Right

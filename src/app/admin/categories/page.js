@@ -317,7 +317,7 @@ export default function AdminCategories() {
               <input 
                 type="text" 
                 className="form-input" 
-                placeholder="e.g. Traditional Mojris"
+                placeholder="e.g. Men's Slip-On Sneakers"
                 required 
                 value={name} 
                 onChange={handleNameChange} 
@@ -329,7 +329,7 @@ export default function AdminCategories() {
               <input 
                 type="text" 
                 className="form-input" 
-                placeholder="e.g. traditional-mojris"
+                placeholder="e.g. mens-slip-on"
                 required 
                 value={slug} 
                 onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, ''))} 

@@ -22,7 +22,7 @@ export default function DashboardOrderList({ initialOrders = [] }) {
           No orders placed yet
         </h3>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.8rem' }}>
-          Browse our handcrafted collections of vegan slides, loafers, and juttis.
+          Browse our hands-free collections of step-in sneakers, slip-ons, and walking shoes.
         </p>
         <Link href="/shop" className="btn btn-primary" style={{ padding: '0.7rem 2rem' }}>
           Explore Catalog

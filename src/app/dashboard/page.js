@@ -95,7 +95,7 @@ export default async function DashboardPage() {
           <div className="dashboard-stat-card">
             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>✨</div>
             <div style={{ fontSize: '0.82rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.5px' }}>
-              Artisan Reward Points
+              SlideEase™ Reward Points
             </div>
             <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--accent-color)', margin: '0.4rem 0' }}>
               {user.points || 0} pts
@@ -127,7 +127,7 @@ export default async function DashboardPage() {
               SLIDEEASE10
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              Flat 10% discount on all artisan footwear
+              Flat 10% discount on all SlideEase™ footwear
             </div>
           </div>
 
@@ -176,11 +176,11 @@ export default async function DashboardPage() {
                 Quick Assistance
               </h3>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: '1rem' }}>
-                Have questions about your artisan order or need an exchange?
+                Have questions about your order or need an exchange?
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 <Link href="/contact" className="btn btn-outline" style={{ fontSize: '0.8rem', textAlign: 'center', padding: '0.5rem' }}>
-                  Contact Artisan Concierge
+                  Contact Customer Concierge
                 </Link>
                 <Link href="/size-guide" className="btn btn-outline" style={{ fontSize: '0.8rem', textAlign: 'center', padding: '0.5rem' }}>
                   View Sizing Guide

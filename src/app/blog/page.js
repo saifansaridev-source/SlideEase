@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 
 export const metadata = {
   title: 'Blog & Fashion Guides | SlideEase Footwear',
-  description: 'Read SlideEase Footwear blog. Get expert tips on vegan footwear care, latest summer styles, ethical fashion guides, and traditional heritage styling.',
+  description: 'Read the SlideEase™ Footwear blog. Get expert tips on hands-free heel technology, sneaker care, ergonomic cushioning, and travel-ready everyday style.',
 };
 
 async function getPublishedBlogs() {
@@ -171,9 +171,9 @@ export default async function BlogPage() {
           <span style={{ fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-color)', fontWeight: 700, display: 'block', marginBottom: '0.5rem' }}>
             ✦ The SlideEase Journal
           </span>
-          <h1>Fashion, Heritage &amp; Footwear Care</h1>
+          <h1>Footwear Tech, Comfort &amp; Care</h1>
           <p>
-            Explore artisan styling tips, sustainable material deep-dives, ergonomic buying guides, and behind-the-scenes stories from our workshop.
+            Explore hands-free heel technology deep-dives, breathable sneaker care guides, ergonomic cushioning insights, and everyday urban styling tips.
           </p>
         </div>
       </section>

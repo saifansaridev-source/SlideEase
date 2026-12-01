@@ -5,7 +5,7 @@ import { verifySession } from '@/lib/auth';
 import { ObjectId } from 'mongodb';
 import { sendReturnRequestedEmail } from '@/lib/email';
 
-const RETURN_WINDOW_DAYS = 30; // 30-day return policy
+const RETURN_WINDOW_DAYS = 7; // 7-day return & exchange policy
 
 export async function GET(request) {
   try {

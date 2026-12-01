@@ -112,7 +112,7 @@ export default function CartDrawer() {
           cart.map((item) => (
             <div key={`${item.id}-${item.variantId || item.selectedColor || ''}-${item.size}`} className="drawer-cart-item">
               <div className="drawer-cart-item-img" style={{ backgroundColor: item.bgColor || '#f9f9f9', borderRadius: '4px', overflow: 'hidden' }}>
-                <img src={item.image || '/assets/slides.png'} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                <img src={item.image || 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg'} alt={item.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </div>
               <div className="drawer-cart-item-details">
                 <div className="drawer-cart-item-title" style={{ fontFamily: 'var(--font-heading)', fontWeight: 600 }}>{item.name}</div>

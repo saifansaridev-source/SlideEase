@@ -43,8 +43,8 @@ export default function AdminBlogPage() {
     'Footwear Care',
     'Latest Trends',
     'Buying Guides',
-    'Heritage Craft',
-    'Artisan Stories',
+    'Hands-Free Tech',
+    'Travel & Commute',
     'Styling Advice'
   ];
 
@@ -1224,7 +1224,7 @@ export default function AdminBlogPage() {
                     <span style={{ borderRight: '1px solid #cbd5e1', margin: '0 0.2rem' }} />
                     <button
                       type="button"
-                      onClick={() => insertFormatting('> "', '"', 'Artisan quotation or tip...')}
+                      onClick={() => insertFormatting('> "', '"', 'Customer quote or fit tip...')}
                       className="btn btn-outline"
                       style={{ padding: '0.3rem 0.6rem', fontSize: '0.75rem' }}
                       title="Blockquote"

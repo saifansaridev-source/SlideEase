@@ -87,7 +87,7 @@ function SlideContentEditor({ slide, index, onChange }) {
         <div className="admin-form-row-2">
           <div>
             <FieldLabel htmlFor={`slide-${index}-tagline`}>Tagline / Eyebrow</FieldLabel>
-            <TextField id={`slide-${index}-tagline`} value={slide.tagline} onChange={v => update('tagline', v)} placeholder="e.g. ✦ Ascend with Heritage" />
+            <TextField id={`slide-${index}-tagline`} value={slide.tagline} onChange={v => update('tagline', v)} placeholder="e.g. ✦ Step In. Stand Out." />
             <div style={{ marginTop: '0.5rem' }}>
               <Toggle id={`slide-${index}-showtag`} checked={slide.showTagline !== false} onChange={v => update('showTagline', v)} label="Show tagline" />
             </div>
@@ -295,7 +295,7 @@ export default function AdminVisualCMS() {
     { id: 'hero', label: 'Hero Banners' },
     { id: 'pages', label: 'About & Contact' },
     { id: 'style', label: 'Shop by Style' },
-    { id: 'story', label: 'Artisan Stories' },
+    { id: 'story', label: 'Innovation & Tech' },
     { id: 'instagram', label: 'Instagram Gallery' },
   ];
 
@@ -416,15 +416,15 @@ export default function AdminVisualCMS() {
             </div>
           ))}
 
-          {/* Sales Page — Empowering Local Weaving Guilds */}
+          {/* Shop Page — Effortless Innovation Banner */}
           <div style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.8rem', boxShadow: 'var(--shadow-sm)' }}>
-            <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.1rem', color: 'var(--primary-color)' }}>Sales Page — Empowering Local Weaving Guilds</h3>
+            <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.1rem', color: 'var(--primary-color)' }}>Shop Page — Effortless Innovation</h3>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.2rem' }}>
-              Feature image shown in the "Empowering Local Weaving Guilds" banner on the Shop (/shop) page.
+              Feature image shown in the &quot;Engineered for Instant, Hands-Free Entry&quot; banner on the Shop (/shop) page.
             </p>
             <ImageUploadSlot
               id="slot-weavingGuildsImage"
-              label="Sales Page — Weaving Guilds"
+              label="Shop Page — Effortless Innovation"
               value={images.weavingGuildsImage}
               onChange={val => handleImageChange('weavingGuildsImage', val)}
             />
@@ -461,10 +461,10 @@ export default function AdminVisualCMS() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
             {[
-              { key: 'styleImage1', label: "Men's Slides" },
-              { key: 'styleImage2', label: "Women's Sandals" },
-              { key: 'styleImage3', label: 'Premium Loafers' },
-              { key: 'styleImage4', label: 'Artisan Mojris' },
+              { key: 'styleImage1', label: "Men's Slip-On Sneakers" },
+              { key: 'styleImage2', label: "Women's Slip-On Sneakers" },
+              { key: 'styleImage3', label: 'Hands-Free Everyday Sneakers' },
+              { key: 'styleImage4', label: 'Sports & Walking Shoes' },
             ].map(({ key, label }) => (
               <div key={key} style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.5rem', boxShadow: 'var(--shadow-sm)' }}>
                 <ImageUploadSlot id={`slot-${key}`} label={label} value={images[key]} onChange={val => handleImageChange(key, val)} />
@@ -479,20 +479,20 @@ export default function AdminVisualCMS() {
         </div>
       )}
 
-      {/* ── TAB 4: ARTISAN STORIES ── */}
+      {/* ── TAB 4: INNOVATION & TECH ── */}
       {activeTab === 'story' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           <div style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.8rem', boxShadow: 'var(--shadow-sm)' }}>
-            <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.15rem', color: 'var(--primary-color)' }}>Ramji Bhai Vankar Section</h3>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Left portrait and right loom/craft image for the master artisan quote section.</p>
+            <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.15rem', color: 'var(--primary-color)' }}>Innovation &amp; Engineering Section</h3>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Feature images for the flexible rebound heel technology and engineering showcase.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
-              <ImageUploadSlot id="slot-ramji-left" label="Left Image (Portrait)" value={images.ramjiLeftImage} onChange={val => handleImageChange('ramjiLeftImage', val)} />
-              <ImageUploadSlot id="slot-ramji-right" label="Right Image (Loom / Craft)" value={images.ramjiRightImage} onChange={val => handleImageChange('ramjiRightImage', val)} />
+              <ImageUploadSlot id="slot-ramji-left" label="Left Image (Heel Tech)" value={images.ramjiLeftImage} onChange={val => handleImageChange('ramjiLeftImage', val)} />
+              <ImageUploadSlot id="slot-ramji-right" label="Right Image (Cushioning Detail)" value={images.ramjiRightImage} onChange={val => handleImageChange('ramjiRightImage', val)} />
             </div>
           </div>
           <div style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.8rem', boxShadow: 'var(--shadow-sm)' }}>
-            <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.15rem', color: 'var(--primary-color)' }}>"Modern Indian Classic" Section</h3>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Right-side shoemaking process image in the "Shoes that Walk with Culture" section.</p>
+            <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.15rem', color: 'var(--primary-color)' }}>Effortless Innovation Section</h3>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>Right-side footwear lifestyle image in the &quot;Engineered for Instant, Hands-Free Entry&quot; section.</p>
             <ImageUploadSlot id="slot-modern-classic" label="Modern Indian Classic — Right Image" value={images.modernClassicImage} onChange={val => handleImageChange('modernClassicImage', val)} />
           </div>
           <div style={{ textAlign: 'right' }}>

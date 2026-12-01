@@ -98,7 +98,7 @@ export const PRODUCTS = [
     "tag": "Popular",
     "rating": 4.8,
     "reviews": 42,
-    "desc": "Inspired by vintage court heritage, this low-top sneaker pairs a smooth pastel sky blue upper with clean tonal stitching, crisp white cupsole, contrast white laces, and a breathable perforated toe box for effortless casual elegance.",
+    "desc": "Inspired by vintage court styling, this low-top sneaker pairs a smooth pastel sky blue upper with clean tonal stitching, crisp white cupsole, contrast white laces, and a breathable perforated toe box for effortless casual elegance.",
     "image": "https://res.cloudinary.com/yttzcohv/image/upload/v1795377674/slideease/products/catalog-shoe_03-1795377674385.jpg",
     "gallery": [
       "https://res.cloudinary.com/yttzcohv/image/upload/v1795377674/slideease/products/catalog-shoe_03-1795377674385.jpg"

@@ -49,7 +49,7 @@ export default function PromoBar() {
 
   const messages = [
     <><strong>🚀 Welcome to SlideEase™!</strong> Use code <strong>SLIDE15</strong> for 15% off your first order + Free Shipping above ₹999!</>,
-    <>Step In. Walk Out. Zero Hands Required &bull; Patent-Engineered Heel Tech</>,
+    <>Step In. Stand Out. Zero Hands Required &bull; Flexible Rebound Heel Tech</>,
     <>7-Day Hassle-Free Doorstep Exchanges &bull; Pan-India Express Delivery</>,
   ];
 

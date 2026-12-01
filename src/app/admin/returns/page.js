@@ -591,7 +591,7 @@ export default function AdminReturnsPage() {
                   type="button"
                   disabled={saving}
                   onClick={() => handleUpdateStatus('received', {
-                    inspectionResult: { passed: inspectionPassed, notes: inspectionNotes || 'Passed artisanal unworn inspection' }
+                    inspectionResult: { passed: inspectionPassed, notes: inspectionNotes || 'Passed quality & unworn inspection' }
                   })}
                   style={{ padding: '0.55rem 1rem', borderRadius: '6px', border: '1px solid #7c3aed', background: '#f5f3ff', color: '#6d28d9', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
                 >

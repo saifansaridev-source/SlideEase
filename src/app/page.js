@@ -83,66 +83,66 @@ export default function Home() {
           </AnimateIn>
 
           <div className="category-quick-grid">
-            {/* Card 1: Men's Slip-Ons */}
+            {/* Card 1: Men's Slip-On Sneakers */}
             <AnimateIn variant="fade-up" delay={80}>
               <Link href="/shop?category=mens&subcategory=mens-slip-on" className="category-quick-card" id="category-mens">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg1}
-                    alt="Men's Slip-Ons"
+                    alt="Men's Slip-On Sneakers"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Men&apos;s Slip-Ons</span>
+                <span className="category-title-text">Men&apos;s Slip-On Sneakers</span>
                 <span className="category-count-text">Instant Step-In</span>
               </Link>
             </AnimateIn>
 
-            {/* Card 2: Women's Slip-Ons */}
+            {/* Card 2: Women's Slip-On Sneakers */}
             <AnimateIn variant="fade-up" delay={160}>
               <Link href="/shop?category=womens&subcategory=womens-slip-on" className="category-quick-card" id="category-womens">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg2}
-                    alt="Women's Slip-Ons"
+                    alt="Women's Slip-On Sneakers"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Women&apos;s Slip-Ons</span>
+                <span className="category-title-text">Women&apos;s Slip-On Sneakers</span>
                 <span className="category-count-text">Cloud Comfort</span>
               </Link>
             </AnimateIn>
 
-            {/* Card 3: Hands-Free Loafers */}
+            {/* Card 3: Hands-Free Everyday Sneakers */}
             <AnimateIn variant="fade-up" delay={240}>
-              <Link href="/shop?category=mens&subcategory=mens-velcro" className="category-quick-card" id="category-loafers">
+              <Link href="/shop?type=sneakers" className="category-quick-card" id="category-everyday">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg3}
-                    alt="Hands-Free Loafers"
+                    alt="Hands-Free Everyday Sneakers"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Hands-Free Loafers</span>
+                <span className="category-title-text">Hands-Free Everyday Sneakers</span>
                 <span className="category-count-text">Smart-Casual</span>
               </Link>
             </AnimateIn>
 
-            {/* Card 4: Step-In Sneakers */}
+            {/* Card 4: Sports & Walking Shoes */}
             <AnimateIn variant="fade-up" delay={320}>
-              <Link href="/shop?category=womens&subcategory=womens-sneakers" className="category-quick-card" id="category-sneakers">
+              <Link href="/shop?category=mens&subcategory=mens-sports" className="category-quick-card" id="category-sports">
                 <div className="category-circle-wrapper">
                   <img
                     src={styleImg4}
-                    alt="Step-In Sneakers"
+                    alt="Sports & Walking Shoes"
                     className="category-circle-img"
                   />
                   <div className="category-circle-overlay"><span>Shop Now →</span></div>
                 </div>
-                <span className="category-title-text">Step-In Sneakers</span>
+                <span className="category-title-text">Sports &amp; Walking Shoes</span>
                 <span className="category-count-text">All-Day Motion</span>
               </Link>
             </AnimateIn>
@@ -157,7 +157,7 @@ export default function Home() {
             <div className="craft-journey-header">
               <span className="craft-eyebrow">ENGINEERED FOR EFFORTLESS MOTION</span>
               <h2 className="section-title">From Zero-Hands Entry to All-Day Momentum</h2>
-              <p className="section-subtitle">We combine patent-engineered heel tech with lightweight ergonomic cushioning—built for commuters, travelers, and busy lifestyles.</p>
+              <p className="section-subtitle">We combine flexible rebound heel technology with lightweight ergonomic cushioning—built for commuters, travelers, and busy lifestyles.</p>
             </div>
           </AnimateIn>
 
@@ -172,7 +172,7 @@ export default function Home() {
                   </svg>
                 </div>
                 <h3 className="craft-step-title">Instant Slide-In Heel</h3>
-                <p className="craft-step-text">Our patent-engineered heel counter compresses smoothly as your foot enters and snaps back into place—no hands, no shoehorns, no crushed backs.</p>
+                <p className="craft-step-text">Our precision-engineered rebound heel counter compresses smoothly as your foot enters and snaps back into place—no hands, no shoehorns, no crushed backs.</p>
                 <div className="craft-material-tags">
                   <span className="craft-tag">1-Second Entry</span>
                   <span className="craft-tag">Zero Bending</span>
@@ -242,8 +242,8 @@ export default function Home() {
       <section className="section-padding" id="bestsellers-products-section">
         <div className="container">
           <AnimateIn variant="fade-up">
-            <h2 className="section-title">Most Loved Hands-Free Footwear</h2>
-            <p className="section-subtitle">Everyday slip-on sneakers engineered for speed, comfort, and zero-effort wear.</p>
+            <h2 className="section-title">Men&apos;s Hands-Free Collection</h2>
+            <p className="section-subtitle">Browse our premium catalog of men&apos;s and women&apos;s slip-on sneakers, loafers, and everyday shoes — engineered with instant step-in heel technology and superior all-day comfort.</p>
           </AnimateIn>
 
           <div className="product-grid best-sellers-grid">
@@ -274,7 +274,7 @@ export default function Home() {
                   style={{ objectFit: 'cover' }}
                 />
                 <div className="artisan-portrait-badge">
-                  <div className="artisan-name">Patent-Engineered Heel Tech</div>
+                  <div className="artisan-name">Rebound Heel Technology</div>
                   <div className="artisan-craft">Tested for Thousands of Hands-Free Entries</div>
                 </div>
               </div>
@@ -284,7 +284,7 @@ export default function Home() {
               <div className="artisan-quote-content">
                 <div className="artisan-quote-mark">“</div>
                 <blockquote className="artisan-quote-text">
-                  Footwear shouldn&apos;t slow you down at the door. With our patent-engineered heel tech, stepping into your shoes becomes as effortless as taking your first stride.
+                  Footwear shouldn&apos;t slow you down at the door. With our flexible rebound heel counter, stepping into your shoes becomes as effortless as taking your first stride.
                 </blockquote>
                 <p className="artisan-quote-footnote">
                   Every pair of SlideEase™ shoes undergoes rigorous flex-testing to ensure thousands of smooth, hands-free entries without losing structural support or sleek styling.
@@ -309,13 +309,13 @@ export default function Home() {
           <div className="brand-story-grid">
             <AnimateIn variant="fade-right">
               <div className="brand-story-text">
-                <span className="brand-story-sub">MODERN FOOTWEAR INNOVATION</span>
-                <h2 className="brand-story-h2">Shoes Built for Life on the Go</h2>
+                <span className="brand-story-sub">EFFORTLESS INNOVATION</span>
+                <h2 className="brand-story-h2">Engineered for Instant, Hands-Free Entry</h2>
                 <p className="brand-story-p">
-                  SlideEase™ was created to eliminate the daily hassle of laces, bending over, and squished shoe heels. By pairing breathable, flexible uppers with our patent-engineered heel system, we deliver sneakers that look sharp and slip on in under a second.
+                  Say goodbye to untied laces, crushed shoe heels, and bending down every time you head out the door. Every pair of SlideEase™ shoes features our signature spring-back heel counter — precision-engineered to flex smoothly under your foot and snap securely back into place the moment you step in.
                 </p>
                 <p className="brand-story-p">
-                  Every pair goes through strict durability testing, featuring cloud-soft memory foam insoles so you can stay on your feet comfortably from morning errands to late-night travel.
+                  Crafted with superior, breathable materials and cloud-like ergonomic soles, SlideEase™ delivers a locked-in, tailored fit with zero effort. Whether you are rushing through airport security, heading to the office, or stepping out for the evening, your shoes are ready when you are.
                 </p>
 
                 <div className="brand-story-features">
@@ -337,7 +337,7 @@ export default function Home() {
                       </svg>
                     </div>
                     <div>
-                      <h4 className="story-feature-title">Patent-Engineered Heel Tech</h4>
+                      <h4 className="story-feature-title">Rebound Heel Counter</h4>
                       <p className="story-feature-desc">Precision-built heel spring engineered to last.</p>
                     </div>
                   </div>
@@ -363,59 +363,59 @@ export default function Home() {
         <div className="container">
           <AnimateIn variant="fade-up">
             <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
-              <span className="craft-eyebrow">BUILT FOR EVERY ROUTINE</span>
-              <h2 className="section-title">Where SlideEase™ Takes You</h2>
-              <p className="section-subtitle">Versatile, sleek silhouettes designed to keep up with every part of your day.</p>
+              <span className="craft-eyebrow">VERSATILE BY DESIGN</span>
+              <h2 className="section-title">How To Style SlideEase™</h2>
+              <p className="section-subtitle">Sleek silhouettes engineered for effortless wear — seamlessly elevating office attire, travel outfits, and off-duty looks.</p>
             </div>
           </AnimateIn>
 
           <div className="materials-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
-            {/* Card 1: Airport & Travel Ready */}
+            {/* Card 1: Elevated Executive */}
             <AnimateIn variant="fade-up" delay={80}>
               <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '100%', padding: 0, textAlign: 'left' }}>
                 <img
-                  src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&auto=format&fit=crop&q=80"
-                  alt="Airport and travel ready footwear"
+                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80"
+                  alt="Elevated Executive office footwear styling"
                   style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{ padding: '1.5rem' }}>
-                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Airport &amp; Travel Ready</h3>
+                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Elevated Executive</h3>
                   <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem', margin: 0 }}>
-                    Breeze through security checkpoints and long terminal walks without ever untying a lace or slowing down.
+                    Pair our Executive Step-In Loafers with tailored trousers, blazers, or crisp button-downs for sharp boardroom polish without sacrificing comfort.
                   </p>
                 </div>
               </div>
             </AnimateIn>
 
-            {/* Card 2: Smart-Casual Commutes */}
+            {/* Card 2: Smart-Casual Daily */}
             <AnimateIn variant="fade-up" delay={160}>
               <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '100%', padding: 0, textAlign: 'left' }}>
                 <img
-                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&auto=format&fit=crop&q=80"
-                  alt="Smart-casual office commutes"
+                  src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80"
+                  alt="Smart-Casual Daily sneaker styling"
                   style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{ padding: '1.5rem' }}>
-                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Smart-Casual Commutes</h3>
+                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Smart-Casual Daily</h3>
                   <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem', margin: 0 }}>
-                    Pair our clean, minimalist sneakers with chinos, denim, or tailored trousers for effortless office-to-evening comfort.
+                    Slip into the AeroKnit Slip-On Sneakers with tapered chinos, polo shirts, or dark denim for an understated, contemporary look.
                   </p>
                 </div>
               </div>
             </AnimateIn>
 
-            {/* Card 3: Everyday Errands & Walks */}
+            {/* Card 3: Effortless Travel & Active */}
             <AnimateIn variant="fade-up" delay={240}>
               <div className="material-card" style={{ background: '#fbf9f5', border: '1px solid rgba(201, 169, 97, 0.3)', borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '100%', padding: 0, textAlign: 'left' }}>
                 <img
                   src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&auto=format&fit=crop&q=80"
-                  alt="Everyday urban walks and errands"
+                  alt="Effortless Travel and Active walking shoes"
                   style={{ width: '100%', height: '190px', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{ padding: '1.5rem' }}>
-                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Everyday Errands &amp; Walks</h3>
+                  <h3 className="material-h3" style={{ color: 'var(--primary-color)', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Effortless Travel &amp; Active</h3>
                   <p className="material-desc" style={{ lineHeight: 1.6, fontSize: '0.88rem', margin: 0 }}>
-                    Keep a pair by the front door for dog walks, school drop-offs, coffee runs, and spontaneous plans.
+                    Match the CloudStride Comfort Slip-Ons with joggers, athleisure, or weekend wear — built for fast airport security and all-day walking.
                   </p>
                 </div>
               </div>
@@ -464,7 +464,7 @@ export default function Home() {
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   </svg>
                 </div>
-                <h3 className="material-h3">Patent-Engineered Heel Cage</h3>
+                <h3 className="material-h3">Signature Rebound Heel Cage</h3>
                 <p className="material-desc">Reinforced internal rebound structure guides your foot smoothly inside and locks your heel securely in place.</p>
               </div>
             </AnimateIn>
