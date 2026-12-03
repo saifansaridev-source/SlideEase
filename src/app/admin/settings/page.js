@@ -14,6 +14,7 @@ const SECTIONS = [
       { key: 'supportPhone',  label: 'Support Phone',       type: 'text' },
       { key: 'whatsappNumber',label: 'WhatsApp Number',     type: 'text',  help: 'Include country code, digits only (e.g. 919876543210)' },
       { key: 'address',       label: 'Business Address',    type: 'textarea' },
+      { key: 'googleMapsUrl', label: 'Google Maps Link',    type: 'url',   help: 'Direct Google Maps directions URL for the Contact page.' },
       { key: 'gstNumber',     label: 'GST Number',          type: 'text',  help: 'Shown on invoices. Leave blank if not registered.' },
     ],
   },

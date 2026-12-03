@@ -299,17 +299,16 @@ export default function CheckoutPage() {
       <section
         className="page-hero"
         style={{
-          backgroundImage: "url('/og_image.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          background: 'linear-gradient(135deg, #0f1622 0%, #1a2638 100%)',
           position: 'relative',
-          padding: '3.5rem 1.5rem',
+          height: 'auto',
+          minHeight: '240px',
+          padding: '3rem 1.5rem',
           color: '#ffffff',
           textAlign: 'center',
           marginBottom: '2.5rem'
         }}
       >
-        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(26, 36, 33, 0.85)', zIndex: 1 }}></div>
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '650px', margin: '0 auto' }}>
           <span style={{ textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-color)', display: 'block', marginBottom: '0.4rem' }}>
             Fast & Secure

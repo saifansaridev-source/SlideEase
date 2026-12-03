@@ -58,6 +58,12 @@ export default function Footer() {
             <p className="footer-desc">
               SlideEase™ — India&apos;s premier hands-free footwear brand. Engineered with instant step-in heel technology, superior cushioning, and sleek modern design.
             </p>
+            <p className="footer-desc" style={{ marginTop: '0.85rem', fontSize: '0.8rem', lineHeight: 1.55, opacity: 0.85 }}>
+              <strong>SlideEase™ Official Office:</strong><br />
+              Shop No. 1, Ground Floor, ENIDS Apartments,<br />
+              48 Chapel Road, Opposite Kailash / Lovely Stores,<br />
+              Bandra West, Mumbai – 400050, Maharashtra, India.
+            </p>
             <div className="footer-social-links" style={{ display: 'flex', gap: '0.75rem', marginTop: '1.25rem' }}>
               {/* Instagram */}
               <a 

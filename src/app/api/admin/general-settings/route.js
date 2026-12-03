@@ -15,11 +15,12 @@ async function requireAdmin() {
 
 const DEFAULTS = {
   storeName: 'SlideEase',
-  storeTagline: 'Walk in Comfort. Stand in Style.',
+  storeTagline: 'Step In. Stand Out. Effortless Hands-Free Footwear.',
   supportEmail: 'support@slideease.in',
   supportPhone: '+91 98200 12345',
   whatsappNumber: '919820012345',
-  address: 'SlideEase Footwear Studio, Mumbai, Maharashtra 400001',
+  address: 'Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shop%20No.%201%2C%20Ground%20Floor%2C%20ENIDS%20Apartments%2C%2048%20Chapel%20Road%2C%20Opposite%20Kailash%20Lovely%20Stores%2C%20Bandra%20West%2C%20Mumbai%20400050',
   gstNumber: '27AABCS1234F1Z5',
   maintenanceMode: false,
   loyaltyPointsEnabled: true,

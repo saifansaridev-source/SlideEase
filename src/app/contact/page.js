@@ -2,10 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/mongodb';
 import ContactFormClient from '@/components/ContactFormClient';
+import PageHero from '@/components/PageHero';
 
 export const metadata = {
-  title: 'Contact Us | SlideEase — Hands-Free Footwear Customer Care',
-  description: 'Get in touch with Slideease. Customer support for hands-free footwear sizing, order inquiries, returns, and assistance.',
+  title: 'Contact Us | SlideEase™ — Customer Care & Bandra West Office',
+  description: 'Get in touch with SlideEase™ customer support for hands-free footwear sizing, 7-day doorstep exchanges, and order assistance.',
 };
 
 async function getContactData() {
@@ -13,10 +14,12 @@ async function getContactData() {
     const db = await getDb();
     const doc = await db.collection('settings').findOne({ _id: 'cms_sections' });
     return {
-      heroImage: doc?.contactHeroImage || '/og_image.png',
+      heroImage: doc?.contactHeroImage && doc.contactHeroImage !== '/og_image.png'
+        ? doc.contactHeroImage
+        : '/assets/campaigns/hero-easy-entry.jpg',
     };
   } catch (e) {
-    return { heroImage: '/og_image.png' };
+    return { heroImage: '/assets/campaigns/hero-easy-entry.jpg' };
   }
 }
 
@@ -36,14 +39,16 @@ export default async function ContactPage() {
       </nav>
 
       {/* HERO */}
-      <section className="page-hero" id="contact-hero-section" style={{ backgroundImage: `url('${heroImage}')` }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
-          <span className="page-hero-tagline">✦ We're Here to Help</span>
-          <h1 className="page-hero-title">Get in Touch with Slideease</h1>
-          <p className="page-hero-desc">Have a question about our hands-free technology? Need help picking the right size? Our dedicated customer care team is here to ensure you experience peak comfort and seamless service.</p>
-        </div>
-      </section>
+      <PageHero
+        id="contact-hero-section"
+        tagline="✦ CUSTOMER SUPPORT"
+        title="We're Here to Help You Step In."
+        description="Have a question about our hands-free step-in technology, sizing, or a 7-day doorstep exchange? Reach our Bandra West support team for prompt, friendly assistance."
+        image={heroImage}
+        imageAlt="SlideEase hands-free step-in footwear demonstration"
+        ctaText="Browse FAQ"
+        ctaLink="/faq"
+      />
 
       {/* INTERACTIVE CLIENT CARDS, FORM, MAP & FAQ */}
       <ContactFormClient />

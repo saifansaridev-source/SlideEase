@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
 
 export default function FaqPage() {
   const [selectedCat, setSelectedCat] = useState('all');
@@ -158,14 +159,16 @@ export default function FaqPage() {
         </div>
       </nav>
 
-      <section className="page-hero" style={{ backgroundImage: "url('/og_image.png')", minHeight: '300px', height: '35vh' }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
-          <span className="page-hero-tagline">Help Center</span>
-          <h1 className="page-hero-title">{heroHeading}</h1>
-          <p className="page-hero-desc">Everything you need to know about SlideEase Footwear.</p>
-        </div>
-      </section>
+      <PageHero
+        id="faq-hero-section"
+        tagline="✦ COMFORT &amp; SUPPORT"
+        title="Comfort for Every Step."
+        description="Enjoy footwear designed around everyday comfort and easy movement. SlideEase brings together convenient step-in design, lightweight construction, and comfortable styling for your daily routine."
+        image="/assets/campaigns/hero-elderly-comfort.jpg"
+        imageAlt="SlideEase comfortable everyday footwear for all ages"
+        ctaText="Discover More"
+        ctaLink="/shop"
+      />
 
       {cmsData?.content ? (
         <section className="section-padding">

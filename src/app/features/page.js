@@ -1,18 +1,19 @@
 import React from 'react';
 import Link from 'next/link';
 import { getCmsPage } from '@/lib/cms';
+import PageHero from '@/components/PageHero';
 
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('features');
   return {
-    title: cmsPage?.metaTitle || 'Signature Product Features | SlideEase Footwear',
-    description: cmsPage?.metaDesc || 'Explore the proprietary comfort technology and sustainable craftsmanship behind SlideEase footwear.',
+    title: cmsPage?.metaTitle || 'Hands-Free Technology | SlideEase™ Footwear',
+    description: cmsPage?.metaDesc || 'No bending. No hassle. Just step in. Explore SlideEase™ hands-free footwear engineering and lightweight everyday comfort.',
   };
 }
 
 export default async function FeaturesPage() {
   const cmsPage = await getCmsPage('features');
-  const heroTitle = cmsPage?.title || 'Signature Product Features';
+  const heroTitle = cmsPage?.title || 'No Bending. No Hassle. Just Step In.';
 
   return (
     <>
@@ -20,19 +21,21 @@ export default async function FeaturesPage() {
         <div className="container">
           <ol className="breadcrumb-list">
             <li><Link href="/">Home</Link></li>
-            <li className="breadcrumb-active">{heroTitle}</li>
+            <li className="breadcrumb-active">Hands-Free Technology</li>
           </ol>
         </div>
       </nav>
 
-      <section className="page-hero" style={{ backgroundImage: "url('/og_image.png')", minHeight: '300px', height: '35vh' }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
-          <span className="page-hero-tagline">Innovation &amp; Ergonomics</span>
-          <h1 className="page-hero-title">{heroTitle}</h1>
-          <p className="page-hero-desc">Engineered for effortless movement, sustainable durability, and all-day comfort.</p>
-        </div>
-      </section>
+      <PageHero
+        id="features-hero-section"
+        tagline="✦ HANDS-FREE TECHNOLOGY"
+        title={heroTitle}
+        description="Experience the convenience of hands-free footwear. SlideEase is designed to make putting on your shoes easier, helping you get ready quickly and move through your day with less effort."
+        image="/assets/campaigns/hero-easy-entry.jpg"
+        imageAlt="SlideEase easy step-in hands-free footwear demonstration"
+        ctaText="Explore Hands-Free Footwear"
+        ctaLink="/shop"
+      />
 
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
         <div className="container legal-content" style={{ maxWidth: '960px' }}>

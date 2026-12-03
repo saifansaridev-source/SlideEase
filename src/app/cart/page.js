@@ -158,22 +158,16 @@ export default function CartPage() {
         className="page-hero" 
         id="cart-hero-section" 
         style={{ 
-          backgroundImage: "url('/og_image.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          background: 'linear-gradient(135deg, #0f1622 0%, #1a2638 100%)',
           position: 'relative',
-          padding: '4rem 1.5rem',
+          height: 'auto',
+          minHeight: '260px',
+          padding: '3.25rem 1.5rem',
           color: '#ffffff',
           textAlign: 'center',
           marginBottom: '2rem'
         }}
       >
-        <div className="page-hero-overlay" style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundColor: 'rgba(26, 36, 33, 0.82)',
-          zIndex: 1
-        }}></div>
 
         <div className="page-hero-content" style={{ position: 'relative', zIndex: 2, maxWidth: '700px', margin: '0 auto' }}>
           <span className="page-hero-tagline" style={{
@@ -191,7 +185,7 @@ export default function CartPage() {
             Shopping Cart
           </h1>
           <p className="page-hero-desc" style={{ color: 'rgba(253, 251, 247, 0.8)', fontSize: '0.95rem', marginBottom: '2.5rem' }}>
-            Review your selected handcrafted items before checkout.
+            Review your selected SlideEase™ hands-free footwear before checkout.
           </p>
 
           <div className="step-tracker" style={{ maxWidth: '500px', margin: '0 auto' }}>

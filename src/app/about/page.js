@@ -2,12 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/mongodb';
 import { getCmsPage } from '@/lib/cms';
+import PageHero from '@/components/PageHero';
 
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('about');
   return {
-    title: cmsPage?.metaTitle || 'About Us | SlideEase — Hands-Free Footwear Engineered for India',
-    description: cmsPage?.metaDesc || 'The story of SlideEase: Hands-free slip-on shoes engineered for everyday Indian life. Wide-toe comfort, water resistance, and effortless mobility.',
+    title: cmsPage?.metaTitle || 'About Us | SlideEase™ — A Smarter Way to Step Forward',
+    description: cmsPage?.metaDesc || 'At SlideEase™, we believe everyday footwear should make life simpler. Combining hands-free convenience, lightweight comfort, and modern design.',
   };
 }
 
@@ -16,13 +17,17 @@ async function getAboutData() {
     const db = await getDb();
     const doc = await db.collection('settings').findOne({ _id: 'cms_sections' });
     return {
-      heroImage: doc?.aboutHeroImage || '/og_image.png',
-      lifestyleImage: doc?.walkLightImage || 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&auto=format&fit=crop&q=80',
+      heroImage: doc?.aboutHeroImage && doc.aboutHeroImage !== '/og_image.png'
+        ? doc.aboutHeroImage
+        : '/assets/campaigns/hero-couple-lifestyle.jpg',
+      lifestyleImage: doc?.walkLightImage && !doc.walkLightImage.includes('unsplash.com')
+        ? doc.walkLightImage
+        : '/assets/campaigns/hero-elderly-comfort.jpg',
     };
   } catch (e) {
     return {
-      heroImage: '/og_image.png',
-      lifestyleImage: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&auto=format&fit=crop&q=80',
+      heroImage: '/assets/campaigns/hero-couple-lifestyle.jpg',
+      lifestyleImage: '/assets/campaigns/hero-elderly-comfort.jpg',
     };
   }
 }
@@ -44,16 +49,18 @@ export default async function AboutPage() {
       </nav>
 
       {/* HERO */}
-      <section className="page-hero" style={{ backgroundImage: `url('${heroImage}')` }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
-          <span className="page-hero-tagline">✦ Engineered for Ease, Designed for India</span>
-          <h1 className="page-hero-title">Crafted for Everyday Motion, Engineered for Peak Comfort</h1>
-          <p className="page-hero-desc">
-            The story of how we reimagined daily footwear for the modern Indian lifestyle — effortless, hands-free, and uncompromising on comfort.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        id="about-hero-section"
+        tagline="✦ SLIDEEASE™ • OUR STORY"
+        title="A Smarter Way to Step Forward."
+        description="At SlideEase™, we believe everyday footwear should make life simpler. Our focus is on combining hands-free convenience, comfort, and modern design to create footwear that fits naturally into your everyday lifestyle."
+        image={heroImage}
+        imageAlt="SlideEase hands-free footwear lifestyle campaign"
+        ctaText="Explore Collection"
+        ctaLink="/shop"
+        secondaryCtaText="Find Your Size"
+        secondaryCtaLink="/size-guide"
+      />
 
       {/* OUR STORY: WHY WE BUILT SLIDEEASE */}
       <section className="section-padding" id="about-story">

@@ -84,6 +84,67 @@ export default function HeroCarousel() {
       )}
       {activeSlides.map((slide, idx) => {
         const hasImage = Boolean(slide.image);
+        const isCampaignGraphic = hasImage && (slide.image.includes('/assets/campaigns/') || Number(slide.overlayOpacity) === 0);
+
+        if (isCampaignGraphic) {
+          return (
+            <div
+              key={slide.id || idx}
+              className={`carousel-slide campaign-hero-slide ${activeSlide === idx ? 'active' : ''}`}
+              style={{
+                background: 'linear-gradient(135deg, #faf8f4 0%, #f1ede4 100%)',
+                pointerEvents: activeSlide === idx ? 'auto' : 'none',
+                zIndex: activeSlide === idx ? 2 : 1,
+                transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
+            >
+              <div className="container campaign-hero-inner">
+                <div className="campaign-hero-copy">
+                  {slide.showTagline !== false && slide.tagline && (
+                    <span className="campaign-hero-tagline">{slide.tagline}</span>
+                  )}
+
+                  {slide.showHeading !== false && slide.heading && (
+                    idx === 0 ? (
+                      <h1 className="campaign-hero-title" style={{ whiteSpace: 'pre-line' }}>{slide.heading}</h1>
+                    ) : (
+                      <h2 className="campaign-hero-title" style={{ whiteSpace: 'pre-line' }}>{slide.heading}</h2>
+                    )
+                  )}
+
+                  {slide.showDescription !== false && slide.description && (
+                    <p className="campaign-hero-desc">{slide.description}</p>
+                  )}
+
+                  {(slide.showCta !== false || slide.showSecondaryCta !== false) && (
+                    <div className="carousel-actions" style={{ justifyContent: 'flex-start' }}>
+                      {slide.showCta !== false && slide.ctaLink && (
+                        <Link href={slide.ctaLink} className="btn btn-primary">
+                          {slide.ctaText || 'Explore Collection'}
+                        </Link>
+                      )}
+                      {slide.showSecondaryCta !== false && slide.secondaryCtaLink && (
+                        <Link href={slide.secondaryCtaLink} className="btn btn-outline">
+                          {slide.secondaryCtaText || 'Find Your Size'}
+                        </Link>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="campaign-hero-media">
+                  <img
+                    src={slide.image}
+                    alt={slide.heading || slide.tagline || 'SlideEase hands-free footwear'}
+                    fetchPriority={idx === 0 ? 'high' : 'auto'}
+                    className="campaign-hero-img"
+                  />
+                </div>
+              </div>
+            </div>
+          );
+        }
+
         const bgImage = hasImage 
           ? `url('${slide.image}')` 
           : neutralPlaceholders[idx % neutralPlaceholders.length];

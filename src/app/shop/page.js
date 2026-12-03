@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useTransition, Suspense, useCallback } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import ProductCard from '@/components/ProductCard';
+import PageHero from '@/components/PageHero';
 
 /* ── JSON-LD Breadcrumb ───────────────────────────────────────────────────── */
 const breadcrumbSchema = {
@@ -56,7 +57,7 @@ function ShopContent() {
   const [loading,        setLoading]        = useState(true);
   const [isFallback,     setIsFallback]     = useState(false);
   const [weavingGuildsImage, setWeavingGuildsImage] = useState(
-    'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80'
+    '/assets/campaigns/hero-green-sneaker.jpg'
   );
 
   useEffect(() => {
@@ -114,11 +115,39 @@ function ShopContent() {
     startTransition(() => router.push(pathname + '?' + params.toString()));
   };
 
-  const heroTitles = {
-    all:    'Hands-Free Footwear Catalog',
-    mens:   "Men's Footwear Collection",
-    womens: "Women's Footwear Collection",
-  };
+  const isSale = searchParams.get('sale') === 'true';
+
+  const heroConfig = isSale
+    ? {
+        tagline: '✦ SEASONAL OFFERS',
+        title: 'Featured Drops & Seasonal Offers',
+        desc: 'Explore limited-time offers on SlideEase™ hands-free sneakers, slip-ons, and everyday walking shoes.',
+        image: '/assets/campaigns/hero-green-sneaker.jpg',
+        alt: 'SlideEase green and beige sneaker campaign',
+      }
+    : category === 'mens'
+    ? {
+        tagline: '✦ MEN’S COLLECTION',
+        title: 'Everyday Performance. Effortless Style.',
+        desc: "Discover men's footwear designed for easy step-in convenience, lightweight comfort, and versatile everyday styling. From busy mornings to daily outings, SlideEase makes every step simpler.",
+        image: '/assets/campaigns/hero-green-sneaker.jpg',
+        alt: "SlideEase Men's Hands-Free Sneakers",
+      }
+    : category === 'womens'
+    ? {
+        tagline: '✦ WOMEN’S COLLECTION',
+        title: 'Style That Moves With You.',
+        desc: "Discover modern women's footwear that combines effortless convenience, lightweight comfort, and versatile styling. Step in with ease and enjoy comfort throughout your day.",
+        image: '/assets/campaigns/hero-couple-handsfree.jpg',
+        alt: "SlideEase Women's Hands-Free Footwear",
+      }
+    : {
+        tagline: '✦ SLIDEEASE™ • STEP IN, MOVE FAST',
+        title: 'Hands-Free Footwear Catalog',
+        desc: "Browse our premium catalog of men's and women's slip-on sneakers, sports runners, and everyday walking shoes — engineered with instant step-in convenience and all-day comfort.",
+        image: '/assets/campaigns/hero-couple-handsfree.jpg',
+        alt: 'SlideEase Hands-Free Footwear Collection',
+      };
 
   /* ── Dynamic Category Tabs ── */
   const categoryTabs = categoriesList.filter(c => !c.parent).length > 0 
@@ -131,17 +160,14 @@ function ShopContent() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* ── HERO BANNER ─────────────────────────────────────────────────── */}
-      <section className="page-hero" id="shop-hero-section" style={{ backgroundImage: "url('/og_image.png')" }}>
-        <div className="page-hero-overlay" />
-        <div className="page-hero-content">
-          <span className="page-hero-tagline">Step In. Stand Out.</span>
-          <h1 className="page-hero-title">{heroTitles[category] || heroTitles.all}</h1>
-          <p className="page-hero-desc">
-            Browse our premium catalog of men&apos;s and women&apos;s slip-on sneakers, sports runners, and everyday walking shoes —
-            engineered with instant step-in heel technology and superior all-day comfort.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        id="shop-hero-section"
+        tagline={heroConfig.tagline}
+        title={heroConfig.title}
+        description={heroConfig.desc}
+        image={heroConfig.image}
+        imageAlt={heroConfig.alt}
+      />
 
       {/* ── CATEGORY NAVIGATION TABS ───────────────────────────────────── */}
       <section className="container" style={{ padding: '2.5rem 1.5rem 1.5rem' }} id="shop-tab-filters-section">

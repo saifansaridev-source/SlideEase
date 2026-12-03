@@ -432,7 +432,7 @@ export async function sendReturnInspectionEmail(returnDoc, inspectionResult = {}
   const bodyContent = `
     <p style="color: #334155; font-size: 15px; line-height: 1.6;">Dear ${customerName},</p>
     <p style="color: #334155; font-size: 15px; line-height: 1.6;">
-      Your returned footwear has arrived at our Powai fulfillment center and undergone quality inspection.
+      Your returned footwear has arrived at our Mumbai fulfillment center and undergone quality inspection.
     </p>
 
     <div style="background-color: ${passed ? '#f0fdf4' : '#fef2f2'}; border: 1px solid ${passed ? '#bbf7d0' : '#fecaca'}; border-radius: 8px; padding: 18px; margin: 24px 0;">

@@ -25,9 +25,8 @@ export default async function TermsPage() {
         </div>
       </nav>
 
-      <section className="page-hero" style={{ backgroundImage: "url('/og_image.png')", minHeight: '300px', height: '35vh' }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
+      <section className="page-hero" style={{ background: 'linear-gradient(135deg, #0f1622 0%, #1a2638 100%)', minHeight: '220px', height: 'auto', padding: '3rem 1.5rem' }}>
+        <div className="page-hero-content" style={{ position: 'relative', zIndex: 2 }}>
           <span className="page-hero-tagline">Legal</span>
           <h1 className="page-hero-title">{heroTitle}</h1>
           <p className="page-hero-desc">Last updated: July 1, 2026</p>

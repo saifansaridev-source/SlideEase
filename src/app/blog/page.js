@@ -4,6 +4,7 @@ import { getDb } from '@/lib/mongodb';
 import { DEFAULT_BLOGS } from '@/lib/blog-defaults';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 
 export const metadata = {
   title: 'Blog & Fashion Guides | SlideEase Footwear',
@@ -166,17 +167,16 @@ export default async function BlogPage() {
       `}} />
 
       {/* Blog Hero Banner */}
-      <section className="blog-hero">
-        <div className="container">
-          <span style={{ fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--accent-color)', fontWeight: 700, display: 'block', marginBottom: '0.5rem' }}>
-            ✦ The SlideEase Journal
-          </span>
-          <h1>Footwear Tech, Comfort &amp; Care</h1>
-          <p>
-            Explore hands-free heel technology deep-dives, breathable sneaker care guides, ergonomic cushioning insights, and everyday urban styling tips.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        id="blog-hero-section"
+        tagline="✦ THE SLIDEEASE™ JOURNAL"
+        title="Footwear Tech, Comfort &amp; Everyday Style"
+        description="Explore hands-free step-in design insights, breathable sneaker care guides, ergonomic cushioning comparisons, and everyday movement tips."
+        image="/assets/campaigns/hero-couple-lifestyle.jpg"
+        imageAlt="SlideEase hands-free footwear journal"
+        ctaText="Shop Collection"
+        ctaLink="/shop"
+      />
 
       {/* Blog Main Section */}
       <main className="container" style={{ padding: '0 1.5rem' }}>

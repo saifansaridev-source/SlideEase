@@ -14,10 +14,15 @@ export default function ContactFormClient() {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [activeFaq, setActiveFaq] = useState(0);
+  const OFFICIAL_ADDRESS = 'Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India';
+  const OFFICIAL_MAPS_EMBED = 'https://maps.google.com/maps?q=Shop%20No.%201%2C%20Ground%20Floor%2C%20ENIDS%20Apartments%2C%2048%20Chapel%20Road%2C%20Opposite%20Kailash%20Lovely%20Stores%2C%20Bandra%20West%2C%20Mumbai%20400050&t=&z=16&ie=UTF8&iwloc=&output=embed';
+  const OFFICIAL_MAPS_LINK = 'https://www.google.com/maps/search/?api=1&query=Shop%20No.%201%2C%20Ground%20Floor%2C%20ENIDS%20Apartments%2C%2048%20Chapel%20Road%2C%20Opposite%20Kailash%20Lovely%20Stores%2C%20Bandra%20West%2C%20Mumbai%20400050';
+
   const [storeSettings, setStoreSettings] = useState({
     whatsappNumber: '',
     supportPhone: '+91 98200 12345',
-    address: '',
+    address: OFFICIAL_ADDRESS,
+    googleMapsUrl: OFFICIAL_MAPS_LINK,
   });
 
   // Load whatsapp number & address from public settings API
@@ -31,6 +36,7 @@ export default function ContactFormClient() {
             whatsappNumber: json.data.whatsappNumber || prev.whatsappNumber,
             supportPhone: json.data.supportPhone || prev.supportPhone,
             address: json.data.address || prev.address,
+            googleMapsUrl: json.data.googleMapsUrl || prev.googleMapsUrl,
           }));
         }
       })
@@ -143,7 +149,7 @@ export default function ContactFormClient() {
             <p className="contact-card-p" style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>Responses within 24 business hours</p>
           </div>
 
-          {/* Card 3: Registered Office */}
+          {/* Card 3: Official Office */}
           <div className="contact-info-card">
             <div className="contact-card-icon" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px', borderRadius: '50%', background: 'linear-gradient(135deg, rgba(201,169,97,0.15), rgba(201,169,97,0.05))', color: 'var(--accent-color)', margin: '0 auto 1.25rem' }}>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -155,9 +161,9 @@ export default function ContactFormClient() {
                 <path d="M9 17h1"></path>
               </svg>
             </div>
-            <h3 className="contact-card-h3">Registered Office</h3>
-            <p className="contact-card-p" style={{ fontSize: '0.85rem', lineHeight: 1.4, fontWeight: 600 }}>Slideease Footwear Private Limited</p>
-            <p className="contact-card-p" style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.35rem', lineHeight: 1.45 }}>{storeSettings.address || '1002 Bldg No 1d CTS No 13, Kopari Aadi Shankarcharya, Mumbai, Maharashtra 400076'}</p>
+            <h3 className="contact-card-h3">SlideEase™ Official Office</h3>
+            <p className="contact-card-p" style={{ fontSize: '0.85rem', lineHeight: 1.4, fontWeight: 600 }}>SlideEase Footwear Private Limited</p>
+            <p className="contact-card-p" style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.35rem', lineHeight: 1.5 }}>{storeSettings.address || OFFICIAL_ADDRESS}</p>
           </div>
         </div>
       </section>
@@ -284,14 +290,15 @@ export default function ContactFormClient() {
 
           {/* Office Location Map */}
           <div className="map-card-wrapper">
-            <h3 className="form-h3">SlideEase Corporate Headquarters</h3>
+            <h3 className="form-h3">SlideEase™ Official Office</h3>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
               SlideEase Footwear Private Limited (CIN: U47713MH2026PTC468787)
             </p>
 
             <div className="map-placeholder" style={{ position: 'relative', height: '300px', overflow: 'hidden', borderRadius: '8px' }}>
               <iframe
-                src="https://maps.google.com/maps?q=Kopari%20Aadi%20Shankarcharya%20Powai%20Mumbai&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                title="SlideEase Official Office - Bandra West, Mumbai"
+                src={OFFICIAL_MAPS_EMBED}
                 width="100%"
                 height="100%"
                 style={{ border: 0, position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
@@ -300,9 +307,23 @@ export default function ContactFormClient() {
                 referrerPolicy="no-referrer-when-downgrade">
               </iframe>
             </div>
-            <div style={{ marginTop: '1.5rem', fontSize: '0.85rem', lineHeight: '1.6' }}>
-              <p><strong>Headquarters:</strong> 1002 Bldg No 1d Cts No 13, Kopari Aadi Shankarcharya, Mumbai, Maharashtra, India, 400076</p>
-              <p style={{ marginTop: '0.4rem' }}><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM IST</p>
+            <div style={{ marginTop: '1.5rem', fontSize: '0.86rem', lineHeight: '1.65' }}>
+              <p style={{ margin: '0 0 0.25rem', fontWeight: 700, color: 'var(--primary-color)' }}>SlideEase™ Official Office</p>
+              <p style={{ margin: 0, color: 'var(--text-dark)' }}>
+                Shop No. 1, Ground Floor, ENIDS Apartments,<br />
+                48 Chapel Road, Opposite Kailash / Lovely Stores,<br />
+                Bandra West, Mumbai – 400050, Maharashtra, India.
+              </p>
+              <p style={{ marginTop: '0.6rem', marginBottom: '0.9rem' }}><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM IST</p>
+              <a
+                href={storeSettings.googleMapsUrl || OFFICIAL_MAPS_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.55rem 1.1rem', fontSize: '0.85rem' }}
+              >
+                Get Directions on Google Maps →
+              </a>
             </div>
           </div>
 

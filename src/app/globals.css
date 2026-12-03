@@ -7113,6 +7113,102 @@ textarea.input-error {
   transform: scale(1);
 }
 
+/* Campaign Split Hero & PageHero (Uncropped Artwork + Crisp Copy) */
+.campaign-page-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.hero-carousel:has(.campaign-hero-slide) {
+  height: auto;
+  min-height: 460px;
+  background: linear-gradient(135deg, #faf8f4 0%, #f1ede4 100%);
+}
+
+.campaign-hero-slide {
+  position: relative;
+  display: none;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3.25rem) 0 3.25rem;
+  height: auto;
+}
+
+.campaign-hero-slide.active {
+  display: flex;
+}
+
+.campaign-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+  padding: 0 1.5rem;
+}
+
+.campaign-hero-copy {
+  color: var(--primary-color, #0f1622);
+}
+
+.campaign-hero-tagline {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-dark, #9a7b2c);
+  margin-bottom: 0.7rem;
+}
+
+.campaign-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  color: var(--primary-color, #0f1622);
+  margin: 0 0 1rem;
+  line-height: 1.15;
+}
+
+.campaign-hero-desc {
+  font-size: 1.02rem;
+  color: #374151;
+  line-height: 1.65;
+  margin: 0 0 1.5rem;
+  max-width: 520px;
+}
+
+.campaign-hero-media {
+  width: 100%;
+}
+
+.campaign-hero-img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 16px 42px rgba(15, 22, 34, 0.14);
+}
+
+@media (max-width: 900px) {
+  .campaign-page-hero-grid,
+  .campaign-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .campaign-hero-media,
+  .campaign-page-hero-media {
+    order: -1;
+  }
+
+  .campaign-hero-slide {
+    padding: 1.5rem 0 3.25rem;
+  }
+}
+
 /* ── 11. SECTION TITLE ANIMATIONS ───────────────────────────
    Section headings + subtitles fade in elegantly.
    ─────────────────────────────────────────────────────────── */

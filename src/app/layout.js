@@ -69,9 +69,11 @@ export default function RootLayout({ children }) {
     },
     "address": {
       "@type": "PostalAddress",
-      "addressCountry": "IN",
+      "streetAddress": "Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West",
       "addressLocality": "Mumbai",
-      "addressRegion": "Maharashtra"
+      "addressRegion": "Maharashtra",
+      "postalCode": "400050",
+      "addressCountry": "IN"
     }
   };
 

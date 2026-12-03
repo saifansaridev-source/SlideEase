@@ -119,14 +119,23 @@ export default function PromoPopup() {
     return () => cleanup();
   }, []);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setAnimating(false);
     setTimeout(() => {
       setVisible(false);
       setCurrentPopup(null);
       setCopyState('idle');
     }, 300);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [visible, handleClose]);
 
   const handleCopyCoupon = useCallback(async (e, code) => {
     // Prevent backdrop click from firing
@@ -200,34 +209,24 @@ export default function PromoPopup() {
         {/* Accent top strip */}
         <div style={{ height: '4px', background: accent }} />
 
-        {/* Optional banner image — natural aspect, no fixed height crop */}
+        {/* Campaign banner image — preserves original aspect ratio, no cropping */}
         {popup.image && (
           <div style={{
             width: '100%',
-            overflow: 'hidden',
             position: 'relative',
-            maxHeight: '220px',
-            backgroundColor: 'rgba(0,0,0,0.15)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            backgroundColor: '#f8f6f2',
+            lineHeight: 0,
           }}>
             <img
               src={popup.image}
-              alt="SlideEase hands-free footwear"
+              alt={popup.heading || 'SlideEase hands-free footwear campaign'}
               style={{
                 width: '100%',
                 height: 'auto',
-                maxHeight: '220px',
-                objectFit: 'cover',
+                objectFit: 'contain',
                 display: 'block',
               }}
             />
-            <div style={{
-              position: 'absolute', inset: 0,
-              background: 'linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 55%)',
-              pointerEvents: 'none',
-            }} />
           </div>
         )}
 
@@ -342,16 +341,18 @@ export default function PromoPopup() {
             aria-label="Close popup"
             style={{
               position: 'absolute', top: '12px', right: '12px',
-              width: '30px', height: '30px',
-              background: 'rgba(255,255,255,0.12)',
-              border: 'none', borderRadius: '50%',
-              color: textColor, cursor: 'pointer',
+              width: '34px', height: '34px',
+              zIndex: 5,
+              background: 'rgba(15, 22, 34, 0.85)',
+              border: '1.5px solid rgba(255,255,255,0.4)', borderRadius: '50%',
+              color: '#ffffff', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              transition: 'background 0.2s',
-              fontSize: '18px', lineHeight: 1,
+              transition: 'background 0.2s, transform 0.2s',
+              fontSize: '20px', lineHeight: 1,
+              boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.25)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.12)'}
+            onMouseEnter={e => { e.currentTarget.style.background = '#0f1622'; e.currentTarget.style.transform = 'scale(1.06)'; }}
+            onMouseLeave={e => { e.currentTarget.style.background = 'rgba(15, 22, 34, 0.85)'; e.currentTarget.style.transform = 'scale(1)'; }}
           >
             ×
           </button>

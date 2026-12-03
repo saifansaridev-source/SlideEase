@@ -49,12 +49,11 @@ export default function WishlistPage() {
         </div>
       </nav>
 
-      <section className="page-hero" style={{ backgroundImage: "url('/og_image.png')", minHeight: '280px', height: '30vh' }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
+      <section className="page-hero" style={{ background: 'linear-gradient(135deg, #0f1622 0%, #1a2638 100%)', minHeight: '220px', height: 'auto', padding: '3rem 1.5rem' }}>
+        <div className="page-hero-content" style={{ position: 'relative', zIndex: 2 }}>
           <span className="page-hero-tagline">Saved Items</span>
           <h1 className="page-hero-title">My Wishlist</h1>
-          <p className="page-hero-desc">Your collection of favorite handcrafted vegan footwear.</p>
+          <p className="page-hero-desc">Your saved SlideEase™ hands-free sneakers and slip-on favorites.</p>
         </div>
       </section>
 
@@ -67,7 +66,7 @@ export default function WishlistPage() {
               Your Wishlist is Empty
             </h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', fontSize: '0.95rem' }}>
-              Start browsing and save your favorite SlideEase handcrafted footwear designs!
+              Start browsing and save your favorite SlideEase™ hands-free footwear styles!
             </p>
             <Link href="/shop" className="btn btn-primary" style={{ padding: '0.8rem 2.5rem' }}>
               Start Shopping

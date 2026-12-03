@@ -6,11 +6,11 @@
 export const DEFAULT_HERO_SLIDES = [
   {
     id: 'slide-1',
-    image: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791835951/slideease/products/1791835950187-yooooooooooooo.jpg',
-    tagline: '✦ SLIDEEASE™',
-    heading: 'Step In. Stand Out.\nEffortless Hands-Free Footwear.',
-    description: 'Engineered with an innovative hands-free heel counter that lets you slip in effortlessly — no bending, no laces, no hands required — paired with superior cushioning and elevated everyday style.',
-    ctaText: 'Shop Hands-Free Collection',
+    image: '/assets/campaigns/hero-couple-lifestyle.jpg',
+    tagline: '✦ SLIDEEASE™ • STEP IN, MOVE FAST',
+    heading: 'Step Into Comfort.\nMove With Ease.',
+    description: 'Experience the freedom of hands-free footwear with SlideEase™. Designed for effortless step-in convenience, lightweight comfort, and modern everyday style, our footwear makes getting ready easier wherever life takes you.',
+    ctaText: 'Explore Collection',
     ctaLink: '/shop',
     secondaryCtaText: 'Find Your Size',
     secondaryCtaLink: '/size-guide',
@@ -22,15 +22,15 @@ export const DEFAULT_HERO_SLIDES = [
     showCountdown: false,
     isActive: true,
     textAlign: 'left',
-    overlayOpacity: 65,
+    overlayOpacity: 0,
   },
   {
     id: 'slide-2',
-    image: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791907205/slideease/products/1791907203066-hero2.jpg',
-    tagline: '✦ EFFORTLESS MOTION • WOMEN’S EDIT',
-    heading: "The Women's Collection:\nInstant Step-In Comfort",
-    description: 'Breathable engineered uppers and responsive memory foam footbeds built for commuters, travellers and everyday movement.',
-    ctaText: "Explore Women's Collection",
+    image: '/assets/campaigns/hero-couple-handsfree.jpg',
+    tagline: '✦ WOMEN’S COLLECTION',
+    heading: 'Style That Moves\nWith You.',
+    description: "Discover modern women's footwear that combines effortless convenience, lightweight comfort, and versatile styling. Step in with ease and enjoy comfort throughout your day.",
+    ctaText: "Shop Women's Collection",
     ctaLink: '/shop?category=womens',
     secondaryCtaText: 'Find Your Size',
     secondaryCtaLink: '/size-guide',
@@ -42,15 +42,15 @@ export const DEFAULT_HERO_SLIDES = [
     showCountdown: false,
     isActive: true,
     textAlign: 'left',
-    overlayOpacity: 70,
+    overlayOpacity: 0,
   },
   {
     id: 'slide-3',
-    image: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791907239/slideease/products/1791907237029-hero3.jpg',
-    tagline: '✦ MODERN PERFORMANCE',
-    heading: "The Men's Edit:\nStep-In Sneakers & Slip-Ons",
-    description: 'Zero bending, zero laces, zero crushed heels. Precision-built heel rebound mechanics paired with all-day ergonomic cushioning.',
-    ctaText: "Explore Men's Collection",
+    image: '/assets/campaigns/hero-green-sneaker.jpg',
+    tagline: '✦ MEN’S COLLECTION',
+    heading: 'Everyday Performance.\nEffortless Style.',
+    description: "Discover men's footwear designed for easy step-in convenience, lightweight comfort, and versatile everyday styling. From busy mornings to daily outings, SlideEase makes every step simpler.",
+    ctaText: "Shop Men's Collection",
     ctaLink: '/shop?category=mens',
     secondaryCtaText: '360° Studio',
     secondaryCtaLink: '/#showcase-360',
@@ -62,19 +62,19 @@ export const DEFAULT_HERO_SLIDES = [
     showCountdown: false,
     isActive: true,
     textAlign: 'left',
-    overlayOpacity: 75,
+    overlayOpacity: 0,
   },
 ];
 
 export const DEFAULT_SECTION_IMAGES = {
   // Hero Banners
-  heroImage1: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791835951/slideease/products/1791835950187-yooooooooooooo.jpg',
-  heroImage2: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791907205/slideease/products/1791907203066-hero2.jpg',
-  heroImage3: 'https://res.cloudinary.com/yttzcohv/image/upload/v1791907239/slideease/products/1791907237029-hero3.jpg',
+  heroImage1: '/assets/campaigns/hero-couple-lifestyle.jpg',
+  heroImage2: '/assets/campaigns/hero-couple-handsfree.jpg',
+  heroImage3: '/assets/campaigns/hero-green-sneaker.jpg',
 
   // Page Heroes
-  aboutHeroImage: '/og_image.png',
-  contactHeroImage: '/og_image.png',
+  aboutHeroImage: '/assets/campaigns/hero-couple-lifestyle.jpg',
+  contactHeroImage: '/assets/campaigns/hero-easy-entry.jpg',
 
   // Shop by Style (4 images from new footwear catalog)
   styleImage1: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377680/slideease/products/catalog-shoe_09-1795377680163.jpg', // Men's Slip-On Sneakers (prod-09)
@@ -83,17 +83,17 @@ export const DEFAULT_SECTION_IMAGES = {
   styleImage4: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377681/slideease/products/catalog-shoe_10-1795377681234.jpg', // Sports & Walking Shoes (prod-10)
 
   // Innovation Story
-  ramjiLeftImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80',
-  ramjiRightImage: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&auto=format&fit=crop&q=80',
+  ramjiLeftImage: '/assets/campaigns/hero-easy-entry.jpg',
+  ramjiRightImage: '/assets/campaigns/hero-elderly-comfort.jpg',
 
   // Modern Performance Story
-  modernClassicImage: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600&auto=format&fit=crop&q=80',
+  modernClassicImage: '/assets/campaigns/hero-couple-handsfree.jpg',
 
   // Sales Page — Effortless Performance Banner
-  weavingGuildsImage: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&auto=format&fit=crop&q=80',
+  weavingGuildsImage: '/assets/campaigns/hero-green-sneaker.jpg',
 
   // About Page — Walk Light, Walk Right
-  walkLightImage: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600&auto=format&fit=crop&q=80',
+  walkLightImage: '/assets/campaigns/hero-elderly-comfort.jpg',
 
   // Follow Us on Instagram (6 images)
   instagramImage1: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80',
@@ -255,7 +255,7 @@ export const DEFAULT_CMS_PAGES = {
     <li><strong>Customer Support &amp; Returns:</strong> support@slideease.in</li>
     <li><strong>General Inquiries:</strong> contact@slideease.in</li>
     <li><strong>Administrative Operations:</strong> admin@slideease.in</li>
-    <li><strong>Corporate Address:</strong> Powai, Mumbai 400076, Maharashtra, India</li>
+    <li><strong>Corporate Address:</strong> Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India</li>
   </ul>
 </div>`
   },
@@ -344,7 +344,7 @@ export const DEFAULT_CMS_PAGES = {
 
 <div class="legal-section" id="tos-11">
   <h2>11. Contact Information</h2>
-  <p>For legal inquiries, contact legal@slideease.in or reach our corporate desk at Kopari, Powai, Mumbai 400076, India.</p>
+  <p>For legal inquiries, contact legal@slideease.in or reach our corporate desk at Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India.</p>
 </div>`
   },
 

@@ -6,14 +6,14 @@ import ImageUploadSlot from '@/components/ImageUploadSlot';
 // ─── Default new popup template ──────────────────────────────────────────────
 const createDefaultPopup = () => ({
   id: `popup_${Date.now()}`,
-  name: 'New Popup',
+  name: 'New Campaign Popup',
   isActive: true,
   type: 'promo', // promo | newsletter | announcement
-  heading: 'Exclusive Offer',
-  subheading: 'For Our Valued Customers',
-  description: 'Get 10% off your first order when you subscribe.',
-  image: '',
-  ctaText: 'Shop Now',
+  heading: 'Step Into Effortless Comfort!',
+  subheading: 'Explore the Latest Collection',
+  description: 'Discover lightweight, stylish hands-free sneakers designed to make every step easier. No bending, no hassle — just step in and move.',
+  image: '/assets/campaigns/popup-pink-sneakers.jpg',
+  ctaText: 'SHOP NOW',
   ctaLink: '/shop',
   showCloseBtn: true,
   triggerType: 'delay', // delay | exit_intent | scroll
@@ -77,14 +77,10 @@ function PopupPreview({ popup }) {
       {popup.image && (
         <div style={{
           width: '100%',
-          maxHeight: '240px',
-          overflow: 'hidden',
-          backgroundColor: 'rgba(0,0,0,0.15)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          backgroundColor: '#f8f6f2',
+          lineHeight: 0,
         }}>
-          <img src={popup.image} alt="" style={{ width: '100%', height: 'auto', maxHeight: '240px', objectFit: 'contain', display: 'block' }} />
+          <img src={popup.image} alt="" style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }} />
         </div>
       )}
 

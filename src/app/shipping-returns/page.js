@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getCmsPage } from '@/lib/cms';
+import PageHero from '@/components/PageHero';
 
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('shipping-returns');
@@ -25,14 +26,16 @@ export default async function ShippingReturnsPage() {
         </div>
       </nav>
 
-      <section className="page-hero" style={{ backgroundImage: "url('/og_image.png')", minHeight: '280px', height: '32vh' }}>
-        <div className="page-hero-overlay"></div>
-        <div className="page-hero-content">
-          <span className="page-hero-tagline">Fulfilment &amp; Satisfaction</span>
-          <h1 className="page-hero-title">{heroTitle}</h1>
-          <p className="page-hero-desc">Everything you need to know about dispatch timelines, delivery, exchanges, and hassle-free returns.</p>
-        </div>
-      </section>
+      <PageHero
+        id="shipping-hero-section"
+        tagline="✦ FULFILMENT &amp; 7-DAY EXCHANGE"
+        title={heroTitle}
+        description="Free shipping on orders above ₹999, reliable nationwide delivery, and a 7-day hassle-free doorstep exchange and return policy."
+        image="/assets/campaigns/hero-elderly-comfort.jpg"
+        imageAlt="SlideEase comfortable everyday footwear for all ages"
+        ctaText="Shop Collection"
+        ctaLink="/shop"
+      />
 
       {cmsPage?.isDbDriven && cmsPage?.content ? (
         <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>
