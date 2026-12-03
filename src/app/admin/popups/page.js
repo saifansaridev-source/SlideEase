@@ -12,7 +12,7 @@ const createDefaultPopup = () => ({
   heading: 'Step Into Effortless Comfort!',
   subheading: 'Explore the Latest Collection',
   description: 'Discover lightweight, stylish hands-free sneakers designed to make every step easier. No bending, no hassle — just step in and move.',
-  image: '/assets/campaigns/popup-pink-sneakers.jpg',
+  image: '',
   ctaText: 'SHOP NOW',
   ctaLink: '/shop',
   showCloseBtn: true,

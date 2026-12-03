@@ -1,7 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { getCmsPage } from '@/lib/cms';
+import { getCmsPage, getPageHero } from '@/lib/cms';
 import PageHero from '@/components/PageHero';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('shipping-returns');
@@ -12,8 +15,11 @@ export async function generateMetadata() {
 }
 
 export default async function ShippingReturnsPage() {
-  const cmsPage = await getCmsPage('shipping-returns');
-  const heroTitle = cmsPage?.isDbDriven && cmsPage?.title ? cmsPage.title : 'Shipping & Returns Policy';
+  const [cmsPage, hero] = await Promise.all([
+    getCmsPage('shipping-returns'),
+    getPageHero('shipping-returns'),
+  ]);
+  const heroTitle = hero?.heading || (cmsPage?.isDbDriven && cmsPage?.title ? cmsPage.title : 'Shipping & Returns Policy');
 
   return (
     <>
@@ -28,13 +34,14 @@ export default async function ShippingReturnsPage() {
 
       <PageHero
         id="shipping-hero-section"
-        tagline="✦ FULFILMENT &amp; 7-DAY EXCHANGE"
-        title={heroTitle}
-        description="Free shipping on orders above ₹999, reliable nationwide delivery, and a 7-day hassle-free doorstep exchange and return policy."
-        image="/assets/campaigns/hero-elderly-comfort.jpg"
-        imageAlt="SlideEase comfortable everyday footwear for all ages"
-        ctaText="Shop Collection"
-        ctaLink="/shop"
+        tagline={hero?.showTagline !== false ? (hero?.tagline || '✦ FULFILMENT & 7-DAY EXCHANGE') : ''}
+        title={hero?.showHeading !== false ? heroTitle : ''}
+        description={hero?.showDescription !== false ? (hero?.description || 'Free shipping on orders above ₹999, reliable nationwide delivery, and a 7-day hassle-free doorstep exchange and return policy.') : ''}
+        image={hero?.image || ''}
+        imageAlt={heroTitle}
+        objectPosition={hero?.objectPosition || 'center center'}
+        ctaText={hero?.showCta !== false ? (hero?.ctaText || 'Shop Collection') : ''}
+        ctaLink={hero?.ctaLink || '/shop'}
       />
 
       {cmsPage?.isDbDriven && cmsPage?.content ? (

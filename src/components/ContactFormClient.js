@@ -25,9 +25,11 @@ export default function ContactFormClient() {
     googleMapsUrl: OFFICIAL_MAPS_LINK,
   });
 
-  // Load whatsapp number & address from public settings API
+  const [faqItems, setFaqItems] = useState([]);
+
+  // Load whatsapp number, address & FAQs from public APIs
   useEffect(() => {
-    fetch('/api/settings')
+    fetch('/api/settings', { cache: 'no-store' })
       .then(r => r.json())
       .then(json => {
         if (json.success && json.data) {
@@ -40,7 +42,16 @@ export default function ContactFormClient() {
           }));
         }
       })
-      .catch(() => {}); // non-blocking — placeholders remain if API fails
+      .catch(() => {});
+
+    fetch('/api/faqs?page=contact', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(json => {
+        if (json.success && Array.isArray(json.faqs)) {
+          setFaqItems(json.faqs.slice(0, 5));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Format WhatsApp number for display (e.g. 919820012345 → +91 98200 12345)
@@ -95,29 +106,6 @@ export default function ContactFormClient() {
   const toggleFaq = (index) => {
     setActiveFaq(activeFaq === index ? -1 : index);
   };
-
-  const faqItems = [
-    {
-      q: "How does SlideEase™ hands-free technology work compared to regular shoes?",
-      a: "Unlike traditional shoes that crush at the back or require laces and shoehorns, SlideEase™ features a flexible, structural rebound heel counter. It compresses smoothly as your foot slides in and springs back to hug your heel securely."
-    },
-    {
-      q: "Who are SlideEase™ shoes designed for?",
-      a: "SlideEase™ is built for anyone who values effortless convenience, superior comfort, and modern style — including busy professionals, frequent travelers, parents on the go, and anyone looking to eliminate bending or tying laces."
-    },
-    {
-      q: "How do I choose the correct shoe size?",
-      a: "SlideEase™ shoes fit true to standard sizing with a snug, adaptive heel lock. If you are between sizes or prefer extra room for thicker socks, we recommend sizing up by half a size. Check our Size Guide for exact foot-length measurements."
-    },
-    {
-      q: "What is your exchange and return policy?",
-      a: "We offer a hassle-free 7-day doorstep exchange and return policy on all unworn items in their original packaging."
-    },
-    {
-      q: "How do I clean and care for my SlideEase™ shoes?",
-      a: "Wipe the sleek outer upper with a damp microfiber cloth and mild soap. Air-dry away from direct heat. Avoid machine washing to preserve the structural integrity of the rebound heel counter."
-    }
-  ];
 
   return (
     <>
@@ -338,9 +326,9 @@ export default function ContactFormClient() {
 
           <div className="faq-accordion-container">
             {faqItems.map((item, idx) => (
-              <div key={idx} className={`faq-item ${activeFaq === idx ? 'active' : ''}`}>
+              <div key={item._id || idx} className={`faq-item ${activeFaq === idx ? 'active' : ''}`}>
                 <div className="faq-header" onClick={() => toggleFaq(idx)} style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="faq-question">{item.q}</span>
+                  <span className="faq-question">{item.question || item.q}</span>
                   <span className="faq-toggle-icon" style={{ display: 'inline-flex', alignItems: 'center', transition: 'transform 0.25s ease', transform: activeFaq === idx ? 'rotate(180deg)' : 'rotate(0deg)' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="6 9 12 15 18 9"></polyline>
@@ -348,7 +336,7 @@ export default function ContactFormClient() {
                   </span>
                 </div>
                 <div className="faq-body" style={{ display: activeFaq === idx ? 'block' : 'none' }}>
-                  <div className="faq-content">{item.a}</div>
+                  <div className="faq-content">{item.answer || item.a}</div>
                 </div>
               </div>
             ))}

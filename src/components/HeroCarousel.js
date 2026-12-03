@@ -84,7 +84,7 @@ export default function HeroCarousel() {
       )}
       {activeSlides.map((slide, idx) => {
         const hasImage = Boolean(slide.image);
-        const isCampaignGraphic = hasImage && (slide.image.includes('/assets/campaigns/') || Number(slide.overlayOpacity) === 0);
+        const isCampaignGraphic = hasImage && (slide.image.includes('/cms/hero-banners/') || Number(slide.overlayOpacity) === 0);
 
         if (isCampaignGraphic) {
           return (

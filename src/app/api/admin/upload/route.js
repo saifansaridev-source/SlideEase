@@ -29,6 +29,17 @@ const ALLOWED_MIME_TYPES = [
 ];
 const MAX_FILE_SIZE = 15 * 1024 * 1024; // 15MB
 
+const ALLOWED_FOLDERS = [
+  'slideease/products',
+  'slideease/cms/home',
+  'slideease/cms/hero-banners',
+  'slideease/cms/popups',
+  'slideease/cms/about',
+  'slideease/cms/contact',
+  'slideease/cms/pages',
+  'slideease/cms/size-guide',
+];
+
 export async function POST(request) {
   try {
     const admin = await requireAdmin();
@@ -40,6 +51,8 @@ export async function POST(request) {
     }
 
     const formData = await request.formData();
+    const requestedFolder = String(formData.get('folder') || 'slideease/products').trim();
+    const targetFolder = ALLOWED_FOLDERS.includes(requestedFolder) ? requestedFolder : 'slideease/products';
     const files = formData.getAll('files');
     const singleFile = formData.get('file');
 
@@ -81,9 +94,9 @@ export async function POST(request) {
       const fileName = file.name || 'product-image.jpg';
 
       const uploadRes = await uploadBufferToCloudinary(buffer, {
-        folder: 'slideease/products',
+        folder: targetFolder,
         fileName,
-        tags: ['slideease', 'products'],
+        tags: ['slideease', targetFolder.includes('/cms/') ? 'cms' : 'products'],
       });
 
       uploadedUrls.push(uploadRes.secure_url);
@@ -95,7 +108,7 @@ export async function POST(request) {
         format: uploadRes.format || 'jpg',
         width: uploadRes.width,
         height: uploadRes.height,
-        folder: 'slideease/products',
+        folder: targetFolder,
         uploadedAt: new Date(),
         uploadedBy: admin.email || 'admin',
         source: 'admin_upload',
@@ -118,6 +131,8 @@ export async function POST(request) {
       message: `Successfully uploaded ${uploadedUrls.length} image(s) to Cloudinary CDN`,
       urls: uploadedUrls,
       url: uploadedUrls[0] || null,
+      publicId: mediaDocs[0]?.publicId || null,
+      asset: mediaDocs[0] || null,
       assets: mediaDocs,
     });
   } catch (error) {

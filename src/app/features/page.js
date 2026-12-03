@@ -1,7 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { getCmsPage } from '@/lib/cms';
+import { getCmsPage, getPageHero } from '@/lib/cms';
 import PageHero from '@/components/PageHero';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('features');
@@ -12,8 +15,11 @@ export async function generateMetadata() {
 }
 
 export default async function FeaturesPage() {
-  const cmsPage = await getCmsPage('features');
-  const heroTitle = cmsPage?.title || 'No Bending. No Hassle. Just Step In.';
+  const [cmsPage, hero] = await Promise.all([
+    getCmsPage('features'),
+    getPageHero('features'),
+  ]);
+  const heroTitle = hero?.heading || cmsPage?.title || 'No Bending. No Hassle. Just Step In.';
 
   return (
     <>
@@ -28,13 +34,14 @@ export default async function FeaturesPage() {
 
       <PageHero
         id="features-hero-section"
-        tagline="✦ HANDS-FREE TECHNOLOGY"
-        title={heroTitle}
-        description="Experience the convenience of hands-free footwear. SlideEase is designed to make putting on your shoes easier, helping you get ready quickly and move through your day with less effort."
-        image="/assets/campaigns/hero-easy-entry.jpg"
-        imageAlt="SlideEase easy step-in hands-free footwear demonstration"
-        ctaText="Explore Hands-Free Footwear"
-        ctaLink="/shop"
+        tagline={hero?.showTagline !== false ? (hero?.tagline || '✦ HANDS-FREE TECHNOLOGY') : ''}
+        title={hero?.showHeading !== false ? heroTitle : ''}
+        description={hero?.showDescription !== false ? (hero?.description || 'Experience the convenience of hands-free footwear. SlideEase is designed to make putting on your shoes easier, helping you get ready quickly and move through your day with less effort.') : ''}
+        image={hero?.image || ''}
+        imageAlt={heroTitle}
+        objectPosition={hero?.objectPosition || 'center center'}
+        ctaText={hero?.showCta !== false ? (hero?.ctaText || 'Explore Hands-Free Footwear') : ''}
+        ctaLink={hero?.ctaLink || '/shop'}
       />
 
       <section className="section-padding" style={{ backgroundColor: 'var(--bg-white)' }}>

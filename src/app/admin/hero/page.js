@@ -74,12 +74,14 @@ function SlideContentEditor({ slide, index, onChange }) {
       <div style={{ padding: '1.4rem', background: '#fff', display: 'grid', gap: '1rem' }}>
         {/* Image Upload */}
         <div>
-          <FieldLabel>Background Image</FieldLabel>
+          <FieldLabel>Hero Image (Cloudinary)</FieldLabel>
           <ImageUploadSlot
             id={`hero-img-${index}`}
-            label={`Slide ${index + 1} Background`}
+            label={`Slide ${index + 1} Banner`}
+            folder="slideease/cms/hero-banners"
             value={slide.image || ''}
             onChange={val => update('image', val)}
+            onUploadComplete={asset => update('imagePublicId', asset.publicId)}
           />
         </div>
 
@@ -183,31 +185,51 @@ function SlideContentEditor({ slide, index, onChange }) {
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 
+const DEFAULT_PAGE_HERO_KEYS = [
+  { slug: 'shop', label: 'Shop All (/shop)' },
+  { slug: 'mens', label: "Men's Collection (/shop?category=mens)" },
+  { slug: 'womens', label: "Women's Collection (/shop?category=womens)" },
+  { slug: 'sale', label: 'Seasonal Offers (/shop?sale=true)' },
+  { slug: 'about', label: 'About Us (/about)' },
+  { slug: 'contact', label: 'Contact Us (/contact)' },
+  { slug: 'features', label: 'Hands-Free Technology (/features)' },
+  { slug: 'faq', label: 'FAQ (/faq)' },
+  { slug: 'shipping-returns', label: 'Shipping & Returns (/shipping-returns)' },
+  { slug: 'blog', label: 'Blog & Guides (/blog)' },
+];
+
 export default function AdminVisualCMS() {
   const [activeTab, setActiveTab] = useState('hero');
   const [images, setImages] = useState(DEFAULT_SECTION_IMAGES);
   const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES);
+  const [pageHeroes, setPageHeroes] = useState({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savingSlides, setSavingSlides] = useState(false);
+  const [savingPages, setSavingPages] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
     const fetchAll = async () => {
       try {
-        const [sectionsRes, heroRes] = await Promise.all([
-          fetch('/api/admin/cms/sections'),
-          fetch('/api/admin/hero-banner'),
+        const [sectionsRes, heroRes, pagesRes] = await Promise.all([
+          fetch('/api/admin/cms/sections', { cache: 'no-store' }),
+          fetch('/api/admin/hero-banner', { cache: 'no-store' }),
+          fetch('/api/admin/page-heroes', { cache: 'no-store' }),
         ]);
         const sectionsData = await sectionsRes.json();
         const heroData = await heroRes.json();
+        const pagesData = await pagesRes.json();
 
         if (sectionsData.success && sectionsData.images) {
           setImages(prev => ({ ...prev, ...sectionsData.images }));
         }
         if (heroData.success && heroData.banner?.slides?.length > 0) {
           setSlides(heroData.banner.slides);
+        }
+        if (pagesData.success && pagesData.pages) {
+          setPageHeroes(pagesData.pages);
         }
       } catch (err) {
         setError('Failed to load CMS configuration.');
@@ -217,6 +239,40 @@ export default function AdminVisualCMS() {
     };
     fetchAll();
   }, []);
+
+  const handlePageHeroChange = (slug, field, value) => {
+    setPageHeroes(prev => ({
+      ...prev,
+      [slug]: {
+        ...(prev[slug] || { slug }),
+        [field]: value,
+      },
+    }));
+  };
+
+  const handleSavePageHeroes = async () => {
+    setSavingPages(true);
+    setMessage('');
+    setError('');
+    try {
+      const res = await fetch('/api/admin/page-heroes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pages: pageHeroes }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setMessage('All page hero banners & marketing copy saved and published!');
+        setTimeout(() => setMessage(''), 4000);
+      } else {
+        setError(data.error || 'Failed to save page heroes.');
+      }
+    } catch {
+      setError('Network error while saving page heroes.');
+    } finally {
+      setSavingPages(false);
+    }
+  };
 
   const handleImageChange = (key, value) => {
     setImages(prev => ({ ...prev, [key]: value }));
@@ -292,8 +348,9 @@ export default function AdminVisualCMS() {
   }
 
   const tabs = [
-    { id: 'hero', label: 'Hero Banners' },
-    { id: 'pages', label: 'About & Contact' },
+    { id: 'hero', label: 'Homepage Hero' },
+    { id: 'pageHeroes', label: 'All Page Heroes & Copy' },
+    { id: 'pages', label: 'Section Images' },
     { id: 'style', label: 'Shop by Style' },
     { id: 'story', label: 'Innovation & Tech' },
     { id: 'instagram', label: 'Instagram Gallery' },
@@ -397,6 +454,103 @@ export default function AdminVisualCMS() {
                   Save Hero Slide Content
                 </>
               )}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB 1B: ALL PAGE HEROES & COPY ── */}
+      {activeTab === 'pageHeroes' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <h3 style={{ margin: 0, fontSize: '1.2rem', color: 'var(--primary-color)' }}>Page-by-Page Hero Banners &amp; Marketing Copy</h3>
+              <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                Upload Cloudinary hero images, adjust focal position, and edit taglines, headings, descriptions, and CTAs for every page.
+              </p>
+            </div>
+            <button type="button" onClick={handleSavePageHeroes} disabled={savingPages} className="btn btn-primary" style={{ padding: '0.7rem 1.8rem', fontWeight: 600 }}>
+              {savingPages ? 'Publishing...' : 'Save & Publish All Page Heroes'}
+            </button>
+          </div>
+
+          {DEFAULT_PAGE_HERO_KEYS.map(({ slug, label }) => {
+            const p = pageHeroes[slug] || { slug, showTagline: true, showHeading: true, showDescription: true, showCta: true };
+            return (
+              <div key={slug} style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.5rem', boxShadow: 'var(--shadow-sm)', display: 'grid', gap: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem' }}>
+                  <h4 style={{ margin: 0, fontSize: '1.05rem', color: 'var(--primary-color)' }}>{label}</h4>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Slug: {slug}</span>
+                </div>
+
+                <ImageUploadSlot
+                  id={`page-hero-img-${slug}`}
+                  label="Hero Image (Cloudinary)"
+                  folder="slideease/cms/pages"
+                  value={p.image || ''}
+                  onChange={val => handlePageHeroChange(slug, 'image', val)}
+                  onUploadComplete={asset => handlePageHeroChange(slug, 'imagePublicId', asset.publicId)}
+                />
+
+                <div className="admin-form-row-2">
+                  <div>
+                    <FieldLabel htmlFor={`ph-${slug}-tagline`}>Tagline / Eyebrow</FieldLabel>
+                    <TextField id={`ph-${slug}-tagline`} value={p.tagline} onChange={v => handlePageHeroChange(slug, 'tagline', v)} placeholder="✦ SLIDEEASE™" />
+                    <div style={{ marginTop: '0.4rem' }}>
+                      <Toggle id={`ph-${slug}-showtag`} checked={p.showTagline !== false} onChange={v => handlePageHeroChange(slug, 'showTagline', v)} label="Show tagline" />
+                    </div>
+                  </div>
+                  <div>
+                    <FieldLabel htmlFor={`ph-${slug}-pos`}>Image Focal Position</FieldLabel>
+                    <select
+                      id={`ph-${slug}-pos`}
+                      value={p.objectPosition || 'center center'}
+                      onChange={e => handlePageHeroChange(slug, 'objectPosition', e.target.value)}
+                      style={{ width: '100%', padding: '0.55rem 0.75rem', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.88rem', background: '#fff' }}
+                    >
+                      <option value="center center">Center</option>
+                      <option value="center top">Top Center</option>
+                      <option value="center bottom">Bottom Center</option>
+                      <option value="left center">Left</option>
+                      <option value="right center">Right</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <FieldLabel htmlFor={`ph-${slug}-heading`}>Main Heading</FieldLabel>
+                  <TextField id={`ph-${slug}-heading`} value={p.heading} onChange={v => handlePageHeroChange(slug, 'heading', v)} placeholder="Page hero headline..." />
+                  <div style={{ marginTop: '0.4rem' }}>
+                    <Toggle id={`ph-${slug}-showhead`} checked={p.showHeading !== false} onChange={v => handlePageHeroChange(slug, 'showHeading', v)} label="Show heading" />
+                  </div>
+                </div>
+
+                <div>
+                  <FieldLabel htmlFor={`ph-${slug}-desc`}>Marketing Description</FieldLabel>
+                  <TextField id={`ph-${slug}-desc`} value={p.description} onChange={v => handlePageHeroChange(slug, 'description', v)} multiline placeholder="Page-specific description..." />
+                  <div style={{ marginTop: '0.4rem' }}>
+                    <Toggle id={`ph-${slug}-showdesc`} checked={p.showDescription !== false} onChange={v => handlePageHeroChange(slug, 'showDescription', v)} label="Show description" />
+                  </div>
+                </div>
+
+                <div className="admin-form-row-2">
+                  <div>
+                    <FieldLabel htmlFor={`ph-${slug}-cta`}>Primary CTA Label</FieldLabel>
+                    <TextField id={`ph-${slug}-cta`} value={p.ctaText} onChange={v => handlePageHeroChange(slug, 'ctaText', v)} placeholder="e.g. Explore Collection" />
+                  </div>
+                  <div>
+                    <FieldLabel htmlFor={`ph-${slug}-ctalink`}>Primary CTA Link</FieldLabel>
+                    <TextField id={`ph-${slug}-ctalink`} value={p.ctaLink} onChange={v => handlePageHeroChange(slug, 'ctaLink', v)} placeholder="/shop" />
+                  </div>
+                </div>
+                <Toggle id={`ph-${slug}-showcta`} checked={p.showCta !== false} onChange={v => handlePageHeroChange(slug, 'showCta', v)} label="Show Primary CTA button" />
+              </div>
+            );
+          })}
+
+          <div style={{ textAlign: 'right' }}>
+            <button type="button" onClick={handleSavePageHeroes} disabled={savingPages} className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontWeight: 600 }}>
+              {savingPages ? 'Publishing...' : 'Save & Publish All Page Heroes'}
             </button>
           </div>
         </div>

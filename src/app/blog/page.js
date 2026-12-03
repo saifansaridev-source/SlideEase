@@ -1,10 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/mongodb';
+import { getPageHero } from '@/lib/cms';
 import { DEFAULT_BLOGS } from '@/lib/blog-defaults';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata = {
   title: 'Blog & Fashion Guides | SlideEase Footwear',
@@ -30,7 +34,10 @@ async function getPublishedBlogs() {
 }
 
 export default async function BlogPage() {
-  const blogs = await getPublishedBlogs();
+  const [blogs, hero] = await Promise.all([
+    getPublishedBlogs(),
+    getPageHero('blog'),
+  ]);
 
   return (
     <>
@@ -169,13 +176,14 @@ export default async function BlogPage() {
       {/* Blog Hero Banner */}
       <PageHero
         id="blog-hero-section"
-        tagline="✦ THE SLIDEEASE™ JOURNAL"
-        title="Footwear Tech, Comfort &amp; Everyday Style"
-        description="Explore hands-free step-in design insights, breathable sneaker care guides, ergonomic cushioning comparisons, and everyday movement tips."
-        image="/assets/campaigns/hero-couple-lifestyle.jpg"
-        imageAlt="SlideEase hands-free footwear journal"
-        ctaText="Shop Collection"
-        ctaLink="/shop"
+        tagline={hero?.showTagline !== false ? (hero?.tagline || '✦ THE SLIDEEASE™ JOURNAL') : ''}
+        title={hero?.showHeading !== false ? (hero?.heading || 'Footwear Tech, Comfort & Everyday Style') : ''}
+        description={hero?.showDescription !== false ? (hero?.description || 'Explore hands-free step-in design insights, breathable sneaker care guides, ergonomic cushioning comparisons, and everyday movement tips.') : ''}
+        image={hero?.image || ''}
+        imageAlt={hero?.heading || 'SlideEase hands-free footwear journal'}
+        objectPosition={hero?.objectPosition || 'center center'}
+        ctaText={hero?.showCta !== false ? (hero?.ctaText || 'Shop Collection') : ''}
+        ctaLink={hero?.ctaLink || '/shop'}
       />
 
       {/* Blog Main Section */}

@@ -16,13 +16,16 @@ export default function ImageUploadSlot({
   label,
   value,
   onChange,
+  onUploadComplete,
+  folder = 'slideease/cms/pages',
   aspectRatio = '16/9',
-  helpText = 'Recommended: High resolution JPG/PNG/WEBP (up to 5MB)',
+  helpText = 'Recommended: High resolution JPG/PNG/WEBP (up to 15MB)',
   id,
 }) {
   const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
+  const [uploadSuccess, setUploadSuccess] = useState('');
   const fileInputRef = useRef(null);
 
   const handleUploadFile = async (file) => {
@@ -35,10 +38,12 @@ export default function ImageUploadSlot({
 
     setUploading(true);
     setUploadError('');
+    setUploadSuccess('');
 
     try {
       const formData = new FormData();
       formData.append('file', file);
+      if (folder) formData.append('folder', folder);
 
       const res = await fetch('/api/admin/upload', {
         method: 'POST',
@@ -55,6 +60,11 @@ export default function ImageUploadSlot({
 
       if (res.ok && data.success && data.url) {
         onChange(data.url);
+        if (onUploadComplete && data.asset) {
+          onUploadComplete(data.asset);
+        }
+        setUploadSuccess('Uploaded to Cloudinary CDN');
+        setTimeout(() => setUploadSuccess(''), 3500);
       } else {
         setUploadError(data.error || 'Failed to upload image. Please try again.');
       }
@@ -212,6 +222,11 @@ export default function ImageUploadSlot({
       {uploadError && (
         <div style={{ fontSize: '0.78rem', color: 'var(--danger-color)', fontWeight: 600 }}>
           ⚠ {uploadError}
+        </div>
+      )}
+      {uploadSuccess && !uploadError && (
+        <div style={{ fontSize: '0.78rem', color: '#15803d', fontWeight: 600 }}>
+          ✓ {uploadSuccess}
         </div>
       )}
 

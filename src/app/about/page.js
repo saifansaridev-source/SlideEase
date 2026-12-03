@@ -1,8 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/mongodb';
-import { getCmsPage } from '@/lib/cms';
+import { getCmsPage, getPageHero } from '@/lib/cms';
 import PageHero from '@/components/PageHero';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('about');
@@ -15,25 +18,26 @@ export async function generateMetadata() {
 async function getAboutData() {
   try {
     const db = await getDb();
-    const doc = await db.collection('settings').findOne({ _id: 'cms_sections' });
+    const [doc, hero] = await Promise.all([
+      db.collection('settings').findOne({ _id: 'cms_sections' }),
+      getPageHero('about'),
+    ]);
     return {
-      heroImage: doc?.aboutHeroImage && doc.aboutHeroImage !== '/og_image.png'
-        ? doc.aboutHeroImage
-        : '/assets/campaigns/hero-couple-lifestyle.jpg',
-      lifestyleImage: doc?.walkLightImage && !doc.walkLightImage.includes('unsplash.com')
-        ? doc.walkLightImage
-        : '/assets/campaigns/hero-elderly-comfort.jpg',
+      hero,
+      heroImage: hero?.image || doc?.aboutHeroImage || '',
+      lifestyleImage: doc?.walkLightImage || '',
     };
   } catch (e) {
     return {
-      heroImage: '/assets/campaigns/hero-couple-lifestyle.jpg',
-      lifestyleImage: '/assets/campaigns/hero-elderly-comfort.jpg',
+      hero: null,
+      heroImage: '',
+      lifestyleImage: '',
     };
   }
 }
 
 export default async function AboutPage() {
-  const { heroImage, lifestyleImage } = await getAboutData();
+  const { hero, heroImage, lifestyleImage } = await getAboutData();
   const cmsPage = await getCmsPage('about');
 
   return (
@@ -51,13 +55,14 @@ export default async function AboutPage() {
       {/* HERO */}
       <PageHero
         id="about-hero-section"
-        tagline="✦ SLIDEEASE™ • OUR STORY"
-        title="A Smarter Way to Step Forward."
-        description="At SlideEase™, we believe everyday footwear should make life simpler. Our focus is on combining hands-free convenience, comfort, and modern design to create footwear that fits naturally into your everyday lifestyle."
+        tagline={hero?.showTagline !== false ? (hero?.tagline || '✦ SLIDEEASE™ • OUR STORY') : ''}
+        title={hero?.showHeading !== false ? (hero?.heading || 'A Smarter Way to Step Forward.') : ''}
+        description={hero?.showDescription !== false ? (hero?.description || 'At SlideEase™, we believe everyday footwear should make life simpler. Our focus is on combining hands-free convenience, comfort, and modern design to create footwear that fits naturally into your everyday lifestyle.') : ''}
         image={heroImage}
-        imageAlt="SlideEase hands-free footwear lifestyle campaign"
-        ctaText="Explore Collection"
-        ctaLink="/shop"
+        imageAlt={hero?.heading || 'SlideEase hands-free footwear lifestyle'}
+        objectPosition={hero?.objectPosition || 'center center'}
+        ctaText={hero?.showCta !== false ? (hero?.ctaText || 'Explore Collection') : ''}
+        ctaLink={hero?.ctaLink || '/shop'}
         secondaryCtaText="Find Your Size"
         secondaryCtaLink="/size-guide"
       />

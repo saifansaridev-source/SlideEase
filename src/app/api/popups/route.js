@@ -1,6 +1,13 @@
 import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+};
+
 const DEFAULT_WELCOME_POPUP = {
   id: 'welcome-slideease-campaign',
   isActive: true,
@@ -18,7 +25,7 @@ const DEFAULT_WELCOME_POPUP = {
   ctaText: 'SHOP NOW',
   ctaLink: '/shop',
   showCloseBtn: true,
-  image: '/assets/campaigns/popup-pink-sneakers.jpg',
+  image: '',
   bgColor: '#0f1622',
   accentColor: '#c9a961',
   textColor: '#ffffff',
@@ -33,12 +40,11 @@ export async function GET() {
     const active = all.filter((p) => p.isActive !== false);
 
     if (active.length === 0) {
-      return NextResponse.json({ success: true, popups: [DEFAULT_WELCOME_POPUP] });
+      return NextResponse.json({ success: true, popups: [DEFAULT_WELCOME_POPUP] }, { headers: NO_STORE_HEADERS });
     }
 
-    return NextResponse.json({ success: true, popups: active });
+    return NextResponse.json({ success: true, popups: active }, { headers: NO_STORE_HEADERS });
   } catch (error) {
-    // Graceful fallback — return default Slide15 welcome popup
-    return NextResponse.json({ success: true, popups: [DEFAULT_WELCOME_POPUP], fallback: true });
+    return NextResponse.json({ success: true, popups: [DEFAULT_WELCOME_POPUP], fallback: true }, { headers: NO_STORE_HEADERS });
   }
 }

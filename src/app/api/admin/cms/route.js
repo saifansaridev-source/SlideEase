@@ -1,10 +1,21 @@
 import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { verifySession } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
 import { DEFAULT_CMS_PAGES } from '@/lib/cms-defaults';
 import { normalizePageSlug } from '@/lib/cms';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+async function requireAdmin() {
+  const cookieStore = await cookies();
+  const sc = cookieStore.get('slidex_session');
+  if (!sc) return null;
+  const s = verifySession(sc.value);
+  return s?.role === 'admin' ? s : null;
+}
 
 const MANAGED_SLUGS = ['faq', 'about', 'shipping-returns', 'features', 'privacy', 'terms', 'cookie'];
 
@@ -73,6 +84,9 @@ export async function GET(request) {
 // POST: Create or update (upsert) a CMS page by slug
 export async function POST(request) {
   try {
+    if (!(await requireAdmin())) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const { slug: rawSlug, title, content, metaTitle, metaDesc, published } = await request.json();
 
     if (!rawSlug || !title || content === undefined) {
@@ -104,6 +118,7 @@ export async function POST(request) {
       { upsert: true }
     );
 
+    try { revalidatePath(`/${slug}`); } catch {}
     return NextResponse.json({ success: true, message: `CMS page "${slug}" saved successfully.` });
   } catch (error) {
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });

@@ -1,8 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import { getDb } from '@/lib/mongodb';
+import { getPageHero } from '@/lib/cms';
 import ContactFormClient from '@/components/ContactFormClient';
 import PageHero from '@/components/PageHero';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata = {
   title: 'Contact Us | SlideEase™ — Customer Care & Bandra West Office',
@@ -12,19 +16,21 @@ export const metadata = {
 async function getContactData() {
   try {
     const db = await getDb();
-    const doc = await db.collection('settings').findOne({ _id: 'cms_sections' });
+    const [doc, hero] = await Promise.all([
+      db.collection('settings').findOne({ _id: 'cms_sections' }),
+      getPageHero('contact'),
+    ]);
     return {
-      heroImage: doc?.contactHeroImage && doc.contactHeroImage !== '/og_image.png'
-        ? doc.contactHeroImage
-        : '/assets/campaigns/hero-easy-entry.jpg',
+      hero,
+      heroImage: hero?.image || doc?.contactHeroImage || '',
     };
   } catch (e) {
-    return { heroImage: '/assets/campaigns/hero-easy-entry.jpg' };
+    return { hero: null, heroImage: '' };
   }
 }
 
 export default async function ContactPage() {
-  const { heroImage } = await getContactData();
+  const { hero, heroImage } = await getContactData();
 
   return (
     <>
@@ -41,13 +47,14 @@ export default async function ContactPage() {
       {/* HERO */}
       <PageHero
         id="contact-hero-section"
-        tagline="✦ CUSTOMER SUPPORT"
-        title="We're Here to Help You Step In."
-        description="Have a question about our hands-free step-in technology, sizing, or a 7-day doorstep exchange? Reach our Bandra West support team for prompt, friendly assistance."
+        tagline={hero?.showTagline !== false ? (hero?.tagline || '✦ CUSTOMER SUPPORT') : ''}
+        title={hero?.showHeading !== false ? (hero?.heading || "We're Here to Help You Step In.") : ''}
+        description={hero?.showDescription !== false ? (hero?.description || 'Have a question about our hands-free step-in technology, sizing, or a 7-day doorstep exchange? Reach our Bandra West support team for prompt, friendly assistance.') : ''}
         image={heroImage}
-        imageAlt="SlideEase hands-free step-in footwear demonstration"
-        ctaText="Browse FAQ"
-        ctaLink="/faq"
+        imageAlt={hero?.heading || 'SlideEase hands-free step-in footwear'}
+        objectPosition={hero?.objectPosition || 'center center'}
+        ctaText={hero?.showCta !== false ? (hero?.ctaText || 'Browse FAQ') : ''}
+        ctaLink={hero?.ctaLink || '/faq'}
       />
 
       {/* INTERACTIVE CLIENT CARDS, FORM, MAP & FAQ */}

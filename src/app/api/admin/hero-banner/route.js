@@ -1,12 +1,26 @@
 import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { verifySession } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
 import { DEFAULT_HERO_SLIDES } from '@/lib/cms-defaults';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+async function requireAdmin() {
+  const cookieStore = await cookies();
+  const sc = cookieStore.get('slidex_session');
+  if (!sc) return null;
+  const s = verifySession(sc.value);
+  return s?.role === 'admin' ? s : null;
+}
+
 export async function GET() {
   try {
+    if (!(await requireAdmin())) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const db = await getDb();
     const bannerConfig = await db.collection('settings').findOne({ _id: 'hero_banner' });
     
@@ -34,6 +48,9 @@ export async function GET() {
 
 export async function POST(request) {
   try {
+    if (!(await requireAdmin())) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const { slides, heroImage1, heroImage2, heroImage3 } = body;
     
@@ -75,6 +92,8 @@ export async function POST(request) {
       { upsert: true }
     );
     
+    try { revalidatePath('/'); } catch {}
+
     return NextResponse.json({ 
       success: true, 
       message: 'Hero banners and slide contents updated successfully in MongoDB!' 

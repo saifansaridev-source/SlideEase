@@ -13,6 +13,7 @@ export default function PageHero({
   description,
   image,
   imageAlt = 'SlideEase hands-free footwear',
+  objectPosition = 'center center',
   ctaText,
   ctaLink,
   secondaryCtaText,
@@ -155,6 +156,7 @@ export default function PageHero({
                 borderRadius: '14px',
                 boxShadow: '0 14px 40px rgba(15, 22, 34, 0.12)',
                 objectFit: 'contain',
+                objectPosition,
               }}
             />
           </div>

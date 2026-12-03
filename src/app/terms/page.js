@@ -2,6 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import { getCmsPage } from '@/lib/cms';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const cmsPage = await getCmsPage('terms');
   return {

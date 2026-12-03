@@ -56,12 +56,11 @@ function ShopContent() {
   const [categoriesList, setCategoriesList] = useState([]);
   const [loading,        setLoading]        = useState(true);
   const [isFallback,     setIsFallback]     = useState(false);
-  const [weavingGuildsImage, setWeavingGuildsImage] = useState(
-    '/assets/campaigns/hero-green-sneaker.jpg'
-  );
+  const [weavingGuildsImage, setWeavingGuildsImage] = useState('');
+  const [pageHeroes, setPageHeroes] = useState({});
 
   useEffect(() => {
-    fetch('/api/categories')
+    fetch('/api/categories', { cache: 'no-store' })
       .then(r => r.json())
       .then(j => {
         if (j.success && Array.isArray(j.data)) {
@@ -75,6 +74,15 @@ function ShopContent() {
       .then(res => {
         if (res.success && res.images?.weavingGuildsImage) {
           setWeavingGuildsImage(res.images.weavingGuildsImage);
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/settings/page-heroes', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success && res.pages) {
+          setPageHeroes(res.pages);
         }
       })
       .catch(() => {});
@@ -116,38 +124,42 @@ function ShopContent() {
   };
 
   const isSale = searchParams.get('sale') === 'true';
+  const heroKey = isSale ? 'sale' : (category === 'mens' ? 'mens' : category === 'womens' ? 'womens' : 'shop');
+  const cmsHero = pageHeroes[heroKey] || {};
 
-  const heroConfig = isSale
+  const fallbackConfig = isSale
     ? {
         tagline: '✦ SEASONAL OFFERS',
         title: 'Featured Drops & Seasonal Offers',
         desc: 'Explore limited-time offers on SlideEase™ hands-free sneakers, slip-ons, and everyday walking shoes.',
-        image: '/assets/campaigns/hero-green-sneaker.jpg',
-        alt: 'SlideEase green and beige sneaker campaign',
       }
     : category === 'mens'
     ? {
         tagline: '✦ MEN’S COLLECTION',
         title: 'Everyday Performance. Effortless Style.',
         desc: "Discover men's footwear designed for easy step-in convenience, lightweight comfort, and versatile everyday styling. From busy mornings to daily outings, SlideEase makes every step simpler.",
-        image: '/assets/campaigns/hero-green-sneaker.jpg',
-        alt: "SlideEase Men's Hands-Free Sneakers",
       }
     : category === 'womens'
     ? {
         tagline: '✦ WOMEN’S COLLECTION',
         title: 'Style That Moves With You.',
         desc: "Discover modern women's footwear that combines effortless convenience, lightweight comfort, and versatile styling. Step in with ease and enjoy comfort throughout your day.",
-        image: '/assets/campaigns/hero-couple-handsfree.jpg',
-        alt: "SlideEase Women's Hands-Free Footwear",
       }
     : {
         tagline: '✦ SLIDEEASE™ • STEP IN, MOVE FAST',
         title: 'Hands-Free Footwear Catalog',
         desc: "Browse our premium catalog of men's and women's slip-on sneakers, sports runners, and everyday walking shoes — engineered with instant step-in convenience and all-day comfort.",
-        image: '/assets/campaigns/hero-couple-handsfree.jpg',
-        alt: 'SlideEase Hands-Free Footwear Collection',
       };
+
+  const heroConfig = {
+    tagline: cmsHero.showTagline !== false ? (cmsHero.tagline || fallbackConfig.tagline) : '',
+    title: cmsHero.showHeading !== false ? (cmsHero.heading || fallbackConfig.title) : '',
+    desc: cmsHero.showDescription !== false ? (cmsHero.description || fallbackConfig.desc) : '',
+    image: cmsHero.image || '',
+    objectPosition: cmsHero.objectPosition || 'center center',
+    ctaText: cmsHero.showCta !== false ? (cmsHero.ctaText || '') : '',
+    ctaLink: cmsHero.ctaLink || '',
+  };
 
   /* ── Dynamic Category Tabs ── */
   const categoryTabs = categoriesList.filter(c => !c.parent).length > 0 
@@ -166,7 +178,10 @@ function ShopContent() {
         title={heroConfig.title}
         description={heroConfig.desc}
         image={heroConfig.image}
-        imageAlt={heroConfig.alt}
+        imageAlt={heroConfig.title || 'SlideEase Hands-Free Footwear'}
+        objectPosition={heroConfig.objectPosition}
+        ctaText={heroConfig.ctaText}
+        ctaLink={heroConfig.ctaLink}
       />
 
       {/* ── CATEGORY NAVIGATION TABS ───────────────────────────────────── */}

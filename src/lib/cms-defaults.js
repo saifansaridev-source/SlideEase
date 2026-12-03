@@ -6,7 +6,7 @@
 export const DEFAULT_HERO_SLIDES = [
   {
     id: 'slide-1',
-    image: '/assets/campaigns/hero-couple-lifestyle.jpg',
+    image: '',
     tagline: '✦ SLIDEEASE™ • STEP IN, MOVE FAST',
     heading: 'Step Into Comfort.\nMove With Ease.',
     description: 'Experience the freedom of hands-free footwear with SlideEase™. Designed for effortless step-in convenience, lightweight comfort, and modern everyday style, our footwear makes getting ready easier wherever life takes you.',
@@ -26,7 +26,7 @@ export const DEFAULT_HERO_SLIDES = [
   },
   {
     id: 'slide-2',
-    image: '/assets/campaigns/hero-couple-handsfree.jpg',
+    image: '',
     tagline: '✦ WOMEN’S COLLECTION',
     heading: 'Style That Moves\nWith You.',
     description: "Discover modern women's footwear that combines effortless convenience, lightweight comfort, and versatile styling. Step in with ease and enjoy comfort throughout your day.",
@@ -46,7 +46,7 @@ export const DEFAULT_HERO_SLIDES = [
   },
   {
     id: 'slide-3',
-    image: '/assets/campaigns/hero-green-sneaker.jpg',
+    image: '',
     tagline: '✦ MEN’S COLLECTION',
     heading: 'Everyday Performance.\nEffortless Style.',
     description: "Discover men's footwear designed for easy step-in convenience, lightweight comfort, and versatile everyday styling. From busy mornings to daily outings, SlideEase makes every step simpler.",
@@ -67,33 +67,27 @@ export const DEFAULT_HERO_SLIDES = [
 ];
 
 export const DEFAULT_SECTION_IMAGES = {
-  // Hero Banners
-  heroImage1: '/assets/campaigns/hero-couple-lifestyle.jpg',
-  heroImage2: '/assets/campaigns/hero-couple-handsfree.jpg',
-  heroImage3: '/assets/campaigns/hero-green-sneaker.jpg',
+  // Hero Banners (managed via Visual CMS + Cloudinary)
+  heroImage1: '',
+  heroImage2: '',
+  heroImage3: '',
 
-  // Page Heroes
-  aboutHeroImage: '/assets/campaigns/hero-couple-lifestyle.jpg',
-  contactHeroImage: '/assets/campaigns/hero-easy-entry.jpg',
+  // Page Heroes (managed via Visual CMS + Cloudinary)
+  aboutHeroImage: '',
+  contactHeroImage: '',
 
-  // Shop by Style (4 images from new footwear catalog)
-  styleImage1: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377680/slideease/products/catalog-shoe_09-1795377680163.jpg', // Men's Slip-On Sneakers (prod-09)
-  styleImage2: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377678/slideease/products/catalog-shoe_07-1795377678097.jpg', // Women's Slip-On Sneakers (prod-07)
-  styleImage3: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg', // Hands-Free Everyday Sneakers (prod-01)
-  styleImage4: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377681/slideease/products/catalog-shoe_10-1795377681234.jpg', // Sports & Walking Shoes (prod-10)
+  // Shop by Style (4 images from footwear catalog)
+  styleImage1: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377680/slideease/products/catalog-shoe_09-1795377680163.jpg',
+  styleImage2: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377678/slideease/products/catalog-shoe_07-1795377678097.jpg',
+  styleImage3: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377672/slideease/products/catalog-shoe_01-1795377671099.jpg',
+  styleImage4: 'https://res.cloudinary.com/yttzcohv/image/upload/v1795377681/slideease/products/catalog-shoe_10-1795377681234.jpg',
 
-  // Innovation Story
-  ramjiLeftImage: '/assets/campaigns/hero-easy-entry.jpg',
-  ramjiRightImage: '/assets/campaigns/hero-elderly-comfort.jpg',
-
-  // Modern Performance Story
-  modernClassicImage: '/assets/campaigns/hero-couple-handsfree.jpg',
-
-  // Sales Page — Effortless Performance Banner
-  weavingGuildsImage: '/assets/campaigns/hero-green-sneaker.jpg',
-
-  // About Page — Walk Light, Walk Right
-  walkLightImage: '/assets/campaigns/hero-elderly-comfort.jpg',
+  // Innovation & Lifestyle Sections (managed via Visual CMS + Cloudinary)
+  ramjiLeftImage: '',
+  ramjiRightImage: '',
+  modernClassicImage: '',
+  weavingGuildsImage: '',
+  walkLightImage: '',
 
   // Follow Us on Instagram (6 images)
   instagramImage1: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80',

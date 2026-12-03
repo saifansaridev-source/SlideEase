@@ -62,7 +62,7 @@ export default function PromoPopup() {
 
     const init = async () => {
       try {
-        const res = await fetch('/api/popups');
+        const res = await fetch('/api/popups', { cache: 'no-store' });
         const data = await res.json();
         if (!data.success || !data.popups?.length) return;
 
