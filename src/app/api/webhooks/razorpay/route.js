@@ -9,11 +9,11 @@ export async function POST(request) {
     const rawBody = await request.text();
     const signature = request.headers.get('x-razorpay-signature');
 
-    const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || process.env.RAZORPAY_KEY_SECRET;
+    const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
     if (!webhookSecret) {
-      console.warn('Razorpay webhook secret is not configured in server environment.');
-      return NextResponse.json({ success: false, error: 'Webhook secret missing.' }, { status: 500 });
+      console.error('[Razorpay Webhook] RAZORPAY_WEBHOOK_SECRET is not configured in server environment.');
+      return NextResponse.json({ success: false, error: 'Webhook secret not configured.' }, { status: 500 });
     }
 
     if (!signature) {

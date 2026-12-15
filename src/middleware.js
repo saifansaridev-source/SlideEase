@@ -74,7 +74,20 @@ async function verifySessionToken(token) {
 }
 
 export async function middleware(request) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+  const rawHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || '';
+  const hostname = rawHost.split(':')[0].toLowerCase();
+
+  // Canonicalize www.slideease.in -> https://slideease.in for page routes (skip API/webhooks to preserve POST bodies)
+  if (hostname === 'www.slideease.in' && !pathname.startsWith('/api/')) {
+    return NextResponse.redirect(`https://slideease.in${pathname}${search}`, 308);
+  }
+
+  // Only run admin session verification on /admin and /api/admin routes
+  if (!pathname.startsWith('/admin') && !pathname.startsWith('/api/admin')) {
+    return NextResponse.next();
+  }
+
   const sessionCookie = request.cookies.get('slidex_session');
   const sessionData = await verifySessionToken(sessionCookie?.value);
 
@@ -121,7 +134,6 @@ export async function middleware(request) {
 
 export const config = {
   matcher: [
-    '/admin/:path*',
-    '/api/admin/:path*'
+    '/((?!_next/static|_next/image|favicon.ico|assets/|og_image.png).*)',
   ],
 };

@@ -18,6 +18,9 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || '').trim() || 'https://slid
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'SlideEase™ | Hands-Free Step-In Footwear',
     template: '%s | SlideEase™'

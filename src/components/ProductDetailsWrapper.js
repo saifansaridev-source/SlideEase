@@ -368,7 +368,7 @@ export default function ProductDetailsWrapper({ product, relatedProducts = [], a
       priceCurrency: 'INR',
       price: currentPrice,
       availability: isSelectedSizeOOS ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-      url: `https://slide-ease.vercel.app/product/${product.slug || product.id}${activeVariant.color ? `?color=${encodeURIComponent(activeVariant.color.toLowerCase())}` : ''}`
+      url: `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://slideease.in').replace(/\/$/, '')}/product/${product.slug || product.id}${activeVariant.color ? `?color=${encodeURIComponent(activeVariant.color.toLowerCase())}` : ''}`
     },
     aggregateRating: {
       '@type': 'AggregateRating',
