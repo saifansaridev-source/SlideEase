@@ -1,3 +1,9 @@
+import {
+  OFFICIAL_EMAILS,
+  EMAIL_SENDERS,
+  SITE_URL as DEFAULT_SITE_URL,
+} from '@/config/email';
+
 /**
  * Centralized SlideEase Transactional Email Service.
  * Implements business email address roles, Resend API integration,
@@ -5,43 +11,44 @@
  */
 
 // ─── CENTRALIZED BUSINESS EMAIL ADDRESSES & ROLES ───────────────────────────
-export const BUSINESS_EMAILS = {
-  ADMIN: 'admin@slideease.in',     // Administrative order alerts, return requests, operational exceptions
-  SUPPORT: 'support@slideease.in', // Customer support, returns & exchange communications
-  CEO: 'ceo@slideease.in',         // Management summaries, high-priority business alerts
-  INFO: 'Info@slideease.in',       // General information, business & brand enquiries
-  CONTACT: 'contact@slideease.in', // Contact form submissions and general customer messages
-};
-
-const FROM_EMAIL = process.env.EMAIL_FROM || `SlideEase Footwear <${BUSINESS_EMAILS.SUPPORT}>`;
-const RESEND_API_KEY = process.env.RESEND_API_KEY;
+export const BUSINESS_EMAILS = OFFICIAL_EMAILS;
 
 /**
  * Base email dispatch function using Resend API with safe simulated fallback.
  */
-export async function sendEmail({ to, cc, bcc, replyTo, subject, html, text }) {
+export async function sendEmail({ to, from, cc, bcc, replyTo, subject, html, text }) {
   if (!to) return { success: false, error: 'Recipient email required' };
 
-  const recipients = Array.isArray(to) ? to : [to];
-  const normalizedRecipients = recipients.map((e) => String(e).toLowerCase().trim());
+  const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+  const defaultFrom = (process.env.EMAIL_FROM || '').trim() || EMAIL_SENDERS.SUPPORT;
+  const effectiveFrom = from || defaultFrom;
 
-  if (RESEND_API_KEY && !RESEND_API_KEY.startsWith('re_your_') && RESEND_API_KEY.length > 10) {
+  const recipients = Array.isArray(to) ? to : [to];
+  const normalizedRecipients = recipients.map((e) => String(e).toLowerCase().trim()).filter(Boolean);
+  if (normalizedRecipients.length === 0) {
+    return { success: false, error: 'Valid recipient email required' };
+  }
+
+  const effectiveReplyTo = replyTo || BUSINESS_EMAILS.SUPPORT;
+
+  if (resendApiKey && !resendApiKey.startsWith('re_your_') && resendApiKey.length > 10) {
     try {
       const payload = {
-        from: FROM_EMAIL,
+        from: effectiveFrom,
         to: normalizedRecipients,
+        reply_to: effectiveReplyTo,
         subject,
         html,
         text: text || subject,
       };
-      if (replyTo) payload.reply_to = replyTo;
-      if (cc) payload.cc = Array.isArray(cc) ? cc : [cc];
-      if (bcc) payload.bcc = Array.isArray(bcc) ? bcc : [bcc];
+      if (cc) payload.cc = (Array.isArray(cc) ? cc : [cc]).map((e) => String(e).toLowerCase().trim());
+      if (bcc) payload.bcc = (Array.isArray(bcc) ? bcc : [bcc]).map((e) => String(e).toLowerCase().trim());
 
+      let usedFallbackFrom = false;
       let response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${RESEND_API_KEY}`,
+          'Authorization': `Bearer ${resendApiKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
@@ -50,17 +57,18 @@ export async function sendEmail({ to, cc, bcc, replyTo, subject, html, text }) {
       let data = await response.json();
 
       // If custom domain is not yet verified on Resend, gracefully fallback to onboarding@resend.dev
-      if (!response.ok && response.status === 403 && data.message?.includes('not verified')) {
-        console.warn('[EMAIL NOTICE] Custom domain unverified on Resend. Falling back to onboarding@resend.dev with reply-to:', replyTo || BUSINESS_EMAILS.SUPPORT);
+      if (!response.ok && response.status === 403 && data.message?.toLowerCase().includes('not verified')) {
+        usedFallbackFrom = true;
+        console.warn('[EMAIL NOTICE] Custom domain unverified on Resend. Falling back to onboarding@resend.dev with reply-to:', effectiveReplyTo);
         const fallbackPayload = {
           ...payload,
           from: 'SlideEase Footwear <onboarding@resend.dev>',
-          reply_to: replyTo || BUSINESS_EMAILS.SUPPORT,
+          reply_to: effectiveReplyTo,
         };
         response = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${RESEND_API_KEY}`,
+            'Authorization': `Bearer ${resendApiKey}`,
             'Content-Type': 'application/json',
           },
           body: JSON.stringify(fallbackPayload),
@@ -69,10 +77,24 @@ export async function sendEmail({ to, cc, bcc, replyTo, subject, html, text }) {
       }
 
       if (!response.ok) {
-        console.error('Resend API error:', data);
-        return { success: false, error: data.message || 'Resend API failed' };
+        console.error('Resend API error:', data?.name || response.status, data?.message);
+        return {
+          success: false,
+          status: response.status,
+          error: data.message || 'Resend API failed',
+          from: usedFallbackFrom ? 'SlideEase Footwear <onboarding@resend.dev>' : effectiveFrom,
+          usedFallbackFrom,
+        };
       }
-      return { success: true, messageId: data.id, provider: 'resend' };
+      return {
+        success: true,
+        messageId: data.id,
+        provider: 'resend',
+        from: usedFallbackFrom ? 'SlideEase Footwear <onboarding@resend.dev>' : effectiveFrom,
+        to: normalizedRecipients,
+        replyTo: effectiveReplyTo,
+        usedFallbackFrom,
+      };
     } catch (err) {
       console.error('Email sending exception:', err.message);
       return { success: false, error: err.message };
@@ -80,8 +102,8 @@ export async function sendEmail({ to, cc, bcc, replyTo, subject, html, text }) {
   }
 
   // Safe fallback logger when external email credentials are not yet added
-  console.log(`[TRANSACTIONAL_EMAIL_LOG] To: ${normalizedRecipients.join(', ')} | Subject: "${subject}"`);
-  return { success: true, simulated: true, provider: 'simulated_logger' };
+  console.log(`[TRANSACTIONAL_EMAIL_LOG] From: ${effectiveFrom} | To: ${normalizedRecipients.join(', ')} | Reply-To: ${effectiveReplyTo} | Subject: "${subject}"`);
+  return { success: true, simulated: true, provider: 'simulated_logger', from: effectiveFrom, to: normalizedRecipients, replyTo: effectiveReplyTo };
 }
 
 // ─── EMAIL TEMPLATE HELPERS ──────────────────────────────────────────────────
@@ -203,8 +225,10 @@ export async function sendOrderConfirmationEmail(order) {
 
   // Also BCC admin@slideease.in for operational order visibility
   return await sendEmail({
+    from: EMAIL_SENDERS.SUPPORT,
     to: order.customer?.email,
     bcc: BUSINESS_EMAILS.ADMIN,
+    replyTo: BUSINESS_EMAILS.SUPPORT,
     subject: `Your SlideEase Order Confirmation [${orderNumber}]`,
     html,
   });
@@ -229,7 +253,7 @@ export async function sendPaymentFailedEmail(order, reason = 'Payment declined o
     </p>
 
     <div style="margin-top: 24px;">
-      <a href="https://slideease.in/cart" style="display: inline-block; background-color: #b45309; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 14px;">
+      <a href="${DEFAULT_SITE_URL}/cart" style="display: inline-block; background-color: #b45309; color: #ffffff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 14px;">
         Retry Payment &rarr;
       </a>
     </div>
@@ -242,7 +266,9 @@ export async function sendPaymentFailedEmail(order, reason = 'Payment declined o
   });
 
   return await sendEmail({
+    from: EMAIL_SENDERS.SUPPORT,
     to: order.customer?.email,
+    replyTo: BUSINESS_EMAILS.SUPPORT,
     subject: `SlideEase Order ${orderNumber} — Payment Incomplete`,
     html,
   });
@@ -282,7 +308,9 @@ export async function sendShippingUpdateEmail(order, trackingInfo = {}) {
   });
 
   return await sendEmail({
+    from: EMAIL_SENDERS.SUPPORT,
     to: order.customer?.email,
+    replyTo: BUSINESS_EMAILS.SUPPORT,
     subject: `Your SlideEase Order ${orderNumber} Has Dispatched!`,
     html,
   });
@@ -328,9 +356,11 @@ export async function sendReturnRequestedEmail(returnDoc) {
 
   // Notify customer and alert admin@slideease.in & support@slideease.in
   return await sendEmail({
+    from: EMAIL_SENDERS.SUPPORT,
     to: returnDoc.customerEmail,
     cc: BUSINESS_EMAILS.SUPPORT,
     bcc: BUSINESS_EMAILS.ADMIN,
+    replyTo: BUSINESS_EMAILS.SUPPORT,
     subject: `SlideEase ${isExchange ? 'Exchange' : 'Return'} Request Received [${returnNumber}]`,
     html,
   });
@@ -504,8 +534,10 @@ export async function sendRefundCompletedEmail(returnDoc, refundRecord = {}) {
   });
 
   return await sendEmail({
+    from: EMAIL_SENDERS.SUPPORT,
     to: returnDoc.customerEmail,
     bcc: BUSINESS_EMAILS.ADMIN,
+    replyTo: BUSINESS_EMAILS.SUPPORT,
     subject: `SlideEase Refund Confirmed: ₹${refundAmount} [${returnDoc.returnNumber}]`,
     html,
   });
@@ -515,7 +547,7 @@ export async function sendRefundCompletedEmail(returnDoc, refundRecord = {}) {
 export async function sendWelcomeNewsletterEmail(email, name = '') {
   if (!email) return { success: false, error: 'No recipient email provided' };
 
-  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://slideease.in';
+  const SITE_URL = DEFAULT_SITE_URL;
   const shopUrl  = `${SITE_URL}/shop`;
   const cleanName = (name || '').trim();
   const firstName = cleanName ? cleanName.split(' ')[0] : '';
@@ -629,7 +661,9 @@ export async function sendWelcomeNewsletterEmail(email, name = '') {
 </html>`;
 
   return await sendEmail({
+    from: EMAIL_SENDERS.INFO,
     to: email,
+    replyTo: BUSINESS_EMAILS.SUPPORT,
     subject: 'Welcome to Slideease! Your 10% off code is inside 🎟️',
     html,
     text: 'Welcome to Slideease! Use code SLIDEEASE10 for 10% off your first order. No hands. No bending. Just step in, slide on, and go. Visit slideease.in to shop now.',
@@ -654,10 +688,60 @@ export async function sendContactInquiryNotification(inquiry) {
   });
 
   return await sendEmail({
+    from: EMAIL_SENDERS.CONTACT,
     to: BUSINESS_EMAILS.CONTACT,
     cc: BUSINESS_EMAILS.INFO,
     replyTo: inquiry.email,
     subject: `[SlideEase Inquiry] ${inquiry.subject} — from ${inquiry.name}`,
     html: adminHtml,
+  });
+}
+
+// ─── 11. ADMIN & OPERATIONAL ALERT EMAIL ─────────────────────────────────────
+export async function sendAdminAlertEmail({ subject, heading, bodyHtml, severity = 'INFO' }) {
+  const html = baseEmailTemplate({
+    title: subject,
+    heading: heading || `[${severity}] Operational Alert`,
+    bodyContent: `
+      <div style="background-color: ${severity === 'CRITICAL' ? '#fef2f2' : '#f8fafc'}; border: 1px solid ${severity === 'CRITICAL' ? '#fecaca' : '#e2e8f0'}; border-radius: 8px; padding: 16px; margin-bottom: 16px; font-size: 13px;">
+        <strong>Severity:</strong> ${severity} &bull; <strong>Timestamp:</strong> ${new Date().toISOString()}
+      </div>
+      <div style="color: #334155; font-size: 14px; line-height: 1.6;">${bodyHtml}</div>
+    `,
+    footerNote: 'Internal SlideEase™ operational alert — do not forward customer credentials.',
+  });
+
+  return await sendEmail({
+    from: EMAIL_SENDERS.ADMIN,
+    to: BUSINESS_EMAILS.ADMIN,
+    replyTo: BUSINESS_EMAILS.ADMIN,
+    subject: `[SlideEase ${severity}] ${subject}`,
+    html,
+  });
+}
+
+// ─── 12. MANAGEMENT / EXECUTIVE ENQUIRY EMAIL ────────────────────────────────
+export async function sendManagementEnquiryEmail(enquiry) {
+  const html = baseEmailTemplate({
+    title: `Executive Enquiry — ${enquiry.subject || 'Business Enquiry'}`,
+    heading: 'Business / Management Enquiry',
+    bodyContent: `
+      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin-bottom: 16px;">
+        <p style="margin: 0 0 8px 0;"><strong>From:</strong> ${enquiry.name || 'Not provided'}</p>
+        <p style="margin: 0 0 8px 0;"><strong>Email:</strong> <a href="mailto:${enquiry.email}">${enquiry.email}</a></p>
+        <p style="margin: 0;"><strong>Subject:</strong> ${enquiry.subject || 'Business Enquiry'}</p>
+      </div>
+      <div style="border-left: 4px solid #c9a961; padding-left: 14px; color: #334155; font-size: 14px; line-height: 1.6;">
+        ${enquiry.message}
+      </div>
+    `,
+  });
+
+  return await sendEmail({
+    from: EMAIL_SENDERS.INFO,
+    to: BUSINESS_EMAILS.CEO,
+    replyTo: enquiry.email || BUSINESS_EMAILS.INFO,
+    subject: `[SlideEase Management] ${enquiry.subject || 'Business Enquiry'}`,
+    html,
   });
 }

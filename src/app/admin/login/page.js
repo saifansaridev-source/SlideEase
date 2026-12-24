@@ -95,7 +95,7 @@ function AdminLoginContent() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@slideease.com"
+            placeholder="admin@slideease.in"
             style={{
               width: '100%',
               padding: '0.75rem 1rem',

@@ -2,7 +2,13 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import ImageUploadSlot from '@/components/ImageUploadSlot';
-import { DEFAULT_SECTION_IMAGES, DEFAULT_HERO_SLIDES } from '@/lib/cms-defaults';
+import {
+  DEFAULT_SECTION_IMAGES,
+  DEFAULT_HERO_SLIDES,
+  DEFAULT_HERO_LAYOUT_CONFIG,
+  normalizeHeroLayoutConfig,
+  sortHeroSlides,
+} from '@/lib/cms-defaults';
 
 // ─── Reusable Field Components ───────────────────────────────────────────────
 
@@ -51,38 +57,114 @@ function Toggle({ id, checked, onChange, label }) {
 
 // ─── SlideContentEditor ───────────────────────────────────────────────────────
 
-function SlideContentEditor({ slide, index, onChange }) {
+function SlideContentEditor({ slide, index, totalSlides, onChange, onMoveUp, onMoveDown, onDelete }) {
   const update = (field, value) => onChange(index, { ...slide, [field]: value });
 
   return (
     <div style={{ border: '1px solid var(--border-color)', borderRadius: '10px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
       {/* Slide Header */}
-      <div style={{ background: 'var(--bg-secondary, #f9f6f0)', padding: '1rem 1.4rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ background: 'var(--bg-secondary, #f9f6f0)', padding: '1rem 1.4rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-color, #b8973e)' }}>Slide {index + 1}</span>
-          <h4 style={{ margin: '0.1rem 0 0', fontSize: '1rem', fontWeight: 600, color: 'var(--primary-color)' }}>{slide.heading?.split('\n')[0] || `Slide ${index + 1}`}</h4>
+          <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-color, #b8973e)' }}>Banner {index + 1} (Order {index + 1})</span>
+          <h4 style={{ margin: '0.1rem 0 0', fontSize: '1rem', fontWeight: 600, color: 'var(--primary-color)' }}>{slide.heading?.split('\n')[0] || `Banner ${index + 1}`}</h4>
         </div>
-        <Toggle
-          id={`slide-${index}-active`}
-          checked={slide.isActive !== false}
-          onChange={v => update('isActive', v)}
-          label={slide.isActive !== false ? 'Active' : 'Hidden'}
-        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => onMoveUp(index)}
+            disabled={index === 0}
+            title="Move banner up"
+            style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff', cursor: index === 0 ? 'not-allowed' : 'pointer', opacity: index === 0 ? 0.45 : 1 }}
+          >
+            ↑ Up
+          </button>
+          <button
+            type="button"
+            onClick={() => onMoveDown(index)}
+            disabled={index === totalSlides - 1}
+            title="Move banner down"
+            style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: '#fff', cursor: index === totalSlides - 1 ? 'not-allowed' : 'pointer', opacity: index === totalSlides - 1 ? 0.45 : 1 }}
+          >
+            ↓ Down
+          </button>
+          {totalSlides > 1 && (
+            <button
+              type="button"
+              onClick={() => onDelete(index)}
+              title="Remove banner"
+              style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem', borderRadius: '6px', border: '1px solid rgba(185,28,28,0.35)', background: 'rgba(185,28,28,0.06)', color: '#b91c1c', cursor: 'pointer' }}
+            >
+              Remove
+            </button>
+          )}
+          <Toggle
+            id={`slide-${index}-active`}
+            checked={slide.isActive !== false}
+            onChange={v => update('isActive', v)}
+            label={slide.isActive !== false ? 'Active' : 'Hidden'}
+          />
+        </div>
       </div>
 
       {/* Slide Body */}
       <div style={{ padding: '1.4rem', background: '#fff', display: 'grid', gap: '1rem' }}>
-        {/* Image Upload */}
-        <div>
-          <FieldLabel>Hero Image (Cloudinary)</FieldLabel>
-          <ImageUploadSlot
-            id={`hero-img-${index}`}
-            label={`Slide ${index + 1} Banner`}
-            folder="slideease/cms/hero-banners"
-            value={slide.image || ''}
-            onChange={val => update('image', val)}
-            onUploadComplete={asset => update('imagePublicId', asset.publicId)}
-          />
+        {/* Live Split Layout Preview */}
+        <div style={{ background: 'linear-gradient(135deg, #faf8f4 0%, #f1ede4 100%)', border: '1px solid rgba(15,22,34,0.1)', borderRadius: '10px', padding: '1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', alignItems: 'center' }}>
+          <div style={{ textAlign: slide.textAlign || 'left' }}>
+            <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#9a7b2c', marginBottom: '0.25rem' }}>
+              Live Split Preview • Left Content
+            </div>
+            {slide.showTagline !== false && slide.tagline && (
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#9a7b2c', marginBottom: '0.25rem' }}>{slide.tagline}</div>
+            )}
+            {slide.showHeading !== false && slide.heading && (
+              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f1622', whiteSpace: 'pre-line', lineHeight: 1.2, marginBottom: '0.35rem' }}>{slide.heading}</div>
+            )}
+            {slide.showDescription !== false && slide.description && (
+              <div style={{ fontSize: '0.76rem', color: '#374151', lineHeight: 1.45, marginBottom: '0.5rem' }}>{slide.description.slice(0, 120)}{slide.description.length > 120 ? '…' : ''}</div>
+            )}
+            <div style={{ display: 'inline-flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+              {slide.showCta !== false && slide.ctaText && (
+                <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '0.28rem 0.6rem', background: '#0f1622', color: '#fff', borderRadius: '4px' }}>{slide.ctaText}</span>
+              )}
+              {slide.showSecondaryCta !== false && slide.secondaryCtaText && (
+                <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '0.28rem 0.6rem', border: '1px solid #0f1622', color: '#0f1622', borderRadius: '4px' }}>{slide.secondaryCtaText}</span>
+              )}
+            </div>
+          </div>
+          <div style={{ background: '#fff', borderRadius: '10px', border: '1px solid rgba(15,22,34,0.08)', aspectRatio: '16 / 10', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.35rem', overflow: 'hidden' }}>
+            {slide.image ? (
+              <img src={slide.image} alt={`Slide ${index + 1} preview`} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: '6px' }} />
+            ) : (
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Right Image Slot (object-fit: contain)</span>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop & Optional Mobile Image Upload */}
+        <div className="admin-form-row-2">
+          <div>
+            <FieldLabel>Desktop Banner Image (Cloudinary)</FieldLabel>
+            <ImageUploadSlot
+              id={`hero-img-${index}`}
+              label={`Slide ${index + 1} Desktop Banner`}
+              folder="slideease/cms/hero-banners"
+              value={slide.image || ''}
+              onChange={val => update('image', val)}
+              onUploadComplete={asset => update('imagePublicId', asset.publicId)}
+            />
+          </div>
+          <div>
+            <FieldLabel>Mobile Banner Image (Optional • Cloudinary)</FieldLabel>
+            <ImageUploadSlot
+              id={`hero-mobile-img-${index}`}
+              label={`Slide ${index + 1} Mobile Banner (optional)`}
+              folder="slideease/cms/hero-banners"
+              value={slide.mobileImage || ''}
+              onChange={val => update('mobileImage', val)}
+              onUploadComplete={asset => update('mobileImagePublicId', asset.publicId)}
+            />
+          </div>
         </div>
 
         {/* Tagline + Heading */}
@@ -202,6 +284,7 @@ export default function AdminVisualCMS() {
   const [activeTab, setActiveTab] = useState('hero');
   const [images, setImages] = useState(DEFAULT_SECTION_IMAGES);
   const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES);
+  const [layoutConfig, setLayoutConfig] = useState(DEFAULT_HERO_LAYOUT_CONFIG);
   const [pageHeroes, setPageHeroes] = useState({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -226,7 +309,10 @@ export default function AdminVisualCMS() {
           setImages(prev => ({ ...prev, ...sectionsData.images }));
         }
         if (heroData.success && heroData.banner?.slides?.length > 0) {
-          setSlides(heroData.banner.slides);
+          setSlides(sortHeroSlides(heroData.banner.slides));
+        }
+        if (heroData.success && heroData.banner?.layoutConfig) {
+          setLayoutConfig(normalizeHeroLayoutConfig(heroData.banner.layoutConfig));
         }
         if (pagesData.success && pagesData.pages) {
           setPageHeroes(pagesData.pages);
@@ -282,6 +368,52 @@ export default function AdminVisualCMS() {
     setSlides(prev => prev.map((s, i) => (i === index ? updatedSlide : s)));
   }, []);
 
+  const handleMoveSlide = useCallback((index, direction) => {
+    setSlides(prev => {
+      const target = index + direction;
+      if (target < 0 || target >= prev.length) return prev;
+      const next = [...prev];
+      const [moved] = next.splice(index, 1);
+      next.splice(target, 0, moved);
+      return next.map((s, idx) => ({ ...s, order: idx }));
+    });
+  }, []);
+
+  const handleDeleteSlide = useCallback((index) => {
+    setSlides(prev => {
+      if (prev.length <= 1) return prev;
+      return prev.filter((_, i) => i !== index).map((s, idx) => ({ ...s, order: idx }));
+    });
+  }, []);
+
+  const handleAddSlide = useCallback(() => {
+    setSlides(prev => [
+      ...prev,
+      {
+        id: `slide-${Date.now()}`,
+        image: '',
+        mobileImage: '',
+        order: prev.length,
+        tagline: '✦ SLIDEEASE™ • NEW CAMPAIGN',
+        heading: 'New Hero Headline',
+        description: 'Add a short marketing description for this banner.',
+        ctaText: 'Explore Collection',
+        ctaLink: '/shop',
+        secondaryCtaText: 'Find Your Size',
+        secondaryCtaLink: '/size-guide',
+        showTagline: true,
+        showHeading: true,
+        showDescription: true,
+        showCta: true,
+        showSecondaryCta: true,
+        showCountdown: false,
+        isActive: true,
+        textAlign: 'left',
+        overlayOpacity: 0,
+      },
+    ]);
+  }, []);
+
   const handleSaveImages = async () => {
     setSaving(true);
     setMessage('');
@@ -314,17 +446,22 @@ export default function AdminVisualCMS() {
       // Merge images into slides for unified storage
       const slidesWithImages = slides.map((slide, idx) => ({
         ...slide,
+        order: idx,
         image: slide.image || images[`heroImage${idx + 1}`] || '',
       }));
+
+      const normalizedLayout = normalizeHeroLayoutConfig(layoutConfig);
 
       const res = await fetch('/api/admin/hero-banner', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slides: slidesWithImages }),
+        body: JSON.stringify({ slides: slidesWithImages, layoutConfig: normalizedLayout }),
       });
       const data = await res.json();
       if (data.success) {
-        setMessage('Hero slide content saved! Live storefront updated.');
+        if (data.layoutConfig) setLayoutConfig(normalizeHeroLayoutConfig(data.layoutConfig));
+        if (Array.isArray(data.slides)) setSlides(sortHeroSlides(data.slides));
+        setMessage('Hero layout settings & banners saved! Live storefront updated.');
         setTimeout(() => setMessage(''), 4000);
       } else {
         setError(data.error || 'Failed to save hero slide content.');
@@ -422,6 +559,72 @@ export default function AdminVisualCMS() {
             </div>
           </div>
 
+          {/* Permanent Hero Layout & Carousel Settings */}
+          <div style={{ background: '#fff', border: '1px solid var(--border-color)', borderRadius: '10px', padding: '1.35rem 1.5rem', marginBottom: '1.5rem', boxShadow: 'var(--shadow-sm)', display: 'grid', gap: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem' }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--primary-color)' }}>Permanent Hero Layout &amp; Carousel Settings</h3>
+                <p style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                  Saved in MongoDB. Applies automatically to every current and future banner uploaded via Visual CMS.
+                </p>
+              </div>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '0.25rem 0.6rem', borderRadius: '999px', background: 'rgba(15,22,34,0.08)', color: 'var(--primary-color)' }}>
+                Split Layout Locked
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {[
+                'Layout: Split (2-Column)',
+                'Content: Left',
+                'Image: Right',
+                'Image Fit: Contain (No Crop)',
+                'Full Image Visibility: Enabled',
+              ].map((pill) => (
+                <span key={pill} style={{ fontSize: '0.76rem', fontWeight: 600, padding: '0.3rem 0.65rem', borderRadius: '6px', background: 'var(--bg-secondary, #f9f6f0)', border: '1px solid var(--border-color)', color: 'var(--primary-color)' }}>
+                  {pill}
+                </span>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center', paddingTop: '0.5rem', borderTop: '1px dashed var(--border-color)' }}>
+              <Toggle
+                id="hero-layout-autoplay"
+                checked={layoutConfig.autoplay !== false}
+                onChange={v => setLayoutConfig(prev => ({ ...prev, autoplay: v }))}
+                label="Auto-rotate banners"
+              />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                <FieldLabel htmlFor="hero-layout-interval">Interval (sec)</FieldLabel>
+                <input
+                  id="hero-layout-interval"
+                  type="number"
+                  min={2}
+                  max={15}
+                  step={1}
+                  value={Math.round((Number(layoutConfig.autoplayIntervalMs) || 5000) / 1000)}
+                  onChange={e => {
+                    const secs = Math.min(15, Math.max(2, Number(e.target.value) || 5));
+                    setLayoutConfig(prev => ({ ...prev, autoplayIntervalMs: secs * 1000 }));
+                  }}
+                  style={{ width: '72px', padding: '0.4rem 0.55rem', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.88rem' }}
+                />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                <FieldLabel htmlFor="hero-layout-transition">Transition</FieldLabel>
+                <select
+                  id="hero-layout-transition"
+                  value={layoutConfig.transition === 'slide' ? 'slide' : 'fade'}
+                  onChange={e => setLayoutConfig(prev => ({ ...prev, transition: e.target.value }))}
+                  style={{ padding: '0.4rem 0.65rem', border: '1px solid var(--border-color)', borderRadius: '6px', fontSize: '0.88rem', background: '#fff' }}
+                >
+                  <option value="fade">Fade</option>
+                  <option value="slide">Horizontal Slide</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
           {/* Slide Editors */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '1.5rem' }}>
             {slides.map((slide, idx) => (
@@ -429,13 +632,25 @@ export default function AdminVisualCMS() {
                 key={slide.id || idx}
                 slide={slide}
                 index={idx}
+                totalSlides={slides.length}
                 onChange={handleSlideChange}
+                onMoveUp={(i) => handleMoveSlide(i, -1)}
+                onMoveDown={(i) => handleMoveSlide(i, 1)}
+                onDelete={handleDeleteSlide}
               />
             ))}
           </div>
 
-          {/* Save Slide Content */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem' }}>
+          {/* Add Banner & Save Slide Content */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <button
+              type="button"
+              onClick={handleAddSlide}
+              className="btn btn-outline"
+              style={{ padding: '0.68rem 1.3rem', fontWeight: 600 }}
+            >
+              + Add New Banner
+            </button>
             <button
               type="button"
               onClick={handleSaveSlides}
@@ -451,7 +666,7 @@ export default function AdminVisualCMS() {
               ) : (
                 <>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                  Save Hero Slide Content
+                  Save Layout &amp; Banners
                 </>
               )}
             </button>

@@ -1,14 +1,28 @@
 import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
-import { sendEmail } from '@/lib/email';
+import { sendEmail, sendContactInquiryNotification } from '@/lib/email';
+import { EMAIL_SENDERS, SUPPORT_EMAIL } from '@/config/email';
 
 export async function POST(request) {
   try {
-    const { name, email, phone, subject, message } = await request.json();
+    const { name, email, phone, subject, message, website } = await request.json();
+
+    // Basic honeypot spam protection
+    if (website) {
+      return NextResponse.json({ success: true, message: 'Thank you! Your inquiry has been received.' });
+    }
 
     if (!name || !email || !message) {
       return NextResponse.json(
         { success: false, error: 'Name, email, and message are required.' },
+        { status: 400 }
+      );
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(String(email).trim())) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter a valid email address.' },
         { status: 400 }
       );
     }
@@ -40,7 +54,6 @@ export async function POST(request) {
 
     // Dispatch notifications safely
     try {
-      const { sendContactInquiryNotification } = await import('@/lib/email');
       await sendContactInquiryNotification(inquiry);
     } catch (e) {
       console.warn('Contact inquiry notification non-fatal error:', e.message);
@@ -48,20 +61,27 @@ export async function POST(request) {
 
     try {
       await sendEmail({
+        from: EMAIL_SENDERS.CONTACT,
         to: cleanEmail,
-        subject: 'We Received Your Message — SlideEase Footwear Concierge',
+        replyTo: SUPPORT_EMAIL,
+        subject: 'We Received Your Message — SlideEase™ Support',
         html: `
-          <div style="font-family: sans-serif; padding: 24px; color: #1f2937;">
-            <h2 style="color: #111827;">Namaste ${cleanName},</h2>
-            <p>Thank you for contacting SlideEase. We have received your inquiry regarding <strong>"${inquiry.subject}"</strong>.</p>
-            <p>Our footwear concierge team will review your message and respond within 24 business hours.</p>
-            <blockquote style="border-left: 4px solid #d97706; padding-left: 12px; margin: 16px 0; color: #4b5563;">
-              ${cleanMessage}
-            </blockquote>
-            <p style="font-size: 13px; color: #6b7280;">SlideEase Footwear &bull; Mumbai, India</p>
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 24px; color: #1f2937; max-width: 600px; margin: 0 auto;">
+            <div style="background: #1a2421; padding: 20px; text-align: center; border-radius: 8px 8px 0 0;">
+              <h2 style="color: #c9a961; margin: 0; letter-spacing: 2px;">SLIDEEASE™</h2>
+            </div>
+            <div style="border: 1px solid #e5e7eb; border-top: none; padding: 24px; border-radius: 0 0 8px 8px;">
+              <h3 style="color: #111827; margin-top: 0;">Hi ${cleanName},</h3>
+              <p>Thank you for contacting SlideEase™. We have received your message regarding <strong>"${inquiry.subject}"</strong>.</p>
+              <p>Our customer support team will review your message and respond within 24 business hours. You can also reply directly to this email (<a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>).</p>
+              <blockquote style="border-left: 4px solid #c9a961; padding-left: 12px; margin: 16px 0; color: #4b5563;">
+                ${cleanMessage}
+              </blockquote>
+              <p style="font-size: 12px; color: #6b7280; margin-bottom: 0;">SlideEase™ Footwear &bull; Bandra West, Mumbai - 400050, India</p>
+            </div>
           </div>
         `,
-        text: `Thank you for contacting SlideEase. We have received your inquiry: "${cleanMessage}". We will respond shortly.`
+        text: `Thank you for contacting SlideEase™. We have received your inquiry: "${cleanMessage}". Our support team (${SUPPORT_EMAIL}) will respond shortly.`
       });
     } catch (e) {
       console.warn('Contact acknowledgement email non-fatal error:', e.message);

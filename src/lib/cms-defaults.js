@@ -3,10 +3,56 @@
  * Safe to import in both client and server contexts (no Node.js or MongoDB dependencies).
  */
 
+export const DEFAULT_HERO_LAYOUT_CONFIG = {
+  layout: 'split',
+  contentPosition: 'left',
+  imagePosition: 'right',
+  imageFit: 'contain',
+  fullImageVisibility: true,
+  autoplay: true,
+  autoplayIntervalMs: 5000,
+  transition: 'fade', // 'fade' | 'slide'
+};
+
+export function normalizeHeroLayoutConfig(input = {}) {
+  const rawInterval = Number(input?.autoplayIntervalMs);
+  const autoplayIntervalMs = Number.isFinite(rawInterval)
+    ? Math.min(15000, Math.max(2000, Math.round(rawInterval)))
+    : DEFAULT_HERO_LAYOUT_CONFIG.autoplayIntervalMs;
+
+  const transition = input?.transition === 'slide' ? 'slide' : 'fade';
+
+  return {
+    layout: 'split',
+    contentPosition: 'left',
+    imagePosition: 'right',
+    imageFit: 'contain',
+    fullImageVisibility: true,
+    autoplay: typeof input?.autoplay === 'boolean' ? input.autoplay : DEFAULT_HERO_LAYOUT_CONFIG.autoplay,
+    autoplayIntervalMs,
+    transition,
+  };
+}
+
+export function sortHeroSlides(slides) {
+  if (!Array.isArray(slides)) return [];
+  return [...slides]
+    .map((s, idx) => ({
+      ...s,
+      mobileImage: typeof s.mobileImage === 'string' ? s.mobileImage : '',
+      order: typeof s.order === 'number' && Number.isFinite(s.order) ? s.order : idx,
+      _origIdx: idx,
+    }))
+    .sort((a, b) => (a.order !== b.order ? a.order - b.order : a._origIdx - b._origIdx))
+    .map(({ _origIdx, ...rest }, idx) => ({ ...rest, order: idx }));
+}
+
 export const DEFAULT_HERO_SLIDES = [
   {
     id: 'slide-1',
     image: '',
+    mobileImage: '',
+    order: 0,
     tagline: '✦ SLIDEEASE™ • STEP IN, MOVE FAST',
     heading: 'Step Into Comfort.\nMove With Ease.',
     description: 'Experience the freedom of hands-free footwear with SlideEase™. Designed for effortless step-in convenience, lightweight comfort, and modern everyday style, our footwear makes getting ready easier wherever life takes you.',
@@ -27,6 +73,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: 'slide-2',
     image: '',
+    mobileImage: '',
+    order: 1,
     tagline: '✦ WOMEN’S COLLECTION',
     heading: 'Style That Moves\nWith You.',
     description: "Discover modern women's footwear that combines effortless convenience, lightweight comfort, and versatile styling. Step in with ease and enjoy comfort throughout your day.",
@@ -47,6 +95,8 @@ export const DEFAULT_HERO_SLIDES = [
   {
     id: 'slide-3',
     image: '',
+    mobileImage: '',
+    order: 2,
     tagline: '✦ MEN’S COLLECTION',
     heading: 'Everyday Performance.\nEffortless Style.',
     description: "Discover men's footwear designed for easy step-in convenience, lightweight comfort, and versatile everyday styling. From busy mornings to daily outings, SlideEase makes every step simpler.",
@@ -247,8 +297,9 @@ export const DEFAULT_CMS_PAGES = {
   <p>For any privacy, order, or customer assistance inquiries:</p>
   <ul style="list-style-type: disc; padding-left: 1.5rem; margin: 0.5rem 0;">
     <li><strong>Customer Support &amp; Returns:</strong> support@slideease.in</li>
-    <li><strong>General Inquiries:</strong> contact@slideease.in</li>
-    <li><strong>Administrative Operations:</strong> admin@slideease.in</li>
+    <li><strong>General &amp; Product Inquiries:</strong> info@slideease.in</li>
+    <li><strong>Website Contact Form:</strong> contact@slideease.in</li>
+    <li><strong>Management &amp; Escalations:</strong> ceo@slideease.in</li>
     <li><strong>Corporate Address:</strong> Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India</li>
   </ul>
 </div>`
@@ -338,7 +389,7 @@ export const DEFAULT_CMS_PAGES = {
 
 <div class="legal-section" id="tos-11">
   <h2>11. Contact Information</h2>
-  <p>For legal inquiries, contact legal@slideease.in or reach our corporate desk at Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India.</p>
+  <p>For legal or management inquiries, contact ceo@slideease.in (Customer Support: support@slideease.in) or reach our corporate desk at Shop No. 1, Ground Floor, ENIDS Apartments, 48 Chapel Road, Opposite Kailash / Lovely Stores, Bandra West, Mumbai - 400050, Maharashtra, India.</p>
 </div>`
   },
 

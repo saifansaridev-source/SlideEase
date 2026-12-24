@@ -136,7 +136,7 @@ export default async function TermsPage() {
             <h2>11. Contact Information</h2>
             <p>If you have any questions about these Terms, please contact us:</p>
             <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem', marginTop: '0.5rem' }}>
-              <li><strong>Email:</strong> legal@slideease.in (Support: support@slideease.in)</li>
+              <li><strong>Email:</strong> ceo@slideease.in (Customer Support: support@slideease.in)</li>
               <li><strong>Phone:</strong> +91 XXXXX XXXXX</li>
               <li><strong>Address:</strong> Slideease Footwear Private Limited, [Insert Building/Plot No., Locality, City, State, Pin Code], India</li>
               <li><strong>CIN:</strong> [Insert Corporate Identity Number (CIN)]</li>

@@ -1,56 +1,140 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { DEFAULT_HERO_SLIDES } from '@/lib/cms-defaults';
+import {
+  DEFAULT_HERO_SLIDES,
+  DEFAULT_HERO_LAYOUT_CONFIG,
+  normalizeHeroLayoutConfig,
+  sortHeroSlides,
+} from '@/lib/cms-defaults';
 
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [countdown, setCountdown] = useState({ hours: 14, mins: 42, secs: 18 });
   const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES);
-  const [heroReady, setHeroReady] = useState(false);
+  const [layoutConfig, setLayoutConfig] = useState(DEFAULT_HERO_LAYOUT_CONFIG);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const autoplayTimerRef = useRef(null);
 
-  // Eagerly preload slide 1 image in the browser cache
+  // Detect prefers-reduced-motion
   useEffect(() => {
-    if (typeof window !== 'undefined' && slides[0]?.image) {
-      const img = new Image();
-      img.src = slides[0].image;
-      img.onload = () => setHeroReady(true);
-      img.onerror = () => setHeroReady(true);
-    } else {
-      setHeroReady(true);
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e) => setPrefersReducedMotion(e.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
     }
-  }, [slides]);
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, []);
 
-  // Fetch admin-configured hero slides from MongoDB
+  // Fetch admin-configured hero slides & persistent layout config from MongoDB
   useEffect(() => {
+    let cancelled = false;
     const fetchBanners = async () => {
       try {
         const res = await fetch('/api/hero-banner', { cache: 'no-store' });
         const data = await res.json();
-        if (data.success && data.banner?.slides && data.banner.slides.length > 0) {
-          setSlides(data.banner.slides);
+        if (cancelled) return;
+        if (data.success && data.banner) {
+          if (Array.isArray(data.banner.slides) && data.banner.slides.length > 0) {
+            setSlides(sortHeroSlides(data.banner.slides));
+          }
+          if (data.banner.layoutConfig) {
+            setLayoutConfig(normalizeHeroLayoutConfig(data.banner.layoutConfig));
+          }
         }
-      } catch (err) {
-        // Fallback gracefully to default slides
+      } catch {
+        // Fallback gracefully to defaults
       }
     };
     fetchBanners();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const activeSlides = slides.filter(s => s.isActive !== false);
+  const activeSlides = slides.filter((s) => s.isActive !== false);
+  const slideCount = activeSlides.length;
 
-  // Auto-advance slides
+  // Keep activeSlide in bounds when slide count changes
   useEffect(() => {
-    if (activeSlides.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % activeSlides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [activeSlides.length]);
+    if (slideCount === 0) return;
+    if (activeSlide >= slideCount) {
+      setActiveSlide(0);
+    }
+  }, [activeSlide, slideCount]);
 
-  // Countdown timer tick
+  // Eagerly preload first active slide image
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const firstImg = activeSlides[0]?.image;
+    if (firstImg) {
+      const img = new Image();
+      img.src = firstImg;
+    }
+  }, [activeSlides]);
+
+  // Clear any running autoplay timer
+  const clearAutoplay = useCallback(() => {
+    if (autoplayTimerRef.current) {
+      clearInterval(autoplayTimerRef.current);
+      autoplayTimerRef.current = null;
+    }
+  }, []);
+
+  const goToSlide = useCallback((idx) => {
+    if (slideCount <= 0) return;
+    const normalized = ((idx % slideCount) + slideCount) % slideCount;
+    setActiveSlide(normalized);
+  }, [slideCount]);
+
+  const prevSlide = useCallback(() => {
+    goToSlide(activeSlide - 1);
+  }, [activeSlide, goToSlide]);
+
+  const nextSlide = useCallback(() => {
+    goToSlide(activeSlide + 1);
+  }, [activeSlide, goToSlide]);
+
+  // Auto-advance slides (~5s default). Resets whenever activeSlide changes manually.
+  useEffect(() => {
+    clearAutoplay();
+    const shouldAutoplay =
+      layoutConfig.autoplay !== false &&
+      slideCount > 1 &&
+      !isHovered &&
+      !isFocused &&
+      !prefersReducedMotion;
+
+    if (!shouldAutoplay) return undefined;
+
+    const intervalMs = Number(layoutConfig.autoplayIntervalMs) || 5000;
+    autoplayTimerRef.current = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slideCount);
+    }, intervalMs);
+
+    return clearAutoplay;
+  }, [
+    activeSlide,
+    slideCount,
+    layoutConfig.autoplay,
+    layoutConfig.autoplayIntervalMs,
+    isHovered,
+    isFocused,
+    prefersReducedMotion,
+    clearAutoplay,
+  ]);
+
+  // Countdown timer tick (only runs if at least one active slide displays it)
+  const hasCountdown = activeSlides.some((s) => Boolean(s.showCountdown));
+  useEffect(() => {
+    if (!hasCountdown) return undefined;
     const cdTimer = setInterval(() => {
       setCountdown((prev) => {
         if (prev.secs > 0) return { ...prev, secs: prev.secs - 1 };
@@ -60,195 +144,250 @@ export default function HeroCarousel() {
       });
     }, 1000);
     return () => clearInterval(cdTimer);
-  }, []);
+  }, [hasCountdown]);
 
-  const prevSlide = () => {
-    setActiveSlide((prev) => (prev === 0 ? activeSlides.length - 1 : prev - 1));
+  const handleFocusCapture = () => setIsFocused(true);
+  const handleBlurCapture = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setIsFocused(false);
+    }
   };
 
-  const nextSlide = () => {
-    setActiveSlide((prev) => (prev + 1) % activeSlides.length);
-  };
+  if (slideCount === 0) return null;
 
-  const neutralPlaceholders = [
-    'linear-gradient(135deg, #0b111a 0%, #1a2332 50%, #0f1622 100%)',
-    'linear-gradient(135deg, #120e09 0%, #241c14 50%, #161b24 100%)',
-    'linear-gradient(135deg, #0d141e 0%, #17212e 50%, #0a0f16 100%)',
-  ];
+  const isSlideTransition = layoutConfig.transition === 'slide' && !prefersReducedMotion;
+  const safeActiveIndex = activeSlide < slideCount ? activeSlide : 0;
 
   return (
-    <section className="hero-carousel" id="hero-banner-section" aria-label="Hero Slideshow">
-      {/* Preload first slide image in head */}
+    <section
+      className="se-hero-shell"
+      id="hero-banner-section"
+      aria-label="Featured collections carousel"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={handleFocusCapture}
+      onBlurCapture={handleBlurCapture}
+    >
+      {/* Preload first slide image */}
       {activeSlides[0]?.image && (
         <link rel="preload" as="image" href={activeSlides[0].image} fetchPriority="high" />
       )}
-      {activeSlides.map((slide, idx) => {
-        const hasImage = Boolean(slide.image);
-        const isCampaignGraphic = hasImage && (slide.image.includes('/cms/hero-banners/') || Number(slide.overlayOpacity) === 0);
 
-        if (isCampaignGraphic) {
-          return (
-            <div
-              key={slide.id || idx}
-              className={`carousel-slide campaign-hero-slide ${activeSlide === idx ? 'active' : ''}`}
-              style={{
-                background: 'linear-gradient(135deg, #faf8f4 0%, #f1ede4 100%)',
-                pointerEvents: activeSlide === idx ? 'auto' : 'none',
-                zIndex: activeSlide === idx ? 2 : 1,
-                transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
-              }}
-            >
-              <div className="container campaign-hero-inner">
-                <div className="campaign-hero-copy">
-                  {slide.showTagline !== false && slide.tagline && (
-                    <span className="campaign-hero-tagline">{slide.tagline}</span>
-                  )}
+      <div className={`se-hero-viewport ${isSlideTransition ? 'is-slide-mode' : 'is-fade-mode'}`}>
+        <div
+          className="se-hero-track"
+          style={
+            isSlideTransition
+              ? {
+                  transform: `translate3d(-${safeActiveIndex * 100}%, 0, 0)`,
+                  transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                }
+              : undefined
+          }
+        >
+          {activeSlides.map((slide, idx) => {
+            const isActive = safeActiveIndex === idx;
+            const hasImage = Boolean(slide.image);
+            const hasMobileImage = Boolean(slide.mobileImage);
+            const textAlign =
+              slide.textAlign === 'center' || slide.textAlign === 'right'
+                ? slide.textAlign
+                : 'left';
 
-                  {slide.showHeading !== false && slide.heading && (
-                    idx === 0 ? (
-                      <h1 className="campaign-hero-title" style={{ whiteSpace: 'pre-line' }}>{slide.heading}</h1>
-                    ) : (
-                      <h2 className="campaign-hero-title" style={{ whiteSpace: 'pre-line' }}>{slide.heading}</h2>
-                    )
-                  )}
+            return (
+              <div
+                key={slide.id || idx}
+                className={`se-hero-slide ${isActive ? 'is-active' : ''}`}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${idx + 1} of ${slideCount}`}
+                aria-hidden={!isActive}
+                style={
+                  !isSlideTransition
+                    ? {
+                        transition: prefersReducedMotion
+                          ? 'none'
+                          : 'opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                      }
+                    : undefined
+                }
+              >
+                <div className="container se-hero-grid">
+                  {/* PERMANENT LEFT COLUMN: Information & CTAs */}
+                  <div
+                    className="se-hero-copy"
+                    style={{ textAlign }}
+                  >
+                    {slide.showTagline !== false && slide.tagline && (
+                      <span className="se-hero-tagline">{slide.tagline}</span>
+                    )}
 
-                  {slide.showDescription !== false && slide.description && (
-                    <p className="campaign-hero-desc">{slide.description}</p>
-                  )}
+                    {slide.showHeading !== false && slide.heading && (
+                      idx === 0 ? (
+                        <h1 className="se-hero-title">{slide.heading}</h1>
+                      ) : (
+                        <h2 className="se-hero-title">{slide.heading}</h2>
+                      )
+                    )}
 
-                  {(slide.showCta !== false || slide.showSecondaryCta !== false) && (
-                    <div className="carousel-actions" style={{ justifyContent: 'flex-start' }}>
-                      {slide.showCta !== false && slide.ctaLink && (
-                        <Link href={slide.ctaLink} className="btn btn-primary">
-                          {slide.ctaText || 'Explore Collection'}
-                        </Link>
-                      )}
-                      {slide.showSecondaryCta !== false && slide.secondaryCtaLink && (
-                        <Link href={slide.secondaryCtaLink} className="btn btn-outline">
-                          {slide.secondaryCtaText || 'Find Your Size'}
-                        </Link>
+                    {slide.showDescription !== false && slide.description && (
+                      <p
+                        className="se-hero-desc"
+                        style={
+                          textAlign === 'center'
+                            ? { marginLeft: 'auto', marginRight: 'auto' }
+                            : textAlign === 'right'
+                              ? { marginLeft: 'auto' }
+                              : undefined
+                        }
+                      >
+                        {slide.description}
+                      </p>
+                    )}
+
+                    {slide.showCountdown && (
+                      <div
+                        className="se-hero-countdown"
+                        aria-label="Offer countdown timer"
+                        style={{
+                          justifyContent:
+                            textAlign === 'center'
+                              ? 'center'
+                              : textAlign === 'right'
+                                ? 'flex-end'
+                                : 'flex-start',
+                        }}
+                      >
+                        <span className="se-hero-countdown-label">Limited Offer Ends In:</span>
+                        <div className="se-hero-countdown-digits">
+                          <span>{String(countdown.hours).padStart(2, '0')}h</span>
+                          <span aria-hidden="true">:</span>
+                          <span>{String(countdown.mins).padStart(2, '0')}m</span>
+                          <span aria-hidden="true">:</span>
+                          <span>{String(countdown.secs).padStart(2, '0')}s</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {(slide.showCta !== false || slide.showSecondaryCta !== false) && (
+                      <div
+                        className="se-hero-actions"
+                        style={{
+                          justifyContent:
+                            textAlign === 'center'
+                              ? 'center'
+                              : textAlign === 'right'
+                                ? 'flex-end'
+                                : 'flex-start',
+                        }}
+                      >
+                        {slide.showCta !== false && slide.ctaLink && (
+                          <Link
+                            href={slide.ctaLink}
+                            className="btn btn-primary"
+                            tabIndex={isActive ? 0 : -1}
+                          >
+                            {slide.ctaText || 'Explore Collection'}
+                          </Link>
+                        )}
+                        {slide.showSecondaryCta !== false && slide.secondaryCtaLink && (
+                          <Link
+                            href={slide.secondaryCtaLink}
+                            className="btn btn-outline se-hero-secondary-btn"
+                            tabIndex={isActive ? 0 : -1}
+                          >
+                            {slide.secondaryCtaText || 'Find Your Size'}
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* PERMANENT RIGHT COLUMN: Full Uncropped Banner Image */}
+                  <div className="se-hero-media">
+                    <div className="se-hero-media-frame">
+                      {hasImage ? (
+                        hasMobileImage ? (
+                          <picture className="se-hero-picture">
+                            <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
+                            <img
+                              src={slide.image}
+                              alt={slide.heading?.replace(/\n/g, ' ') || slide.tagline || 'SlideEase hands-free footwear'}
+                              fetchPriority={idx === 0 ? 'high' : 'auto'}
+                              loading={idx === 0 ? 'eager' : 'lazy'}
+                              className="se-hero-img"
+                            />
+                          </picture>
+                        ) : (
+                          <img
+                            src={slide.image}
+                            alt={slide.heading?.replace(/\n/g, ' ') || slide.tagline || 'SlideEase hands-free footwear'}
+                            fetchPriority={idx === 0 ? 'high' : 'auto'}
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            className="se-hero-img"
+                          />
+                        )
+                      ) : (
+                        <div className="se-hero-media-placeholder">
+                          <span>SlideEase™ Hands-Free Footwear</span>
+                        </div>
                       )}
                     </div>
-                  )}
-                </div>
-
-                <div className="campaign-hero-media">
-                  <img
-                    src={slide.image}
-                    alt={slide.heading || slide.tagline || 'SlideEase hands-free footwear'}
-                    fetchPriority={idx === 0 ? 'high' : 'auto'}
-                    className="campaign-hero-img"
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        }
-
-        const bgImage = hasImage 
-          ? `url('${slide.image}')` 
-          : neutralPlaceholders[idx % neutralPlaceholders.length];
-
-        return (
-          <div 
-            key={slide.id || idx}
-            className={`carousel-slide ${activeSlide === idx ? 'active' : ''}`}
-            style={{ 
-              backgroundImage: bgImage,
-              backgroundColor: '#0b111a',
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat',
-              pointerEvents: activeSlide === idx ? 'auto' : 'none',
-              zIndex: activeSlide === idx ? 2 : 1,
-              textAlign: slide.textAlign || 'left',
-              transition: 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
-            }}
-            role="img"
-            aria-label={slide.heading || slide.tagline}
-          >
-            <div className="carousel-overlay" style={{ 
-              backgroundColor: hasImage 
-                ? `rgba(15, 22, 34, ${(slide.overlayOpacity || 65) / 100})` 
-                : 'transparent' 
-            }}></div>
-            <div className="carousel-content">
-              {slide.showTagline !== false && slide.tagline && (
-                <span className="carousel-tagline">{slide.tagline}</span>
-              )}
-
-              {slide.showHeading !== false && slide.heading && (
-                idx === 0 ? (
-                  <h1 className="carousel-title" style={{ whiteSpace: 'pre-line' }}>{slide.heading}</h1>
-                ) : (
-                  <h2 className="carousel-title" style={{ whiteSpace: 'pre-line' }}>{slide.heading}</h2>
-                )
-              )}
-
-              {slide.showDescription !== false && slide.description && (
-                <p className="carousel-desc">{slide.description}</p>
-              )}
-
-              {/* Countdown timer if slide has it enabled */}
-              {slide.showCountdown && (
-                <div className="hero-countdown" id="hero-countdown" aria-label="Sale countdown timer">
-                  <span className="countdown-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style={{ marginRight: '4px', verticalAlign: 'middle' }}><path d="M17.657 3.343A8 8 0 1 1 6.343 20.657 8 8 0 0 1 17.657 3.343z"/></svg>
-                    Summer Sale Ends In:
-                  </span>
-                  <div className="countdown-digits">
-                    <div className="countdown-unit"><span>{String(countdown.hours).padStart(2, '0')}</span><small>Hours</small></div>
-                    <div className="countdown-sep">:</div>
-                    <div className="countdown-unit"><span>{String(countdown.mins).padStart(2, '0')}</span><small>Mins</small></div>
-                    <div className="countdown-sep">:</div>
-                    <div className="countdown-unit"><span>{String(countdown.secs).padStart(2, '0')}</span><small>Secs</small></div>
                   </div>
                 </div>
-              )}
+              </div>
+            );
+          })}
+        </div>
 
-              {(slide.showCta !== false || slide.showSecondaryCta !== false) && (
-                <div className="carousel-actions">
-                  {slide.showCta !== false && slide.ctaLink && (
-                    <Link href={slide.ctaLink} className="btn btn-accent">
-                      {slide.ctaText || 'Explore'}
-                    </Link>
-                  )}
-                  {slide.showSecondaryCta !== false && slide.secondaryCtaLink && (
-                    <Link href={slide.secondaryCtaLink} className="btn-hairline-gold">
-                      {slide.secondaryCtaText || 'Learn More'}
-                    </Link>
-                  )}
-                </div>
-              )}
-            </div>
+        {/* High-Contrast Prev/Next Arrows */}
+        {slideCount > 1 && (
+          <>
+            <button
+              type="button"
+              className="se-hero-arrow se-hero-arrow-prev"
+              onClick={prevSlide}
+              aria-label="Previous banner"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="se-hero-arrow se-hero-arrow-next"
+              onClick={nextSlide}
+              aria-label="Next banner"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Navigation Dots — Centered Directly Below the Hero Section */}
+      {slideCount > 1 && (
+        <div className="se-hero-dots-bar">
+          <div className="se-hero-dots" role="tablist" aria-label="Banner slide indicators">
+            {activeSlides.map((slide, idx) => {
+              const isSelected = safeActiveIndex === idx;
+              return (
+                <button
+                  key={slide.id || idx}
+                  type="button"
+                  className={`se-hero-dot ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => goToSlide(idx)}
+                  role="tab"
+                  aria-label={`Go to slide ${idx + 1}${slide.heading ? `: ${slide.heading.replace(/\n/g, ' ')}` : ''}`}
+                  aria-selected={isSelected}
+                />
+              );
+            })}
           </div>
-        );
-      })}
-
-      {/* Prev/Next Navigation Arrows */}
-      {activeSlides.length > 1 && (
-        <>
-          <button className="carousel-arrow carousel-arrow-prev" onClick={prevSlide} aria-label="Previous slide">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button className="carousel-arrow carousel-arrow-next" onClick={nextSlide} aria-label="Next slide">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-
-          {/* Slide Dots */}
-          <div className="carousel-dots" role="tablist" aria-label="Slide indicators">
-            {activeSlides.map((_, idx) => (
-              <button
-                key={idx}
-                className={`carousel-dot ${activeSlide === idx ? 'active' : ''}`}
-                onClick={() => setActiveSlide(idx)}
-                role="tab"
-                aria-label={`Slide ${idx + 1}`}
-                aria-selected={activeSlide === idx}
-              />
-            ))}
-          </div>
-        </>
+        </div>
       )}
     </section>
   );

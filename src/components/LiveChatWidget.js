@@ -208,7 +208,7 @@ export default function LiveChatWidget() {
     }
 
     // 3. Fallback answer with direct WhatsApp link
-    return `Thank you for reaching out! I want to ensure you get precise information regarding "${query}".\n\nFor custom fitting recommendations or order inquiries, our customer support concierge is standing by on WhatsApp.\n\nYou can also explore the quick topics below or email us at support@slideease.com.`;
+    return `Thank you for reaching out! I want to ensure you get precise information regarding "${query}".\n\nFor custom fitting recommendations or order inquiries, our customer support concierge is standing by on WhatsApp.\n\nYou can also explore the quick topics below or email us at support@slideease.in.`;
   };
 
   const handleSendText = (userText) => {

@@ -545,7 +545,7 @@ export default function Header() {
           {/* Footer inside scroll area */}
           <div className="mobile-drawer-footer">
             <div className="drawer-contact-info">
-              <p><strong>Support Email:</strong> support@slideease.com</p>
+              <p><strong>Support Email:</strong> support@slideease.in</p>
               <p><strong>Phone:</strong> +91 22 4567 8900</p>
             </div>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>© 2026 SlideEase Pvt Ltd</p>

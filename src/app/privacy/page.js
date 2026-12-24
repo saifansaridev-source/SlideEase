@@ -188,8 +188,9 @@ export default async function PrivacyPage() {
             <p>For any privacy, order, or customer assistance inquiries:</p>
             <ul style={{ listStyleType: 'disc', paddingLeft: '1.5rem', margin: '0.5rem 0' }}>
               <li><strong>Customer Support & Returns:</strong> support@slideease.in</li>
-              <li><strong>General Inquiries:</strong> contact@slideease.in</li>
-              <li><strong>Administrative Operations:</strong> admin@slideease.in</li>
+              <li><strong>General & Product Inquiries:</strong> info@slideease.in</li>
+              <li><strong>Website Contact Form:</strong> contact@slideease.in</li>
+              <li><strong>Management & Escalations:</strong> ceo@slideease.in</li>
               <li><strong>Corporate Address:</strong> Slideease Footwear Private Limited, [Insert Building/Plot No., Locality, City, State, Pin Code], India</li>
             </ul>
           </div>
