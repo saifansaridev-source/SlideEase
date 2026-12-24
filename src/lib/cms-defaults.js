@@ -34,12 +34,25 @@ export function normalizeHeroLayoutConfig(input = {}) {
   };
 }
 
+export const DEFAULT_HERO_RIGHT_CTA = {
+  showRightCta: true,
+  rightCtaText: 'SHOP NOW →',
+  rightCtaLink: '/shop?type=sports',
+};
+
 export function sortHeroSlides(slides) {
   if (!Array.isArray(slides)) return [];
   return [...slides]
     .map((s, idx) => ({
       ...s,
       mobileImage: typeof s.mobileImage === 'string' ? s.mobileImage : '',
+      showRightCta: typeof s.showRightCta === 'boolean' ? s.showRightCta : DEFAULT_HERO_RIGHT_CTA.showRightCta,
+      rightCtaText: typeof s.rightCtaText === 'string' && s.rightCtaText.trim()
+        ? s.rightCtaText
+        : DEFAULT_HERO_RIGHT_CTA.rightCtaText,
+      rightCtaLink: typeof s.rightCtaLink === 'string' && s.rightCtaLink.trim()
+        ? s.rightCtaLink
+        : DEFAULT_HERO_RIGHT_CTA.rightCtaLink,
       order: typeof s.order === 'number' && Number.isFinite(s.order) ? s.order : idx,
       _origIdx: idx,
     }))

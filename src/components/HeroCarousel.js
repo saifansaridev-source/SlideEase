@@ -334,6 +334,19 @@ export default function HeroCarousel() {
                         </div>
                       )}
                     </div>
+
+                    {/* Separate Functional SHOP NOW Button Below the Right-Side Banner Image */}
+                    {slide.showRightCta !== false && (slide.rightCtaLink || '/shop?type=sports') && (
+                      <div className="se-hero-right-cta-row">
+                        <Link
+                          href={slide.rightCtaLink || '/shop?type=sports'}
+                          className="se-hero-shop-now-btn"
+                          tabIndex={isActive ? 0 : -1}
+                        >
+                          {slide.rightCtaText || 'SHOP NOW →'}
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

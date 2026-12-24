@@ -6,6 +6,7 @@ import {
   DEFAULT_SECTION_IMAGES,
   DEFAULT_HERO_SLIDES,
   DEFAULT_HERO_LAYOUT_CONFIG,
+  DEFAULT_HERO_RIGHT_CTA,
   normalizeHeroLayoutConfig,
   sortHeroSlides,
 } from '@/lib/cms-defaults';
@@ -57,8 +58,26 @@ function Toggle({ id, checked, onChange, label }) {
 
 // ─── SlideContentEditor ───────────────────────────────────────────────────────
 
-function SlideContentEditor({ slide, index, totalSlides, onChange, onMoveUp, onMoveDown, onDelete }) {
-  const update = (field, value) => onChange(index, { ...slide, [field]: value });
+function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMoveDown, onDelete }) {
+  const update = (field, value) => onPatch(index, { [field]: value });
+
+  const handleDesktopUpload = (asset) => {
+    onPatch(index, {
+      image: asset.url,
+      imagePublicId: asset.publicId || '',
+      imageFileName: asset.name || '',
+    });
+  };
+  handleDesktopUpload.__handlesUrl = true;
+
+  const handleMobileUpload = (asset) => {
+    onPatch(index, {
+      mobileImage: asset.url,
+      mobileImagePublicId: asset.publicId || '',
+      mobileImageFileName: asset.name || '',
+    });
+  };
+  handleMobileUpload.__handlesUrl = true;
 
   return (
     <div style={{ border: '1px solid var(--border-color)', borderRadius: '10px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
@@ -132,11 +151,20 @@ function SlideContentEditor({ slide, index, totalSlides, onChange, onMoveUp, onM
               )}
             </div>
           </div>
-          <div style={{ background: '#fff', borderRadius: '10px', border: '1px solid rgba(15,22,34,0.08)', aspectRatio: '16 / 10', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.35rem', overflow: 'hidden' }}>
-            {slide.image ? (
-              <img src={slide.image} alt={`Slide ${index + 1} preview`} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: '6px' }} />
-            ) : (
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Right Image Slot (object-fit: contain)</span>
+          <div>
+            <div style={{ background: '#fff', borderRadius: '10px', border: '1px solid rgba(15,22,34,0.08)', aspectRatio: '16 / 10', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0.35rem', overflow: 'hidden' }}>
+              {slide.image ? (
+                <img src={slide.image} alt={`Slide ${index + 1} preview`} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: '6px' }} />
+              ) : (
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Right Image Slot (object-fit: contain)</span>
+              )}
+            </div>
+            {slide.showRightCta !== false && (
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.5rem' }}>
+                <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '0.38rem 0.85rem', background: '#0f1622', color: '#fff', borderRadius: '6px' }}>
+                  {slide.rightCtaText || DEFAULT_HERO_RIGHT_CTA.rightCtaText}
+                </span>
+              </div>
             )}
           </div>
         </div>
@@ -150,8 +178,11 @@ function SlideContentEditor({ slide, index, totalSlides, onChange, onMoveUp, onM
               label={`Slide ${index + 1} Desktop Banner`}
               folder="slideease/cms/hero-banners"
               value={slide.image || ''}
-              onChange={val => update('image', val)}
-              onUploadComplete={asset => update('imagePublicId', asset.publicId)}
+              publicId={slide.imagePublicId || ''}
+              fileName={slide.imageFileName || ''}
+              onChange={val => onPatch(index, { image: val, ...(val ? {} : { imagePublicId: '', imageFileName: '' }) })}
+              onUploadComplete={handleDesktopUpload}
+              onRemove={() => onPatch(index, { image: '', imagePublicId: '', imageFileName: '' })}
             />
           </div>
           <div>
@@ -161,8 +192,11 @@ function SlideContentEditor({ slide, index, totalSlides, onChange, onMoveUp, onM
               label={`Slide ${index + 1} Mobile Banner (optional)`}
               folder="slideease/cms/hero-banners"
               value={slide.mobileImage || ''}
-              onChange={val => update('mobileImage', val)}
-              onUploadComplete={asset => update('mobileImagePublicId', asset.publicId)}
+              publicId={slide.mobileImagePublicId || ''}
+              fileName={slide.mobileImageFileName || ''}
+              onChange={val => onPatch(index, { mobileImage: val, ...(val ? {} : { mobileImagePublicId: '', mobileImageFileName: '' }) })}
+              onUploadComplete={handleMobileUpload}
+              onRemove={() => onPatch(index, { mobileImage: '', mobileImagePublicId: '', mobileImageFileName: '' })}
             />
           </div>
         </div>
@@ -241,6 +275,41 @@ function SlideContentEditor({ slide, index, totalSlides, onChange, onMoveUp, onM
             <div>
               <FieldLabel htmlFor={`slide-${index}-secctalink`}>Button Link (URL)</FieldLabel>
               <TextField id={`slide-${index}-secctalink`} value={slide.secondaryCtaLink} onChange={v => update('secondaryCtaLink', v)} placeholder="e.g. /#craft-journey" />
+            </div>
+          </div>
+        </div>
+
+        {/* Below-Image Shop Now Button (Right Column) */}
+        <div style={{ background: 'rgba(15,22,34,0.03)', border: '1px solid rgba(15,22,34,0.09)', borderRadius: '8px', padding: '1rem', display: 'grid', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--primary-color)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Shop Now Button (Below Right Image)
+            </span>
+            <Toggle
+              id={`slide-${index}-showrightcta`}
+              checked={slide.showRightCta !== false}
+              onChange={v => update('showRightCta', v)}
+              label="Show below image"
+            />
+          </div>
+          <div className="admin-form-row-2">
+            <div>
+              <FieldLabel htmlFor={`slide-${index}-rightctatext`}>Button Label</FieldLabel>
+              <TextField
+                id={`slide-${index}-rightctatext`}
+                value={slide.rightCtaText ?? DEFAULT_HERO_RIGHT_CTA.rightCtaText}
+                onChange={v => update('rightCtaText', v)}
+                placeholder="SHOP NOW →"
+              />
+            </div>
+            <div>
+              <FieldLabel htmlFor={`slide-${index}-rightctalink`}>Destination URL</FieldLabel>
+              <TextField
+                id={`slide-${index}-rightctalink`}
+                value={slide.rightCtaLink ?? DEFAULT_HERO_RIGHT_CTA.rightCtaLink}
+                onChange={v => update('rightCtaLink', v)}
+                placeholder="/shop?type=sports"
+              />
             </div>
           </div>
         </div>
@@ -364,8 +433,8 @@ export default function AdminVisualCMS() {
     setImages(prev => ({ ...prev, [key]: value }));
   };
 
-  const handleSlideChange = useCallback((index, updatedSlide) => {
-    setSlides(prev => prev.map((s, i) => (i === index ? updatedSlide : s)));
+  const handlePatchSlide = useCallback((index, patch) => {
+    setSlides(prev => prev.map((s, i) => (i === index ? { ...s, ...patch } : s)));
   }, []);
 
   const handleMoveSlide = useCallback((index, direction) => {
@@ -401,6 +470,9 @@ export default function AdminVisualCMS() {
         ctaLink: '/shop',
         secondaryCtaText: 'Find Your Size',
         secondaryCtaLink: '/size-guide',
+        showRightCta: true,
+        rightCtaText: DEFAULT_HERO_RIGHT_CTA.rightCtaText,
+        rightCtaLink: DEFAULT_HERO_RIGHT_CTA.rightCtaLink,
         showTagline: true,
         showHeading: true,
         showDescription: true,
@@ -444,10 +516,11 @@ export default function AdminVisualCMS() {
     setError('');
     try {
       // Merge images into slides for unified storage
-      const slidesWithImages = slides.map((slide, idx) => ({
+      const slidesToSave = slides.map((slide, idx) => ({
         ...slide,
         order: idx,
-        image: slide.image || images[`heroImage${idx + 1}`] || '',
+        image: typeof slide.image === 'string' ? slide.image.trim() : '',
+        mobileImage: typeof slide.mobileImage === 'string' ? slide.mobileImage.trim() : '',
       }));
 
       const normalizedLayout = normalizeHeroLayoutConfig(layoutConfig);
@@ -455,7 +528,7 @@ export default function AdminVisualCMS() {
       const res = await fetch('/api/admin/hero-banner', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slides: slidesWithImages, layoutConfig: normalizedLayout }),
+        body: JSON.stringify({ slides: slidesToSave, layoutConfig: normalizedLayout }),
       });
       const data = await res.json();
       if (data.success) {
@@ -633,7 +706,7 @@ export default function AdminVisualCMS() {
                 slide={slide}
                 index={idx}
                 totalSlides={slides.length}
-                onChange={handleSlideChange}
+                onPatch={handlePatchSlide}
                 onMoveUp={(i) => handleMoveSlide(i, -1)}
                 onMoveDown={(i) => handleMoveSlide(i, 1)}
                 onDelete={handleDeleteSlide}
