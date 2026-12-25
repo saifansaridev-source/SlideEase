@@ -1,7 +1,18 @@
 import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { verifySession } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
 import { MOCK_CATEGORIES, isConnectionError } from '@/lib/dbFallback';
 import { ObjectId } from 'mongodb';
+
+async function requireAdmin() {
+  const cookieStore = await cookies();
+  const sc = cookieStore.get('slidex_session');
+  if (!sc) return null;
+  const s = verifySession(sc.value);
+  return s?.role === 'admin' ? s : null;
+}
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -21,6 +32,9 @@ const DEFAULT_CATEGORIES = [
 // GET: Retrieve all categories with product counts
 export async function GET() {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const db = await getDb();
     
     const count = await db.collection('categories').countDocuments();
@@ -60,6 +74,9 @@ export async function GET() {
 // POST: Add a new category
 export async function POST(request) {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const { name, slug, desc, parent, displayOrder, image } = await request.json();
     
     if (!name || !name.trim()) {
@@ -104,6 +121,7 @@ export async function POST(request) {
     };
     
     const result = await db.collection('categories').insertOne(newCategory);
+    try { revalidatePath('/'); revalidatePath('/shop'); } catch {}
     return NextResponse.json({ success: true, data: { ...newCategory, _id: result.insertedId } });
   } catch (error) {
     if (isConnectionError(error)) {
@@ -119,6 +137,9 @@ export async function POST(request) {
 // PUT: Update an existing category
 export async function PUT(request) {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const { id, oldSlug, name, slug, desc, parent, displayOrder, isActive, image } = await request.json();
     
     if (!id && !oldSlug) {
@@ -222,6 +243,7 @@ export async function PUT(request) {
       );
     }
 
+    try { revalidatePath('/'); revalidatePath('/shop'); } catch {}
     return NextResponse.json({ 
       success: true, 
       message: 'Category updated successfully',
@@ -241,6 +263,9 @@ export async function PUT(request) {
 // DELETE: Safely remove a category
 export async function DELETE(request) {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
     const slug = searchParams.get('slug');
@@ -332,6 +357,7 @@ export async function DELETE(request) {
       );
     }
     
+    try { revalidatePath('/'); revalidatePath('/shop'); } catch {}
     return NextResponse.json({ 
       success: true, 
       message: `Category "${category.name}" deleted successfully.${

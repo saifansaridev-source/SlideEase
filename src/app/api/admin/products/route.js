@@ -2,6 +2,7 @@ import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { verifySession } from '@/lib/auth';
+import { revalidatePath } from 'next/cache';
 import { isConnectionError } from '@/lib/dbFallback';
 import { ObjectId } from 'mongodb';
 
@@ -91,6 +92,7 @@ export async function POST(request) {
     };
     
     await db.collection('products').insertOne(productData);
+    try { revalidatePath('/'); revalidatePath('/shop'); } catch {}
     
     return NextResponse.json({ success: true, message: 'Footwear added successfully!', data: productData });
   } catch (error) {
@@ -122,6 +124,7 @@ export async function DELETE(request) {
     if (result.deletedCount === 0) {
       return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
     }
+    try { revalidatePath('/'); revalidatePath('/shop'); revalidatePath(`/product/${id}`); } catch {}
     
     return NextResponse.json({ success: true, message: 'Product deleted successfully' });
   } catch (error) {
@@ -165,6 +168,7 @@ export async function PUT(request) {
     if (result.matchedCount === 0) {
       return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
     }
+    try { revalidatePath('/'); revalidatePath('/shop'); revalidatePath(`/product/${id}`); } catch {}
     
     return NextResponse.json({ success: true, message: 'Product updated successfully!' });
   } catch (error) {

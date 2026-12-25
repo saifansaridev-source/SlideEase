@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 
-const SESSION_SECRET = process.env.SESSION_SECRET || 'slideease_artisan_secret_key_2026_dev_fallback';
+const SESSION_SECRET = process.env.SESSION_SECRET || (
+  process.env.NODE_ENV === 'production' ? '' : 'slideease_artisan_secret_key_2026_dev_fallback'
+);
 
 // Helper to convert ArrayBuffer to Base64Url
 function bufferToBase64Url(buffer) {
@@ -19,7 +21,7 @@ function bufferToBase64Url(buffer) {
  * Cryptographically verifies the HMAC-SHA256 signed session cookie on Edge/Node runtime.
  */
 async function verifySessionToken(token) {
-  if (!token || typeof token !== 'string') return null;
+  if (!token || typeof token !== 'string' || !SESSION_SECRET) return null;
 
   const parts = token.split('.');
   if (parts.length !== 2) {

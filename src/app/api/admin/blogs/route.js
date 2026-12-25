@@ -1,8 +1,18 @@
 import { getDb } from '@/lib/mongodb';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { verifySession } from '@/lib/auth';
 import { DEFAULT_BLOGS } from '@/lib/blog-defaults';
 import { isConnectionError } from '@/lib/dbFallback';
 import { ObjectId } from 'mongodb';
+
+async function requireAdmin() {
+  const cookieStore = await cookies();
+  const sc = cookieStore.get('slidex_session');
+  if (!sc) return null;
+  const s = verifySession(sc.value);
+  return s?.role === 'admin' ? s : null;
+}
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -31,6 +41,9 @@ function calculateReadTime(text) {
 // GET: Retrieve all blogs (both published and drafts for administrative view)
 export async function GET() {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const db = await getDb();
     const count = await db.collection('blogs').countDocuments();
     
@@ -52,6 +65,9 @@ export async function GET() {
 // POST: Create a new blog post
 export async function POST(request) {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const { title, content, coverImage, category, excerpt, status, author, customSlug } = body;
     
@@ -112,6 +128,9 @@ export async function POST(request) {
 // PUT: Update an existing blog post
 export async function PUT(request) {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const body = await request.json();
     const { id, _id, title, content, coverImage, category, excerpt, status, author, customSlug } = body;
     const targetId = id || _id;
@@ -186,6 +205,9 @@ export async function PUT(request) {
 // DELETE: Remove a blog post
 export async function DELETE(request) {
   try {
+    if (!await requireAdmin()) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
 
