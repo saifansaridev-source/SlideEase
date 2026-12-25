@@ -267,12 +267,14 @@ export default function Home() {
         <div className="container">
           <div className="artisan-beat-grid">
             <AnimateIn variant="fade-right" style={{ width: '100%', height: '100%' }}>
-              <div className="artisan-portrait-wrapper" style={{ height: '100%', backgroundColor: '#111827' }}>
-                <img
-                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&auto=format&fit=crop&q=80"
-                  alt="SlideEase Flexible Rebound Heel Technology"
-                  style={{ objectFit: 'cover' }}
-                />
+              <div className="artisan-portrait-wrapper" style={{ height: '100%', backgroundColor: '#111827', borderRadius: 'var(--radius-md)', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {cmsImages.ramjiLeftImage && (
+                  <img
+                    src={cmsImages.ramjiLeftImage}
+                    alt="SlideEase Flexible Rebound Heel Technology"
+                    style={{ width: '100%', height: 'auto', maxHeight: '480px', objectFit: 'contain', objectPosition: 'center', display: 'block' }}
+                  />
+                )}
                 <div className="artisan-portrait-badge">
                   <div className="artisan-name">Rebound Heel Technology</div>
                   <div className="artisan-craft">Tested for Thousands of Hands-Free Entries</div>
@@ -350,7 +352,6 @@ export default function Home() {
                 <img
                   src={cmsImages.modernClassicImage || "https://images.unsplash.com/photo-1560343090-f0409e92791a?w=800&auto=format&fit=crop&q=80"}
                   alt="Modern hands-free everyday footwear lifestyle"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', aspectRatio: 1.25, borderRadius: 'var(--radius-md)' }}
                 />
               </div>
             </AnimateIn>

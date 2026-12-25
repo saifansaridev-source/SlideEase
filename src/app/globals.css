@@ -1231,6 +1231,33 @@ h6 {
   align-items: center;
 }
 
+.brand-story-image {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #faf8f4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.brand-story-image img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 767px) {
+  .brand-story-image img {
+    max-height: 420px;
+  }
+}
+
 .brand-story-text {
   padding: 1rem;
 }
