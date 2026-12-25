@@ -7501,6 +7501,78 @@ textarea.input-error {
   overflow-x: clip;
 }
 
+.se-hero-shell.is-revealing .se-hero-slide.is-active {
+  opacity: 0.92;
+}
+
+.se-hero-shell.is-ready .se-hero-slide.is-active {
+  opacity: 1;
+}
+
+/* Zero-CLS Loading Skeleton (prevents old default banner flicker) */
+@keyframes seHeroShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.se-hero-skel {
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(15, 22, 34, 0.06) 25%, rgba(15, 22, 34, 0.11) 50%, rgba(15, 22, 34, 0.06) 75%);
+  background-size: 200% 100%;
+  animation: seHeroShimmer 1.4s ease-in-out infinite;
+}
+
+.se-hero-skel-tag {
+  width: 42%;
+  height: 14px;
+  margin-bottom: 0.95rem;
+}
+
+.se-hero-skel-title {
+  width: 88%;
+  height: 36px;
+  margin-bottom: 0.65rem;
+}
+
+.se-hero-skel-title.short {
+  width: 62%;
+  margin-bottom: 1.15rem;
+}
+
+.se-hero-skel-line {
+  width: 92%;
+  height: 15px;
+  margin-bottom: 0.5rem;
+}
+
+.se-hero-skel-line.short {
+  width: 72%;
+  margin-bottom: 1.4rem;
+}
+
+.se-hero-skel-btns {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.se-hero-skel-btn {
+  width: 160px;
+  height: 44px;
+  border-radius: 8px;
+}
+
+.se-hero-skel-btn.secondary {
+  width: 136px;
+  opacity: 0.65;
+}
+
+.se-hero-skel-frame {
+  background: linear-gradient(90deg, #f3f0ea 25%, #ebe6dc 50%, #f3f0ea 75%);
+  background-size: 200% 100%;
+  animation: seHeroShimmer 1.4s ease-in-out infinite;
+}
+
 .se-hero-viewport {
   position: relative;
   width: 100%;

@@ -12,12 +12,15 @@ import {
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [countdown, setCountdown] = useState({ hours: 14, mins: 42, secs: 18 });
-  const [slides, setSlides] = useState(DEFAULT_HERO_SLIDES);
+  const [slides, setSlides] = useState([]);
   const [layoutConfig, setLayoutConfig] = useState(DEFAULT_HERO_LAYOUT_CONFIG);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [firstImageReady, setFirstImageReady] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const autoplayTimerRef = useRef(null);
+  const fetchSeqRef = useRef(0);
 
   // Detect prefers-reduced-motion
   useEffect(() => {
@@ -33,30 +36,45 @@ export default function HeroCarousel() {
     return () => mq.removeListener(onChange);
   }, []);
 
-  // Fetch admin-configured hero slides & persistent layout config from MongoDB
+  // Fetch admin-configured hero slides & layout config from MongoDB.
+  // Never flash DEFAULT_HERO_SLIDES before the live CMS response arrives.
+  // AbortController + request sequence prevents stale responses from overwriting newer data.
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    const seq = ++fetchSeqRef.current;
+
     const fetchBanners = async () => {
       try {
-        const res = await fetch('/api/hero-banner', { cache: 'no-store' });
+        const res = await fetch('/api/hero-banner', {
+          cache: 'no-store',
+          signal: controller.signal,
+        });
         const data = await res.json();
-        if (cancelled) return;
-        if (data.success && data.banner) {
-          if (Array.isArray(data.banner.slides) && data.banner.slides.length > 0) {
-            setSlides(sortHeroSlides(data.banner.slides));
-          }
+        if (controller.signal.aborted || seq !== fetchSeqRef.current) return;
+
+        if (data?.success && data.banner) {
+          const fetchedSlides = Array.isArray(data.banner.slides) && data.banner.slides.length > 0
+            ? sortHeroSlides(data.banner.slides)
+            : DEFAULT_HERO_SLIDES;
+          setSlides(fetchedSlides);
           if (data.banner.layoutConfig) {
             setLayoutConfig(normalizeHeroLayoutConfig(data.banner.layoutConfig));
           }
+        } else {
+          setSlides(DEFAULT_HERO_SLIDES);
         }
-      } catch {
-        // Fallback gracefully to defaults
+      } catch (err) {
+        if (err?.name === 'AbortError' || seq !== fetchSeqRef.current) return;
+        setSlides(DEFAULT_HERO_SLIDES);
+      } finally {
+        if (!controller.signal.aborted && seq === fetchSeqRef.current) {
+          setIsLoaded(true);
+        }
       }
     };
+
     fetchBanners();
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   const activeSlides = slides.filter((s) => s.isActive !== false);
@@ -70,15 +88,48 @@ export default function HeroCarousel() {
     }
   }, [activeSlide, slideCount]);
 
-  // Eagerly preload first active slide image
+  // Preload the first active slide image before revealing so it never flickers in
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (!isLoaded) return;
     const firstImg = activeSlides[0]?.image;
-    if (firstImg) {
-      const img = new Image();
-      img.src = firstImg;
+    if (!firstImg || typeof window === 'undefined') {
+      setFirstImageReady(true);
+      return;
     }
-  }, [activeSlides]);
+
+    let cancelled = false;
+    const img = new window.Image();
+    const done = () => {
+      if (!cancelled) setFirstImageReady(true);
+    };
+    img.onload = done;
+    img.onerror = done;
+    img.src = firstImg;
+    // Safety timeout so slow networks never stall the hero indefinitely
+    const fallbackTimer = setTimeout(done, 1200);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(fallbackTimer);
+    };
+  }, [isLoaded, activeSlides]);
+
+  // Preload next & previous slide images so carousel transitions are seamless
+  useEffect(() => {
+    if (!isLoaded || slideCount <= 1 || typeof window === 'undefined') return;
+    const nextIdx = (activeSlide + 1) % slideCount;
+    const prevIdx = (activeSlide - 1 + slideCount) % slideCount;
+    [activeSlides[nextIdx], activeSlides[prevIdx]].forEach((s) => {
+      if (s?.image) {
+        const pre = new window.Image();
+        pre.src = s.image;
+      }
+      if (s?.mobileImage) {
+        const preMob = new window.Image();
+        preMob.src = s.mobileImage;
+      }
+    });
+  }, [isLoaded, activeSlide, slideCount, activeSlides]);
 
   // Clear any running autoplay timer
   const clearAutoplay = useCallback(() => {
@@ -106,6 +157,8 @@ export default function HeroCarousel() {
   useEffect(() => {
     clearAutoplay();
     const shouldAutoplay =
+      isLoaded &&
+      firstImageReady &&
       layoutConfig.autoplay !== false &&
       slideCount > 1 &&
       !isHovered &&
@@ -121,6 +174,8 @@ export default function HeroCarousel() {
 
     return clearAutoplay;
   }, [
+    isLoaded,
+    firstImageReady,
     activeSlide,
     slideCount,
     layoutConfig.autoplay,
@@ -153,6 +208,46 @@ export default function HeroCarousel() {
     }
   };
 
+  // Stable matching-height skeleton during initial MongoDB fetch — ZERO old-banner flash, ZERO layout shift
+  if (!isLoaded) {
+    return (
+      <section
+        className="se-hero-shell se-hero-loading"
+        id="hero-banner-section"
+        aria-label="Loading featured collections"
+        aria-busy="true"
+      >
+        <div className="se-hero-slide">
+          <div className="container se-hero-grid">
+            <div className="se-hero-copy">
+              <div className="se-hero-skel se-hero-skel-tag" />
+              <div className="se-hero-skel se-hero-skel-title" />
+              <div className="se-hero-skel se-hero-skel-title short" />
+              <div className="se-hero-skel se-hero-skel-line" />
+              <div className="se-hero-skel se-hero-skel-line short" />
+              <div className="se-hero-skel-btns">
+                <div className="se-hero-skel se-hero-skel-btn" />
+                <div className="se-hero-skel se-hero-skel-btn secondary" />
+              </div>
+            </div>
+            <div className="se-hero-media">
+              <div className="se-hero-media-frame se-hero-skel-frame" />
+              <div className="se-hero-right-cta-row">
+                <div className="se-hero-skel se-hero-skel-btn" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="se-hero-dots-bar" aria-hidden="true">
+          <div className="se-hero-dots">
+            <span className="se-hero-dot is-active" style={{ opacity: 0.3 }} />
+            <span className="se-hero-dot" style={{ opacity: 0.3 }} />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (slideCount === 0) return null;
 
   const isSlideTransition = layoutConfig.transition === 'slide' && !prefersReducedMotion;
@@ -160,7 +255,7 @@ export default function HeroCarousel() {
 
   return (
     <section
-      className="se-hero-shell"
+      className={`se-hero-shell ${firstImageReady ? 'is-ready' : 'is-revealing'}`}
       id="hero-banner-section"
       aria-label="Featured collections carousel"
       aria-roledescription="carousel"
@@ -169,7 +264,7 @@ export default function HeroCarousel() {
       onFocusCapture={handleFocusCapture}
       onBlurCapture={handleBlurCapture}
     >
-      {/* Preload first slide image */}
+      {/* Preload first active slide image */}
       {activeSlides[0]?.image && (
         <link rel="preload" as="image" href={activeSlides[0].image} fetchPriority="high" />
       )}
@@ -215,10 +310,7 @@ export default function HeroCarousel() {
               >
                 <div className="container se-hero-grid">
                   {/* PERMANENT LEFT COLUMN: Information & CTAs */}
-                  <div
-                    className="se-hero-copy"
-                    style={{ textAlign }}
-                  >
+                  <div className="se-hero-copy" style={{ textAlign }}>
                     {slide.showTagline !== false && slide.tagline && (
                       <span className="se-hero-tagline">{slide.tagline}</span>
                     )}
@@ -315,7 +407,8 @@ export default function HeroCarousel() {
                               src={slide.image}
                               alt={slide.heading?.replace(/\n/g, ' ') || slide.tagline || 'SlideEase hands-free footwear'}
                               fetchPriority={idx === 0 ? 'high' : 'auto'}
-                              loading={idx === 0 ? 'eager' : 'lazy'}
+                              loading="eager"
+                              decoding="async"
                               className="se-hero-img"
                             />
                           </picture>
@@ -324,7 +417,8 @@ export default function HeroCarousel() {
                             src={slide.image}
                             alt={slide.heading?.replace(/\n/g, ' ') || slide.tagline || 'SlideEase hands-free footwear'}
                             fetchPriority={idx === 0 ? 'high' : 'auto'}
-                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            loading="eager"
+                            decoding="async"
                             className="se-hero-img"
                           />
                         )

@@ -199,7 +199,7 @@ export default function ImageUploadSlot({
               fontWeight: 600,
             }}
           >
-            {value ? 'Replace Image' : 'Upload Image'}
+            {value ? 'Replace Image' : 'Browse Image'}
           </button>
           {value && (
             <button

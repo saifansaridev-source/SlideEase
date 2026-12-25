@@ -58,7 +58,7 @@ function Toggle({ id, checked, onChange, label }) {
 
 // ─── SlideContentEditor ───────────────────────────────────────────────────────
 
-function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMoveDown, onDelete }) {
+function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMoveDown, onDelete, onSave, saving }) {
   const update = (field, value) => onPatch(index, { [field]: value });
 
   const handleDesktopUpload = (asset) => {
@@ -80,7 +80,7 @@ function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMo
   handleMobileUpload.__handlesUrl = true;
 
   return (
-    <div style={{ border: '1px solid var(--border-color)', borderRadius: '10px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
+    <div id={`hero-banner-card-${slide.id || index}`} style={{ border: '1px solid var(--border-color)', borderRadius: '10px', overflow: 'hidden', boxShadow: 'var(--shadow-sm)' }}>
       {/* Slide Header */}
       <div style={{ background: 'var(--bg-secondary, #f9f6f0)', padding: '1rem 1.4rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <div>
@@ -126,12 +126,44 @@ function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMo
       </div>
 
       {/* Slide Body */}
-      <div style={{ padding: '1.4rem', background: '#fff', display: 'grid', gap: '1rem' }}>
-        {/* Live Split Layout Preview */}
+      <div style={{ padding: '1.4rem', background: '#fff', display: 'grid', gap: '1.1rem' }}>
+        {/* 1. BANNER IMAGE UPLOAD (MANDATORY) — FIRST FIELD */}
+        <div className="admin-form-row-2">
+          <div>
+            <FieldLabel>1. Banner Image Upload (Mandatory • Cloudinary)</FieldLabel>
+            <ImageUploadSlot
+              id={`hero-img-${index}`}
+              label={`Banner ${index + 1} Desktop Image`}
+              folder="slideease/cms/hero-banners"
+              value={slide.image || ''}
+              publicId={slide.imagePublicId || ''}
+              fileName={slide.imageFileName || ''}
+              onChange={val => onPatch(index, { image: val, ...(val ? {} : { imagePublicId: '', imageFileName: '' }) })}
+              onUploadComplete={handleDesktopUpload}
+              onRemove={() => onPatch(index, { image: '', imagePublicId: '', imageFileName: '' })}
+            />
+          </div>
+          <div>
+            <FieldLabel>Mobile Banner Image (Optional • Cloudinary)</FieldLabel>
+            <ImageUploadSlot
+              id={`hero-mobile-img-${index}`}
+              label={`Banner ${index + 1} Mobile Image (optional)`}
+              folder="slideease/cms/hero-banners"
+              value={slide.mobileImage || ''}
+              publicId={slide.mobileImagePublicId || ''}
+              fileName={slide.mobileImageFileName || ''}
+              onChange={val => onPatch(index, { mobileImage: val, ...(val ? {} : { mobileImagePublicId: '', mobileImageFileName: '' }) })}
+              onUploadComplete={handleMobileUpload}
+              onRemove={() => onPatch(index, { mobileImage: '', mobileImagePublicId: '', mobileImageFileName: '' })}
+            />
+          </div>
+        </div>
+
+        {/* 2. IMAGE PREVIEW — LIVE SPLIT LAYOUT PREVIEW */}
         <div style={{ background: 'linear-gradient(135deg, #faf8f4 0%, #f1ede4 100%)', border: '1px solid rgba(15,22,34,0.1)', borderRadius: '10px', padding: '1rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', alignItems: 'center' }}>
           <div style={{ textAlign: slide.textAlign || 'left' }}>
             <div style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#9a7b2c', marginBottom: '0.25rem' }}>
-              Live Split Preview • Left Content
+              2. Image Preview • Split Hero Layout
             </div>
             {slide.showTagline !== false && slide.tagline && (
               <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#9a7b2c', marginBottom: '0.25rem' }}>{slide.tagline}</div>
@@ -156,7 +188,7 @@ function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMo
               {slide.image ? (
                 <img src={slide.image} alt={`Slide ${index + 1} preview`} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', borderRadius: '6px' }} />
               ) : (
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Right Image Slot (object-fit: contain)</span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Upload an image above to preview</span>
               )}
             </div>
             {slide.showRightCta !== false && (
@@ -166,38 +198,6 @@ function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMo
                 </span>
               </div>
             )}
-          </div>
-        </div>
-
-        {/* Desktop & Optional Mobile Image Upload */}
-        <div className="admin-form-row-2">
-          <div>
-            <FieldLabel>Desktop Banner Image (Cloudinary)</FieldLabel>
-            <ImageUploadSlot
-              id={`hero-img-${index}`}
-              label={`Slide ${index + 1} Desktop Banner`}
-              folder="slideease/cms/hero-banners"
-              value={slide.image || ''}
-              publicId={slide.imagePublicId || ''}
-              fileName={slide.imageFileName || ''}
-              onChange={val => onPatch(index, { image: val, ...(val ? {} : { imagePublicId: '', imageFileName: '' }) })}
-              onUploadComplete={handleDesktopUpload}
-              onRemove={() => onPatch(index, { image: '', imagePublicId: '', imageFileName: '' })}
-            />
-          </div>
-          <div>
-            <FieldLabel>Mobile Banner Image (Optional • Cloudinary)</FieldLabel>
-            <ImageUploadSlot
-              id={`hero-mobile-img-${index}`}
-              label={`Slide ${index + 1} Mobile Banner (optional)`}
-              folder="slideease/cms/hero-banners"
-              value={slide.mobileImage || ''}
-              publicId={slide.mobileImagePublicId || ''}
-              fileName={slide.mobileImageFileName || ''}
-              onChange={val => onPatch(index, { mobileImage: val, ...(val ? {} : { mobileImagePublicId: '', mobileImageFileName: '' }) })}
-              onUploadComplete={handleMobileUpload}
-              onRemove={() => onPatch(index, { mobileImage: '', mobileImagePublicId: '', mobileImageFileName: '' })}
-            />
           </div>
         </div>
 
@@ -328,6 +328,17 @@ function SlideContentEditor({ slide, index, totalSlides, onPatch, onMoveUp, onMo
             />
             <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', minWidth: '36px' }}>{slide.overlayOpacity ?? 65}%</span>
           </div>
+          <div style={{ marginLeft: 'auto' }}>
+            <button
+              type="button"
+              onClick={onSave}
+              disabled={saving}
+              className="btn btn-primary"
+              style={{ padding: '0.5rem 1.15rem', fontSize: '0.84rem', fontWeight: 600 }}
+            >
+              {saving ? 'Saving...' : 'Save Banner'}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -456,10 +467,11 @@ export default function AdminVisualCMS() {
   }, []);
 
   const handleAddSlide = useCallback(() => {
+    const newId = `slide-${Date.now()}`;
     setSlides(prev => [
       ...prev,
       {
-        id: `slide-${Date.now()}`,
+        id: newId,
         image: '',
         mobileImage: '',
         order: prev.length,
@@ -484,6 +496,11 @@ export default function AdminVisualCMS() {
         overlayOpacity: 0,
       },
     ]);
+    // Smoothly scroll to the newly added banner card so its upload field is immediately visible
+    setTimeout(() => {
+      const el = document.getElementById(`hero-banner-card-${newId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
   }, []);
 
   const handleSaveImages = async () => {
@@ -514,15 +531,21 @@ export default function AdminVisualCMS() {
     setSavingSlides(true);
     setMessage('');
     setError('');
-    try {
-      // Merge images into slides for unified storage
-      const slidesToSave = slides.map((slide, idx) => ({
-        ...slide,
-        order: idx,
-        image: typeof slide.image === 'string' ? slide.image.trim() : '',
-        mobileImage: typeof slide.mobileImage === 'string' ? slide.mobileImage.trim() : '',
-      }));
+    const slidesToSave = slides.map((slide, idx) => ({
+      ...slide,
+      order: idx,
+      image: typeof slide.image === 'string' ? slide.image.trim() : '',
+      mobileImage: typeof slide.mobileImage === 'string' ? slide.mobileImage.trim() : '',
+    }));
 
+    const missingActiveImage = slidesToSave.findIndex(s => s.isActive !== false && !s.image);
+    if (missingActiveImage !== -1) {
+      setError(`Banner ${missingActiveImage + 1} is Active and requires an uploaded image before saving. Please upload a banner image or mark it Hidden.`);
+      setSavingSlides(false);
+      return;
+    }
+
+    try {
       const normalizedLayout = normalizeHeroLayoutConfig(layoutConfig);
 
       const res = await fetch('/api/admin/hero-banner', {
@@ -710,6 +733,8 @@ export default function AdminVisualCMS() {
                 onMoveUp={(i) => handleMoveSlide(i, -1)}
                 onMoveDown={(i) => handleMoveSlide(i, 1)}
                 onDelete={handleDeleteSlide}
+                onSave={handleSaveSlides}
+                saving={savingSlides}
               />
             ))}
           </div>
